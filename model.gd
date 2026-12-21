@@ -159,3 +159,12 @@ static func stack(inputs,fitted,ports):
 			state.append(normalize(row,fitted[i],ports[i]))
 		stages.append({"update":update,"sums":sums,"output":state})
 	return stages
+
+static func encode(source,query,key,value,mask):
+	var memory = []
+	var attention = []
+	for i in source.size():
+		var result = head(source,i,source[i][query],key,value,mask)
+		memory.append(result[0])
+		attention.append(result[1])
+	return {"memory":memory,"attention":attention}

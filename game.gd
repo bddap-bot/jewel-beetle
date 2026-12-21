@@ -113,7 +113,7 @@ func begin(retry=false):
 		attempt = 1
 	submission = 0
 	beam_x = null
-	if level in [L.RELAY,L.RESIDUAL,L.DETECTOR,L.STACK]:
+	if level in [L.RELAY,L.RESIDUAL,L.DETECTOR,L.STACK,L.ENCODER]:
 		ports = [0,0,0,0,0] if level==L.RESIDUAL else [0,0,0,0]
 		cursor = 0
 	elif level==L.ORBIT:
@@ -137,6 +137,8 @@ func visible_count():
 	return batch.size() if revealed else 1
 
 func evaluate(sample):
+	if level==L.ENCODER:
+		return L.encoder_pass(sample,ports)
 	if level==L.STACK:
 		return M.stack(sample.inputs,sample.fitted,ports)
 	if level==L.DETECTOR:
@@ -188,14 +190,14 @@ func _input(event):
 		refresh()
 		ping(2)
 	elif won:
-		if level in [L.RELAY,L.RESIDUAL,L.DETECTOR,L.STACK] and action==1:
+		if level in [L.RELAY,L.RESIDUAL,L.DETECTOR,L.STACK,L.ENCODER] and action==1:
 			begin()
 			ping(3)
 		elif action == 4:
 			level = (level+1)%L.TITLES.size()
 			begin()
 			ping(3)
-	elif level in [L.RELAY,L.RESIDUAL,L.DETECTOR,L.STACK] and action<4:
+	elif level in [L.RELAY,L.RESIDUAL,L.DETECTOR,L.STACK,L.ENCODER] and action<4:
 		if action>=2:
 			cursor = posmod(cursor+(1 if action==3 else -1),ports.size())
 			ping(1)
@@ -293,8 +295,9 @@ func _draw():
 	box(0,0,1280,720,INK)
 	beetle()
 	label(91,53,"JEWEL BEETLE",23,MINT)
+	var stride = 518.0/L.TITLES.size()
 	for i in L.TITLES.size():
-		box(315+i*39,40,31,8,MINT if i<level or (i==level and won) else (GOLD if i==level else PANEL))
+		box(310+i*stride,40,stride-8,8,MINT if i<level or (i==level and won) else (GOLD if i==level else PANEL))
 	label(842,51,"EDITS  %02d     PAR  %02d     BEST  %s"%[moves,L.PAR[level],profile.get_value("best",str(level),"—")],21,GOLD)
 	box(36,82,1208,2,PANEL)
 	var title = L.TITLES[level]
@@ -303,12 +306,14 @@ func _draw():
 	label(38,130,"%02d   %s"%[level+1,title],33)
 	label(431,128,L.GOALS[level],23,DIM)
 	var sample = batch[sample_index]
-	var count = sample.inputs.size() if level in [L.DETECTOR,L.STACK] else sample[0].length()
-	var probe = null if level in [L.DETECTOR,L.STACK] else sample[2]
-	var spacing = 730.0/count
+	var count = 0 if sample is Dictionary else sample[0].length()
+	var probe = null if sample is Dictionary else sample[2]
+	var spacing = 730.0/count if count else 0
 	box(36,156,850,333,PANEL)
 	box(902,156,342,333,PANEL)
-	if level==L.STACK:
+	if level==L.ENCODER:
+		draw_encoder(sample)
+	elif level==L.STACK:
 		draw_stack(sample)
 	elif level==L.DETECTOR:
 		draw_detector(sample)
@@ -336,7 +341,7 @@ func _draw():
 	var call = "A    "+action
 	if won:
 		call = "A    Next  /  "+L.TITLES[level+1] if level+1<L.TITLES.size() else "A    Complete!   Replay"
-		if level in [L.RELAY,L.RESIDUAL,L.DETECTOR,L.STACK]:
+		if level in [L.RELAY,L.RESIDUAL,L.DETECTOR,L.STACK,L.ENCODER]:
 			action = "New lap" if level+1==L.TITLES.size() else "Next"
 			call = "A   "+action+"     →   New deal"
 		if mode!="campaign":
@@ -346,7 +351,7 @@ func _draw():
 		call = "Miss   /   Check this case"
 	box(913,428,320,50,MINT if won else (RED if flash>0 else INK))
 	label(1073,460,call,20,INK if won or flash>0 else WHITE,true)
-	if level in [L.RELAY,L.RESIDUAL,L.DETECTOR,L.STACK]:
+	if level in [L.RELAY,L.RESIDUAL,L.DETECTOR,L.STACK,L.ENCODER]:
 		label(38,653,"↑ ↓   Row      ← →   Adjust      A   %s      X   Retry      %sStart   Quit"%[action,"LB  RB   Case      " if revealed else ""],22)
 	elif level==L.ORBIT:
 		draw_controls(action)
@@ -688,3 +693,66 @@ func draw_stack(sample):
 	label(443,585,"Divide by sum’s spread   %.2f"%raw[1],21)
 	label(850,548,"One step missing per row",23,MINT)
 	label(850,585,"Each token uses its own sum",21)
+
+func draw_encoder(sample):
+	var wires = L.wiring(ports)
+	var q = sample.probe
+	var qx = 302+76*q
+	var weights = trace.attention[q]
+	box(qx-34,166,68,312,Color("413c34"))
+	for row in 2:
+		label(55,204+row*59,["TOKEN","TAG"][row],19,DIM)
+		for i in weights.size():
+			gem(302+76*i,197+row*59,[sample.tokens,sample.tags][row][i],25)
+	for row in wires.size():
+		var y = 310+row*47
+		var active = cursor==row and not won
+		box(46,y-22,208,43,GOLD if active else INK)
+		label(54,y+7,["Query","Key","Value","Mask"][row],19,INK if active else DIM)
+		label(183,y+7,M.LABELS[wires[row]],19,INK if active else WHITE,true)
+		if active:
+			if ports[row]>-1:
+				label(128,y+7,"←",18,INK,true)
+			if ports[row]<1:
+				label(239,y+7,"→",18,INK,true)
+		if row<3:
+			for i in weights.size():
+				var symbol = [sample.tokens,sample.tags][wires[row]][i] if wires[row]!=M.SLOT else str(i+1)
+				var tint = GOLD if row==0 and i==q else MINT if row>0 and weights[i]>0.01 else DIM
+				label(302+76*i,y+7,symbol,22,tint,true)
+	box(36,506,1208,105,PANEL)
+	label(55,557,"ENCODER",20,GOLD)
+	label(55,586,"Self-attention",19,DIM)
+	for i in weights.size():
+		var x = 302+76*i
+		var mass = weights[i]
+		if M.masked(wires[3],q,i):
+			label(x,461,"×",29,RED,true)
+			continue
+		var color = MINT if mass>0.01 else DIM
+		label(x,459,"%.0f%%"%(100*mass),19,color,true)
+		box(x-30,469,60,7,INK)
+		box(x-30,469,60*mass,7,color)
+		if mass>0.01:
+			var start = Vector2(x,488)
+			var end = Vector2(qx,558)
+			draw_line(start,end,Color("387e79"),2+5*mass,true)
+			var pos = start.lerp(end,fmod(clock,1.0))
+			if wires[2]==M.SLOT:
+				draw_circle(pos,6,MINT)
+			else:
+				gem(pos.x,pos.y,[sample.tokens,sample.tags][wires[2]][i],17)
+	draw_circle(Vector2(qx,558),26,GOLD)
+	label(qx,567,"Q",26,INK,true)
+	label(1073,552,"Both signals ready" if L.hit(sample,trace) else "Need both signals",21,MINT if L.hit(sample,trace) else GOLD,true)
+	label(1073,586,"49% each to unlock",19,DIM,true)
+	label(1073,237,"DECODER INPUT  /  Q",20,WHITE,true)
+	for i in 2:
+		var x = 1001+144*i
+		var target = sample.targets[i]
+		var mass = trace.memory[q]["ABCDE".find(target)]
+		var color = MINT if mass>=L.SHARE else RED
+		gem(x,290,target,32)
+		box(x-60,343,120,10,INK)
+		box(x-60,343,120*mass,10,color)
+		label(x,390,"%.2f%%"%(100*mass),22,color,true)

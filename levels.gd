@@ -15,8 +15,11 @@ const RELAY = 9
 const RESIDUAL = 10
 const DETECTOR = 11
 const STACK = 12
+const ENCODER = 13
+const WIRES = [[T,S,G],[T,S,G],[T,S,G],[P,C,O]]
+const SHARE = 0.49
 const MIX = [[1.0,0.0],[0.5,0.5],[0.0,1.0]]
-const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit","Split relay","Lifeline","Spark gap","Steady pulse"]
+const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit","Split relay","Lifeline","Spark gap","Steady pulse","Twin currents"]
 const GOALS = ["Match the probe token to a past token.","Return the tag on the matching token.",
 	"Find the token marked with the probe token.","Use the probe tag to find a past token. Read its tag.",
 	"Read the prior match’s tag. Cut out self and future.","Read the token two slots back at every probe.",
@@ -25,7 +28,8 @@ const GOALS = ["Match the probe token to a past token.","Return the tag on the m
 	"Aim at opposite neighbors of Q. Project the clues into target order.",
 	"Keep Q’s token when you add the two projected clues.",
 	"Fire wherever both marked clues appear, even with an extra clue.",
-	"Restore mean 0 and spread 1 after every addition."]
+	"Restore mean 0 and spread 1 after every addition.",
+	"Encode both target letters at Q. Give each at least 49%."]
 const CHOICES = [
 	[[S],[T],[G,T],[T],[T],[P]],
 	[[S],[T],[T],[T],[T,G],[P]],
@@ -36,7 +40,7 @@ const CHOICES = [
 	[[S,D,B],[T],[T,G],[T,G,R],[T,G],[P]],
 	[[S,B,D],[G,T],[G,T,S],[G,T,S,R],[T,G],[O,C,P]]
 ]
-const PAR = [1,1,2,3,3,4,2,6,4,4,5,3,4]
+const PAR = [1,1,2,3,3,4,2,6,4,4,5,3,4,4]
 const DATA = [
 	[["BACDA","DCEAB",4,"A"]],
 	[["CEADC","BAEDD",4,"B"],["DBACB","ECAAD",4,"C"]],
@@ -110,7 +114,43 @@ static func stack_cases():
 		batch.append({"inputs":inputs,"fitted":fitted})
 	return batch
 
+static func encoder_cases():
+	var batch = []
+	var swap = randi()%2
+	for probe in [3,1,6,2,5,4]:
+		var letters = ["A","B","C","D","E"]
+		letters.shuffle()
+		var left = randi_range(0,probe-1)
+		var right = randi_range(probe+1,7)
+		var decoys = [letters[1],letters[2],letters[3],letters[4],letters[1],letters[4]]
+		if probe==1:
+			decoys = [letters[1],letters[4],letters[1],letters[4],letters[1],letters[4]]
+		decoys.shuffle()
+		var keys = ""
+		var values = ""
+		for i in 8:
+			keys += letters[0] if i in [left,right] else decoys.pop_back()
+			if i==left or i==right:
+				values += letters[2] if i==left else letters[3]
+			else:
+				values += letters[0] if i==probe else [letters[0],letters[1],letters[4]].pick_random()
+		var channels = [values,keys]
+		batch.append({"tokens":channels[swap],"tags":channels[1-swap],"probe":probe,"targets":[values[left],values[right]]})
+	return batch
+
+static func wiring(ports):
+	var wires = []
+	for i in WIRES.size():
+		wires.append(WIRES[i][ports[i]+1])
+	return wires
+
+static func encoder_pass(sample,ports):
+	var w = wiring(ports)
+	return M.encode(M.rows(sample.tokens,sample.tags),w[0],w[1],w[2],w[3])
+
 static func cases(n):
+	if n==ENCODER:
+		return encoder_cases()
 	if n==STACK:
 		return stack_cases()
 	if n==DETECTOR:
@@ -169,6 +209,12 @@ static func project(sample,ports):
 	return result
 
 static func hit(sample,result):
+	if sample is Dictionary and sample.has("probe"):
+		var row = result.memory[sample.probe]
+		for target in sample.targets:
+			if row["ABCDE".find(target)]<SHARE:
+				return false
+		return true
 	if sample is Dictionary and sample.has("fitted"):
 		if result.size()!=sample.fitted.size():
 			return false

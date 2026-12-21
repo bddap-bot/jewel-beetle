@@ -55,6 +55,7 @@ func _init():
 	test_residual()
 	test_detector()
 	test_stack()
+	test_encoder()
 	call_deferred("test_return")
 	create_timer(0.4).timeout.connect(quit)
 	print("256 unseen successor tags recovered")
@@ -233,6 +234,24 @@ func test_return():
 	for step in game.batch[0].fitted:
 		press(game,"RD" if step==-1 else "LD")
 	press(game,"AA")
+	assert(game.level==L.ENCODER and not game.revealed)
+	deal = game.batch
+	var path = encoder_answer(deal[1])
+	press(game,path.left(6)+"A")
+	assert(not game.won and game.matches==0)
+	press(game,"X")
+	assert(game.batch==deal)
+	press(game,path)
+	var tokens = deal[5].tokens
+	deal[5].tokens = "AAAAAAAA"
+	press(game,"A")
+	assert(not game.won and game.matches==5 and game.sample_index==5)
+	deal[5].tokens = tokens
+	press(game,"A")
+	assert(game.won and game.profile.get_value("best",str(L.ENCODER))==4)
+	press(game,"R")
+	assert(game.batch!=deal and not game.revealed)
+	press(game,encoder_answer(game.batch[1])+"AA")
 	assert(game.level==0)
 	game.free()
 	print("Campaign, steering miss, retry, best and lap verified")
@@ -496,3 +515,87 @@ func check_stack(sample,ports,actual):
 				row.append(y)
 			next.append(row)
 		state = next
+
+func encoder_answer(sample):
+	var key = sample.tokens[sample.probe]
+	var left = sample.tags.find(key)
+	var right = sample.tags.rfind(key)
+	if left>=0 and left<sample.probe and right>sample.probe and sample.tags.count(key)==2:
+		if [sample.tokens[left],sample.tokens[right]]==sample.targets:
+			return "LDRDLDR"
+	return "RDLDRDR"
+
+func test_encoder():
+	var layouts = []
+	for trial in 8:
+		var batch = L.cases(L.ENCODER)
+		var answer = encoder_answer(batch[1])
+		if answer not in layouts:
+			layouts.append(answer)
+		assert(batch.size()==6)
+		var probes = []
+		for sample in batch:
+			assert(sample.probe not in probes)
+			probes.append(sample.probe)
+			var values = sample.tokens if answer[0]=="L" else sample.tags
+			var keys = sample.tags if answer[0]=="L" else sample.tokens
+			var match_key = values[sample.probe]
+			assert(keys.count(match_key)==2)
+			var left = keys.find(match_key)
+			var right = keys.rfind(match_key)
+			assert(left<sample.probe and sample.probe<right)
+			assert(sample.targets==[values[left],values[right]] and values[left]!=values[right])
+		var wins = 0
+		for code in 81:
+			var ports = [code%3-1,code/3%3-1,code/9%3-1,code/27-1]
+			var solved = true
+			for sample in batch:
+				var actual = L.encoder_pass(sample,ports)
+				check_encoder(sample,ports,actual)
+				if not L.hit(sample,actual):
+					solved = false
+			if solved:
+				wins += 1
+				assert(4-ports.count(0)==L.PAR[L.ENCODER])
+				var sample = batch[0]
+				var result = L.encoder_pass(sample,ports)
+				for target in sample.targets:
+					var d = "ABCDE".find(target)
+					result.memory[sample.probe][d] = 0.4899
+					assert(not L.hit(sample,result))
+					result.memory[sample.probe][d] = 0.49
+					assert(L.hit(sample,result))
+		assert(wins==1)
+	assert(layouts.size()==2)
+	print("Twin currents: 81 wirings on 48 sources, all rows verified, one solution per deal at par 4")
+
+func check_encoder(sample,p,actual):
+	var channels = [sample.tokens,"",sample.tags]
+	assert(actual.memory.size()==8 and actual.attention.size()==8)
+	for i in 8:
+		var weights = []
+		var total = 0.0
+		for j in 8:
+			var dot = 0.0
+			if p[0]==0 and p[1]==0:
+				dot = cos(i-j)+cos(0.6*(i-j))
+			elif p[0]!=0 and p[1]!=0:
+				dot = float(channels[p[0]+1][i]==channels[p[1]+1][j])
+			var weight = exp(9*dot) if p[3]==1 or j<i or (p[3]==0 and j==i) else 0.0
+			weights.append(weight)
+			total += weight
+		var expected = []
+		expected.resize(16)
+		expected.fill(0.0)
+		for j in 8:
+			var mass = weights[j]/total if total else 0.0
+			assert(abs(actual.attention[i][j]-mass)<1e-9)
+			if p[2]==0:
+				for k in 2:
+					var angle = j*[1.0,0.6][k]
+					expected[5+2*k] += mass*cos(angle)
+					expected[6+2*k] += mass*sin(angle)
+			else:
+				expected["ABCDE".find(channels[p[2]+1][j])] += mass
+		for d in 16:
+			assert(abs(actual.memory[i][d]-expected[d])<1e-9)
