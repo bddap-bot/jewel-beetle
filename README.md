@@ -1,0 +1,44 @@
+# Jewel Beetle
+
+Wire two tiny attention heads with a gamepad. A gold column asks a question.
+The mint bars show where its attention went. Deliver at least 98% of the
+output mass to the target letter on **every** case with one circuit.
+
+Run `godot --path . --fullscreen` with Godot 4.6 or open project.godot in
+the editor and press Play. No downloads, assets or accounts are needed after
+installing the engine.
+
+| Gamepad | Keyboard | Move |
+| --- | --- | --- |
+| D-pad left / right | Left / Right | Select an editable port |
+| D-pad up / down | Up / Down | Cycle its source, costing one edit |
+| LB / RB | Q / E | Inspect another case |
+| A | Enter | Check or lock all cases, then advance on success |
+| X | R | Restart this board, including after a win |
+| Start | Esc | Quit |
+
+Try changing the query on the first board. Watch which column lights up.
+Later the same match can deliver a different letter by reading its tag.
+Past excludes the probe, Through includes it, and Open permits future keys.
+A cross means masked. A dot means no majority. Percentages are rounded for
+display. The test uses full precision.
+
+In the last two stages the first head writes a trace at every slot.
+Its key is always position. The second head can read that trace as a key.
+Both use scaled dot product attention with 16 coordinates, one-hot token,
+tag and position features, and query and key gain 6 each. Shifted positions
+are fixed linear maps. A missing source position writes zero. The trace has
+its own initially empty residual coordinates. This is a hand-designed
+attention circuit without training, normalization or feed-forward layers.
+
+Par counts the fewest edits from the initial wiring. Beat your best by
+resetting before advancing. Finishing the last board starts a new lap.
+Godot stores progress and best scores in `user://best.cfg`. Local
+`user://sessions.jsonl` records elapsed game time, including idle time,
+at 15-second intervals and on attempts, misses, retries, solves and exits.
+Group by session and take the largest seconds value. A final-stage solve
+without a miss means no failed submission. Live previews and retries cannot
+establish delayed retention.
+
+Run `./build` on Linux with Godot 4.6 on PATH for the startup smoke test,
+independent reference comparison, exhaustive par search and transfer tests.

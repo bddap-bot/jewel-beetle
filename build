@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -eu
+export XDG_DATA_HOME
+XDG_DATA_HOME=$(mktemp -d)
+trap 'rm -rf "$XDG_DATA_HOME"' EXIT
+for mode in --quit '--script tests.gd'; do
+    read -ra args <<< "$mode"
+    timeout 45 godot --headless "${args[@]}" >"$XDG_DATA_HOME/output" 2>&1 || {
+        cat "$XDG_DATA_HOME/output"
+        exit 1
+    }
+    grep -v '^Fontconfig warning:' "$XDG_DATA_HOME/output"
+    if grep -q 'ERROR:' "$XDG_DATA_HOME/output"; then exit 1; fi
+done
+grep -q '256 unseen successor tags recovered' "$XDG_DATA_HOME/output"

@@ -1,0 +1,287 @@
+extends Node2D
+
+const L = preload("res://levels.gd")
+const M = preload("res://model.gd")
+const INK = Color("091424")
+const PANEL = Color("12243a")
+const WHITE = Color("e6f5ff")
+const DIM = Color("91a9c2")
+const MINT = Color("5df4ca")
+const GOLD = Color("ffce69")
+const RED = Color("ff8395")
+const PALETTE = [MINT,GOLD,Color("ab9aff"),RED,Color("6ac6ff")]
+const BUTTONS = [JOY_BUTTON_DPAD_LEFT,JOY_BUTTON_DPAD_RIGHT,JOY_BUTTON_DPAD_UP,JOY_BUTTON_DPAD_DOWN,JOY_BUTTON_A,JOY_BUTTON_X,JOY_BUTTON_RIGHT_SHOULDER,JOY_BUTTON_LEFT_SHOULDER,JOY_BUTTON_START]
+const KEYS = [KEY_LEFT,KEY_RIGHT,KEY_UP,KEY_DOWN,KEY_ENTER,KEY_R,KEY_E,KEY_Q,KEY_ESCAPE]
+var level = 0
+var batch
+var sample_index
+var ports
+var choices
+var cursor
+var moves
+var won
+var trace
+var matches
+var clock = 0.0
+var flash = 0.0
+var next_log = 15
+var session = Time.get_unix_time_from_system()
+var profile = ConfigFile.new()
+var tones = []
+var player = AudioStreamPlayer.new()
+
+func _ready():
+	add_child(player)
+	for hz in [196,330,440,554,660,880,990,1320]:
+		var data = PackedByteArray()
+		for i in 8000:
+			var t = i/32000.0
+			var note = sin(TAU*hz*t)+0.3*sin(TAU*hz*2*t)
+			data.append(int(65*note*exp(-16*t)*min(1,t*300)) & 255)
+		var sound = AudioStreamWAV.new()
+		sound.mix_rate = 32000
+		sound.data = data
+		tones.append(sound)
+	var status = profile.load("user://best.cfg")
+	if status != OK and status != ERR_FILE_NOT_FOUND:
+		push_error("Cannot load personal scores")
+	var saved = profile.get_value("progress","next",0)
+	if saved is int and saved>=0 and saved<L.TITLES.size():
+		level = saved
+	begin()
+
+func log_event(event):
+	var path = "user://sessions.jsonl"
+	var file = FileAccess.open(path,FileAccess.READ_WRITE if FileAccess.file_exists(path) else FileAccess.WRITE)
+	if not file:
+		push_error("Cannot open session log")
+		return
+	file.seek_end()
+	file.store_line(JSON.stringify({"session":session,"seconds":clock,"level":level+1,"event":event,"edits":moves,"case":sample_index+1}))
+
+func begin(retry=false):
+	if not retry:
+		batch = L.cases(level)
+	choices = L.CHOICES[level]
+	ports = []
+	for options in choices:
+		ports.append(options[0])
+	cursor = 0
+	while choices[cursor].size()==1:
+		cursor += 1
+	moves = 0
+	won = false
+	sample_index = 0
+	flash = 0
+	refresh()
+	log_event("retry" if retry else "attempt")
+
+func refresh():
+	matches = 0
+	for i in batch.size():
+		var sample = batch[i]
+		var result = M.run(sample,ports)
+		if i==sample_index:
+			trace = result
+		if L.hit(sample,result):
+			matches += 1
+
+func ping(i):
+	player.stream = tones[i]
+	player.play()
+
+func _input(event):
+	if not event.is_pressed() or event.is_echo():
+		return
+	var action = -1
+	if event is InputEventJoypadButton:
+		action = BUTTONS.find(event.button_index)
+	if event is InputEventKey:
+		action = KEYS.find(event.keycode)
+	if action < 0:
+		return
+	if action == 8:
+		log_event("exit")
+		get_tree().quit()
+	elif action == 5:
+		begin(true)
+		ping(1)
+	elif action in [6,7]:
+		sample_index = posmod(sample_index+(1 if action == 6 else -1),batch.size())
+		refresh()
+		ping(2)
+	elif won:
+		if action == 4:
+			level = (level+1)%8
+			begin()
+			ping(3)
+	elif action < 2:
+		while true:
+			cursor = posmod(cursor+action*2-1,6)
+			if choices[cursor].size()>1:
+				break
+		ping(1)
+	elif action < 4:
+		var opts = choices[cursor]
+		ports[cursor] = opts[posmod(opts.find(ports[cursor])+(1 if action==2 else -1),opts.size())]
+		moves += 1
+		refresh()
+		ping(2+min(matches,4))
+	elif action == 4:
+		won = matches == batch.size()
+		flash = 1.0
+		if won:
+			var key = str(level)
+			profile.set_value("best",key,min(moves,profile.get_value("best",key,99999)))
+			profile.set_value("progress","next",(level+1)%8)
+			if profile.save("user://best.cfg") != OK:
+				push_error("Cannot save progress")
+			log_event("solved")
+			ping(7)
+		else:
+			while L.passes([batch[sample_index]],ports):
+				sample_index = (sample_index+1)%batch.size()
+			refresh()
+			log_event("miss")
+			ping(0)
+
+func _notification(what):
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		log_event("exit")
+
+func _process(delta):
+	clock += delta
+	flash = max(0,flash-delta)
+	if clock >= next_log:
+		log_event("time")
+		next_log += 15
+	queue_redraw()
+
+func box(x,y,w,h,color):
+	draw_rect(Rect2(x,y,w,h),color)
+
+func label(x,y,s,size=20,color=WHITE,center=false):
+	var font = ThemeDB.fallback_font
+	var offset = font.get_string_size(str(s),HORIZONTAL_ALIGNMENT_LEFT,-1,size).x/2 if center else 0
+	draw_string(font,Vector2(x-offset,y),str(s),HORIZONTAL_ALIGNMENT_LEFT,-1,size,color)
+
+func gem(x,y,s,r=23):
+	var color = PALETTE["ABCDE".find(s)] if s in "ABCDE" else DIM
+	var points = PackedVector2Array()
+	for i in 6:
+		points.append(Vector2(x,y)+Vector2.from_angle(i*TAU/6)*r)
+	draw_colored_polygon(points,color)
+	draw_colored_polygon([points[3],points[4],points[5],points[0],Vector2(x,y)],Color(1,1,1,0.24))
+	label(x,y+r*0.33,s,int(r),INK,true)
+
+func beetle():
+	for side in [-1,1]:
+		var a = Vector2(55,46)
+		for i in [-1,0,1]:
+			draw_line(a+Vector2(0,i*7),a+Vector2(side*22,i*13),GOLD,2,true)
+		draw_circle(a+Vector2(0,-13),7,GOLD)
+		draw_colored_polygon([a+Vector2(side*2,-10),a+Vector2(side*13,-8),a+Vector2(side*16,5),a+Vector2(side*2,20)],MINT if side==1 else Color("39b2c8"))
+
+func _draw():
+	box(0,0,1280,720,INK)
+	beetle()
+	label(91,53,"JEWEL BEETLE",23,MINT)
+	for i in 8:
+		box(346+i*56,40,48,8,MINT if i<level or (i==level and won) else (GOLD if i==level else PANEL))
+	label(842,51,"EDITS  %02d     PAR  %02d     BEST  %s"%[moves,L.PAR[level],profile.get_value("best",str(level),"—")],21,GOLD)
+	box(36,82,1208,2,PANEL)
+	label(38,130,"%02d   %s"%[level+1,L.TITLES[level]],33)
+	label(431,128,L.GOALS[level],23,DIM)
+	var sample = batch[sample_index]
+	var count = sample[0].length()
+	var probe = sample[2]
+	var spacing = 730.0/count
+	box(36,156,850,333,PANEL)
+	box(902,156,342,333,PANEL)
+	var rows = ["TOKEN","TAG","TRACE","WEIGHT","VALUE"]
+	for j in 5:
+		label(48,245+54*j,"KEY" if j==2 and level<6 else rows[j],19,MINT if j==3 else WHITE)
+	var start = 145+spacing/2
+	var origin = Vector2(start+probe*spacing,184)
+	for i in count:
+		var x = start+i*spacing
+		var w = trace[1][i]
+		var hidden = M.masked(ports[5],probe,i)
+		if i==probe:
+			box(x-39,190,78,289,Color(GOLD,0.13))
+			draw_arc(Vector2(x,238+54*min(ports[2],1) if ports[2]<2 else 202),30 if ports[2]<2 else 19,0,TAU,40,GOLD,2,true)
+		if w>0.01:
+			var end = Vector2(x,184)
+			var left = origin+Vector2(-25,-32)
+			var right = end+Vector2(25,-32)
+			var line = PackedVector2Array()
+			for k in 33:
+				line.append(origin.bezier_interpolate(left,right,end,k/32.0))
+			draw_polyline(line,Color(MINT,0.35+w*0.63),2+w*3,true)
+			draw_circle(origin.bezier_interpolate(left,right,end,fmod(clock*1.3,1)),5,MINT)
+		if w>0.5:
+			box(x-37,187,74,292,Color(MINT,0.10))
+			var key_y = 346
+			if level>=6 and ports[3]!=M.TRACE:
+				key_y = [238,292,200][ports[3]]
+			draw_arc(Vector2(x,key_y),26,0,TAU,40,MINT,3,true)
+			draw_arc(Vector2(x,452),26,0,TAU,40,MINT,3,true)
+			if ports[3]==M.TRACE:
+				var from = i-[M.SLOT,M.BACK,M.TWO].find(ports[0])
+				if from>=0:
+					var src = Vector2(start+from*spacing,238+54*ports[1])
+					var dst = Vector2(x,346)
+					var direction = src.direction_to(dst)
+					src += direction*22
+					dst -= direction*19
+					draw_line(src,dst,GOLD,3,true)
+					draw_circle(src.lerp(dst,fmod(clock,1)),6,GOLD)
+		label(x,205,"Q · %d"%(i+1) if i==probe else str(i+1),19,GOLD if i==probe else WHITE,true)
+		gem(x,238,sample[0][i],25)
+		gem(x,292,sample[1][i],20)
+		if level<6 and ports[3]==M.SLOT:
+			label(x,354,str(i+1),22,WHITE,true)
+		else:
+			gem(x,346,M.symbol(trace[2][i][M.TRACE if level>=6 else ports[3]]),19)
+		box(x-34,411,68,5,INK)
+		box(x-34,411,w*68,5,MINT)
+		label(x,402,"×" if hidden else "%d%%"%round(w*100),21,MINT if w>0.01 else DIM,true)
+		gem(x,452,M.symbol(trace[2][i][ports[4]]),20)
+	label(926,191,"CASE  %02d / %02d"%[sample_index+1,batch.size()],19,DIM)
+	label(1090,191,"%d/%d PASS"%[matches,batch.size()],19,MINT)
+	label(993,239,"OUTPUT",17,DIM,true)
+	label(1150,239,"TARGET",17,DIM,true)
+	gem(993,295,M.symbol(trace[0]),44)
+	gem(1150,295,sample[3],44)
+	var mass = trace[0]["ABCDE".find(sample[3])]
+	var tint = MINT if L.hit(sample,trace) else GOLD
+	box(928,363,289,10,INK)
+	box(928,363,289*mass,10,tint)
+	label(1073,406,"%.1f%%   /   98%% required"%(mass*100),20,tint,true)
+	var action = "Lock" if matches==batch.size() else "Test all"
+	if won:
+		action = "Next" if level<7 else "Replay"
+	var call = "A    "+action
+	if won:
+		call = "A    Next  /  "+L.TITLES[level+1] if level<7 else "A    Complete!   Replay"
+	elif flash>0:
+		call = "Miss   /   Check this case"
+	box(913,428,320,50,MINT if won else (RED if flash>0 else INK))
+	label(1073,460,call,20,INK if won or flash>0 else WHITE,true)
+	var first = 0 if level>=6 else 2
+	var width = 1208.0/(6-first)
+	for i in range(first,6):
+		var x = 36+(i-first)*width
+		var focus = cursor==i and not won
+		var active = choices[i].size()>1
+		box(x,517,width-6,102,GOLD if focus else PANEL)
+		label(x+16,548,["Q1 · Trace","V1 · Trace","Query","Key","Value","Mask"][i],20,INK if focus else DIM)
+		label(x+16,594,M.LABELS[ports[i]],26,INK if focus else (WHITE if active else DIM))
+		if active:
+			label(x+width-42,580,"↕",26,INK if focus else MINT)
+	label(38,677,"← →   Port       ↑ ↓   Edit       A   %s       X   Retry       LB  RB   Case       Start   Quit"%action,22,WHITE)
+	if won and flash>0:
+		for i in 48:
+			var t = 1-flash
+			var pos = Vector2(1073,430)+Vector2.from_angle(i*2.4)*(80+i*5)*t+Vector2(0,160*t*t)
+			draw_circle(pos,5*flash,PALETTE[i%5])
