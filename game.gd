@@ -102,10 +102,7 @@ func begin(retry=false):
 		attempt = 1
 	submission = 0
 	beam_x = null
-	if level==L.DETECTOR:
-		ports = [0,0,0,0]
-		cursor = 0
-	elif level in [L.RELAY,L.RESIDUAL]:
+	if level in [L.RELAY,L.RESIDUAL,L.DETECTOR]:
 		ports = [0,0,0,0,0] if level==L.RESIDUAL else [0,0,0,0]
 		cursor = 0
 	elif level==L.ORBIT:
@@ -574,7 +571,7 @@ func draw_detector(sample):
 			gem(87,y,"ABC"[row],22)
 			label(160,y+8,"× %d"%ports[row],24,GOLD if active else WHITE,true)
 		else:
-			label(65,y+8,"Bias    −%d"%ports[3],23,GOLD if active else WHITE)
+			label(56,y+8,"Threshold  %d"%ports[3],19,GOLD if active else WHITE)
 		if active:
 			label(207,y+7,"◀ ▶",16,GOLD,true)
 	label(65,454,"Fire",23)
@@ -591,7 +588,7 @@ func draw_detector(sample):
 				gem(x,y,"ABC"[d],20)
 			else:
 				draw_circle(Vector2(x,y),6,INK)
-		var score = int(trace[1][i])-ports[3]
+		var score = int(trace[1][i])
 		label(x,380,"%+d"%score,24,MINT if score>0 else DIM,true)
 		var fire = trace[0][i]>0
 		var target = sample.targets[i]
@@ -614,6 +611,6 @@ func draw_detector(sample):
 	label(1073,405,"Gold rings mark targets",19,GOLD,true)
 	box(36,508,1208,104,PANEL)
 	label(60,550,"Shared weights",23,MINT)
-	label(60,586,"Each column adds its wired clues and bias.",21)
+	label(60,586,"Sum = wired clues − threshold (negative bias).",21)
 	label(625,550,"Feed-forward",23,MINT)
 	label(625,586,"Fire = 2 × ReLU(sum)     •     ReLU keeps only positives",21)

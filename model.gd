@@ -112,9 +112,9 @@ static func detect(inputs,weights,bias):
 	var sums = []
 	var output = []
 	for clues in inputs:
-		var total = 0.0
+		var total = float(bias)
 		for d in weights.size():
 			total += clues[d]*weights[d]
 		sums.append(total)
-		output.append(2.0*maxf(0.0,total+bias))
+		output.append(2.0*maxf(0.0,total))
 	return [output,sums]

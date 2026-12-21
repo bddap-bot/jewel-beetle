@@ -182,12 +182,22 @@ func test_return():
 	press(game,"RAA")
 	assert(game.level==L.DETECTOR and not game.revealed)
 	deal = game.batch
-	press(game,"RDRDRDRR")
+	press(game,"RDRDRDRRR")
+	assert(game.ports==[1,1,1,2] and game.moves==5)
 	assert(game.matches==1)
 	press(game,"A")
 	assert(not game.won and game.matches==1 and game.sample_index==1)
 	press(game,"X")
 	assert(game.batch==deal)
+	press(game,detector_answer(5 if deal[0].required==3 else 3)+"A")
+	assert(not game.won and game.matches==1)
+	var hidden = deal[game.sample_index]
+	var false_alarm = false
+	for i in 8:
+		if game.trace[0][i]>0 and not hidden.targets[i]:
+			false_alarm = true
+	assert(false_alarm)
+	press(game,"X")
 	press(game,detector_answer(deal[0].required))
 	var targets = deal[5].targets
 	targets[0] = not targets[0]
@@ -343,6 +353,13 @@ func test_detector():
 	var pairs = []
 	for trial in 16:
 		var batch = L.cases(L.DETECTOR)
+		assert(batch.size()==6)
+		var sequences = []
+		for sample in batch.slice(1):
+			assert(sample.inputs not in sequences)
+			sequences.append(sample.inputs)
+			for mask in 8:
+				assert([mask%2,(mask/2)%2,(mask/4)%2] in sample.inputs)
 		var pair = batch[0].required
 		if pair not in pairs:
 			pairs.append(pair)
@@ -361,7 +378,7 @@ func test_detector():
 								var expected = (total-threshold)*2 if total>threshold else 0
 								var target = {3:x[0]*x[1],5:x[0]*x[2],6:x[1]*x[2]}[pair]==1
 								assert(sample.targets[i]==target)
-								assert(result[1][i]==total and result[0][i]==expected)
+								assert(result[1][i]==total-threshold and result[0][i]==expected)
 								if (expected>0)!=target:
 									correct = false
 							assert(L.hit(sample,result)==correct)
