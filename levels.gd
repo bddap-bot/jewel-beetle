@@ -16,7 +16,7 @@ const RESIDUAL = 10
 const DETECTOR = 11
 const STACK = 12
 const ENCODER = 13
-const WIRES = [[T,S,G],[T,S,G],[T,S,G],[P,C,O]]
+const ENCODER_WIRES = [[T,S,G],[T,S,G],[T,S,G],[P,C,O]]
 const SHARE = 0.49
 const MIX = [[1.0,0.0],[0.5,0.5],[0.0,1.0]]
 const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit","Split relay","Lifeline","Spark gap","Steady pulse","Twin currents"]
@@ -122,30 +122,32 @@ static func encoder_cases():
 		letters.shuffle()
 		var left = randi_range(0,probe-1)
 		var right = randi_range(probe+1,7)
-		var decoys = [letters[1],letters[2],letters[3],letters[4],letters[1],letters[4]]
-		if probe==1:
-			decoys = [letters[1],letters[4],letters[1],letters[4],letters[1],letters[4]]
+		# The two target letters also appear as keys. Give them different
+		# values so reversing query and key cannot collect both decoys.
+		var decoys = [[2,1],[3,4],[1,4],[4,1],[1,0],[4,0]]
 		decoys.shuffle()
 		var keys = ""
 		var values = ""
 		for i in 8:
-			keys += letters[0] if i in [left,right] else decoys.pop_back()
-			if i==left or i==right:
+			if i in [left,right]:
+				keys += letters[0]
 				values += letters[2] if i==left else letters[3]
 			else:
-				values += letters[0] if i==probe else [letters[0],letters[1],letters[4]].pick_random()
+				var pair = decoys.pop_back()
+				keys += letters[pair[0]]
+				values += letters[0] if i==probe else letters[pair[1]]
 		var channels = [values,keys]
 		batch.append({"tokens":channels[swap],"tags":channels[1-swap],"probe":probe,"targets":[values[left],values[right]]})
 	return batch
 
-static func wiring(ports):
+static func encoder_wiring(ports):
 	var wires = []
-	for i in WIRES.size():
-		wires.append(WIRES[i][ports[i]+1])
+	for i in ENCODER_WIRES.size():
+		wires.append(ENCODER_WIRES[i][ports[i]+1])
 	return wires
 
 static func encoder_pass(sample,ports):
-	var w = wiring(ports)
+	var w = encoder_wiring(ports)
 	return M.encode(M.rows(sample.tokens,sample.tags),w[0],w[1],w[2],w[3])
 
 static func cases(n):

@@ -236,7 +236,7 @@ func test_return():
 	press(game,"AA")
 	assert(game.level==L.ENCODER and not game.revealed)
 	deal = game.batch
-	var path = encoder_answer(deal[1])
+	var path = encoder_answer(deal[0])
 	press(game,path.left(6)+"A")
 	assert(not game.won and game.matches==0)
 	press(game,"X")
@@ -251,7 +251,7 @@ func test_return():
 	assert(game.won and game.profile.get_value("best",str(L.ENCODER))==4)
 	press(game,"R")
 	assert(game.batch!=deal and not game.revealed)
-	press(game,encoder_answer(game.batch[1])+"AA")
+	press(game,encoder_answer(game.batch[0])+"AA")
 	assert(game.level==0)
 	game.free()
 	print("Campaign, steering miss, retry, best and lap verified")
@@ -526,10 +526,12 @@ func encoder_answer(sample):
 	return "RDLDRDR"
 
 func test_encoder():
+	seed(24)
+	var distances = [[],[]]
 	var layouts = []
 	for trial in 8:
 		var batch = L.cases(L.ENCODER)
-		var answer = encoder_answer(batch[1])
+		var answer = encoder_answer(batch[0])
 		if answer not in layouts:
 			layouts.append(answer)
 		assert(batch.size()==6)
@@ -544,14 +546,19 @@ func test_encoder():
 			var left = keys.find(match_key)
 			var right = keys.rfind(match_key)
 			assert(left<sample.probe and sample.probe<right)
+			distances[0].append(sample.probe-left)
+			distances[1].append(right-sample.probe)
 			assert(sample.targets==[values[left],values[right]] and values[left]!=values[right])
 		var wins = 0
+		var previews = 0
 		for code in 81:
 			var ports = [code%3-1,code/3%3-1,code/9%3-1,code/27-1]
 			var solved = true
 			for sample in batch:
 				var actual = L.encoder_pass(sample,ports)
 				check_encoder(sample,ports,actual)
+				if sample==batch[0] and L.hit(sample,actual):
+					previews += 1
 				if not L.hit(sample,actual):
 					solved = false
 			if solved:
@@ -565,8 +572,10 @@ func test_encoder():
 					assert(not L.hit(sample,result))
 					result.memory[sample.probe][d] = 0.49
 					assert(L.hit(sample,result))
-		assert(wins==1)
+		assert(wins==1 and previews==1)
 	assert(layouts.size()==2)
+	for offsets in distances:
+		assert(offsets.min()<offsets.max())
 	print("Twin currents: 81 wirings on 48 sources, all rows verified, one solution per deal at par 4")
 
 func check_encoder(sample,p,actual):
