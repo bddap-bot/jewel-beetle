@@ -8,6 +8,9 @@ For a compact index, run `jq -r '[.id,.name] | @tsv' catalog/levers.jsonl`.
 Run `python3 catalog/check.py` to check the graph offline, or `./build` for
 the complete suite.
 
+See the [contributor guide](../CONTRIBUTING.md) for evidence rules, sampling
+and an annotated group dance example.
+
 ## Schema
 
 Each UTF-8 line is one JSON object. Fields are required nonblank strings
@@ -25,14 +28,3 @@ Assign the next integer above every current and retired lever ID, starting
 at CHL-0001 with at least four digits. Never renumber. On merge, move
 alternate names and edges to the survivor, combine duplicate edges and
 point all redirects directly at the survivor.
-
-Use `known` for an established cause, `hypothesised` for a proposed
-explanation and `unknown` when the cause is unresolved. State what remains
-unknown in `cause`. Identify contested interpretations explicitly. Separate
-immediate mechanisms from claims about evolutionary origins. Cite freely
-readable evidence and distinguish measurements from design proposals.
-The checker validates structure and references. Review the papers to
-assess the claims.
-
-The group dance example illustrates two independent contributions in one
-experiment. It is a seed example outside any ranked sample.
