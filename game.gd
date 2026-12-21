@@ -39,7 +39,7 @@ var profile = ConfigFile.new()
 var tones = []
 var player = AudioStreamPlayer.new()
 
-@onready var mark = icon("res://icon-64.png")
+var window_icon: Texture2D
 
 func icon(path: String) -> Texture2D:
 	# Running directly from a source archive skips the editor import.
@@ -49,7 +49,8 @@ func icon(path: String) -> Texture2D:
 
 func _ready():
 	if DisplayServer.get_name() != "headless":
-		DisplayServer.set_icon(icon("res://icon-32.png").get_image())
+		window_icon = icon("res://icon-32.png")
+		DisplayServer.set_icon(window_icon.get_image())
 	add_child(player)
 	for hz in [196,330,440,554,660,880,990,1320]:
 		var data = PackedByteArray()
@@ -277,9 +278,18 @@ func gem(x,y,s,r=23):
 	draw_colored_polygon([points[3],points[4],points[5],points[0],Vector2(x,y)],Color(1,1,1,0.24))
 	label(x,y+r*0.33,s,int(r),INK,true)
 
+func beetle():
+	if window_icon: draw_texture(window_icon,Vector2(39,29)); return
+	for side in [-1,1]:
+		var a = Vector2(55,46)
+		for i in [-1,0,1]:
+			draw_line(a+Vector2(0,i*7),a+Vector2(side*22,i*13),GOLD,2,true)
+		draw_circle(a+Vector2(0,-13),7,GOLD)
+		draw_colored_polygon([a+Vector2(side*2,-10),a+Vector2(side*13,-8),a+Vector2(side*16,5),a+Vector2(side*2,20)],MINT if side==1 else Color("39b2c8"))
+
 func _draw():
 	box(0,0,1280,720,INK)
-	draw_texture(mark,Vector2(23,13))
+	beetle()
 	label(91,53,"JEWEL BEETLE",23,MINT)
 	for i in L.TITLES.size():
 		box(315+i*43,40,35,8,MINT if i<level or (i==level and won) else (GOLD if i==level else PANEL))

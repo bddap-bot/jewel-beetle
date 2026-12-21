@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parent
 svg = ET.parse(root / "logo.svg")
-for size in (512, 64, 32):
+for size in (512, 32):
     if size == 32:
         # Keep the feet on the bottle and leave daylight under the leaf.
         beetle = svg.find(".//*[@id='beetle']")
