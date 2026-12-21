@@ -534,8 +534,8 @@ func draw_skip(sample,qx):
 	var tint = MINT if connected else RED
 	var focus = cursor==4 and not won
 	box(36,588,1208,39,INK)
-	box(36,588,225,39,GOLD if focus else INK)
-	label(149,615,"Skip   ← Cut   Add →",21,INK if focus else WHITE,true)
+	box(36,588,295,39,GOLD if focus else INK)
+	label(183,615,"Residual   ← Cut   Restore →",21,INK if focus else WHITE,true)
 	var start = Vector2(qx,299)
 	var corner = Vector2(qx,331)
 	var bend = Vector2(885,331)
