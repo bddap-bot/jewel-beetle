@@ -24,13 +24,19 @@ evidence for a claim.
 - In `mechanism`, identify the cue and the experience. Say what people
   reported, what was measured and under which conditions. Keep uncertain
   experiences with explicit caveats. Identify disputes and missing evidence.
-- In `cause`, explain why the cue might work. Separate the immediate
-  explanation from the evolutionary origin. For new entries use `status`
-  for the evolutionary explanation. Use `known` for an established origin,
-  `hypothesised` for a specific proposal supported by a citation, and
-  `unknown` when the origin is unresolved. State what remains unknown in
-  `cause` and flag competing explanations. Evidence of a present-day
-  benefit alone cannot establish how the response evolved.
+- For each response, search for published accounts of its function or
+  evolution. Check comparative, developmental and cross-cultural evidence
+  and criticisms of the proposed accounts. In `cause`, distinguish what
+  triggers the response from what it might accomplish and how it arose.
+  Name the proponents, cite the source in `sources` and describe the main
+  rival where one exists. If an account concerns a broader capacity, say
+  how it might apply here and where the evidence stops.
+- Use `status` = `known` only for an established evolutionary origin.
+  Use `hypothesised` for a cited functional or evolutionary proposal.
+  A present-day benefit alone cannot establish how a response evolved.
+  An illusion, for example, might be a side effect of a useful process.
+  Use `unknown` only if the search found no such proposal and describe
+  the search in `cause`.
 - In `application`, propose a concrete design change and say what response
   it might evoke. A comparison that holds other cues constant helps readers
   see which lever the design targets.
@@ -48,7 +54,7 @@ supports different parts of the entry in different ways.
 | `aliases` | “Synchrony-induced bonding” names the same response. Exertion can vary separately, so it has its own link to CHL-0003. |
 | `how` and `source` | The methods document identical movement cards and a verbal cue to switch. The comparison group had different cards. Matching gestures on cue makes coordination visible, which may help dancers feel closer. |
 | `mechanism` | Dancers doing the same moves reported a larger increase in bonding with fellow dancers. The study found no comparable benefit for absent classmates. |
-| `cause` and `status` | The seed’s `hypothesised` refers to a possible blurring of self and partner. The discussion questions whether that account extends to large groups. The evolutionary origin is **unknown**, the status to record for that question. |
+| `cause` and `status` | Tarr and colleagues suggest that moving together helps groups bond. Blurring self and partner is a possible mechanism. Mehr and colleagues propose that coordinated displays advertise coalition strength, in which case closeness could be incidental. The status is `hypothesised` because the accounts disagree about what coordination evolved to do. |
 | `application` | Try a shared sequence with partners in view, then compare separate sequences on the same beat. This is a proposed design test. |
 
 ## Select and link examples
