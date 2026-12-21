@@ -85,3 +85,19 @@ static func run(case, p):
 static func symbol(v):
 	var hi = v.max()
 	return "ABCDE"[v.find(hi)] if hi > 0.5 and v.find(hi)<5 else "·"
+
+static func parallel(case,ports):
+	var x = rows(case[0],case[1])
+	var probe = case[2]
+	var heads = []
+	for h in 2:
+		var query = rotate_key(x[probe][SLOT],[ports[h],ports[h]])
+		heads.append(head(x,probe,query,SLOT,[TOKEN,TAG][h],OPEN))
+	var output = []
+	for row in 2:
+		var right = (ports[2+row]+1)*0.5
+		var channel = []
+		for d in D:
+			channel.append((1-right)*heads[0][0][d]+right*heads[1][0][d])
+		output.append(channel)
+	return [output,heads]

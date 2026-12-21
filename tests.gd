@@ -51,6 +51,7 @@ func _init():
 			assert(at<4 and sample[3]==sample[0][at+1])
 		assert(cheapest(L.INDUCTION,batch,[],0,true)==L.PAR[L.INDUCTION])
 	test_orbit()
+	test_relay()
 	call_deferred("test_return")
 	create_timer(0.4).timeout.connect(quit)
 	print("256 unseen successor tags recovered")
@@ -124,6 +125,21 @@ func test_return():
 	assert(game.batch==deal and game.won and game.matches==6)
 	assert(game.profile.get_value("best",str(L.ORBIT))==4)
 	press(game,"A")
+	assert(game.level==L.RELAY)
+	deal = game.batch
+	press(game,"EA")
+	assert(game.revealed and not game.won)
+	press(game,"E")
+	assert(game.sample_index==1)
+	press(game,"X")
+	assert(game.batch==deal and game.moves==0)
+	var answer = relay_answer(deal[0])
+	for i in 4:
+		press(game,"L" if answer[i]<0 else "R")
+		press(game,"D")
+	press(game,"A")
+	assert(game.won and game.matches==6 and game.profile.get_value("best",str(L.RELAY))==4)
+	press(game,"A")
 	assert(game.level==0)
 	game.free()
 	print("Campaign, steering miss, retry, best and lap verified")
@@ -169,3 +185,56 @@ func test_orbit():
 					assert(abs(fast)+abs(slow)==L.PAR[L.ORBIT])
 	assert(seen.size()>80)
 	print("49 rotations checked against cosine reference on ",seen.size()," sequences. Unique solution at par 4")
+
+func relay_answer(sample):
+	var first = sample[3][0]
+	var token_first = sample[0][sample[2]-1]==first or sample[0][sample[2]+1]==first
+	var offset = -1 if sample[0][sample[2]-1] in sample[3] else 1
+	return [offset,-offset,-1,1] if token_first else [offset,-offset,1,-1]
+
+func test_relay():
+	var solutions = {}
+	for deal in 16:
+		var batch = L.cases(L.RELAY)
+		var answer = relay_answer(batch[0])
+		solutions[str(answer)] = true
+		assert(answer==relay_answer(batch[1]))
+		for a in range(-1,2):
+			for b in range(-1,2):
+				for u in range(-1,2):
+					for v in range(-1,2):
+						var ports = [a,b,u,v]
+						var solves = true
+						for sample in batch:
+							var result = M.parallel(sample,ports)
+							check_projection(sample,ports,result)
+							if not L.hit(sample,result):
+								solves = false
+						assert(solves==(ports==answer))
+						if solves:
+							assert(abs(a)+abs(b)+abs(u)+abs(v)==L.PAR[L.RELAY])
+	assert(solutions.size()==4)
+	print("Split relay: 81 settings on 96 cases, both heads required, four solutions across deals at par 4")
+
+func check_projection(sample,ports,result):
+	var values = []
+	for h in 2:
+		var raw = []
+		var total = 0.0
+		for j in sample[h].length():
+			var delta = sample[2]+ports[h]-j
+			raw.append(exp(9*(cos(delta)+cos(0.6*delta))))
+			total += raw[j]
+		var value = M.unit(-1)
+		for j in raw.size():
+			assert(abs(result[1][h][1][j]-raw[j]/total)<1e-10)
+			value["ABCDE".find(sample[h][j])] += raw[j]/total
+		for d in 16:
+			assert(abs(result[1][h][0][d]-value[d])<1e-10)
+		values.append(value)
+	for row in 2:
+		for d in 16:
+			var left = values[0][d]
+			var right = values[1][d]
+			var expected = [left,(left+right)/2,right][ports[row+2]+1]
+			assert(abs(result[0][row][d]-expected)<1e-10)

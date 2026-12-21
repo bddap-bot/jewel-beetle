@@ -92,7 +92,7 @@ func begin(retry=false):
 		var fresh = mode=="fresh"
 		batch = L.fresh_induction() if fresh else L.cases(level)
 		board = "stage-%d"%(level+1)
-		revealed = level!=L.ORBIT
+		revealed = level<L.ORBIT
 		if fresh or level>=7:
 			board = JSON.stringify(batch)
 			while fresh and visits.has(board):
@@ -102,7 +102,10 @@ func begin(retry=false):
 		attempt = 1
 	submission = 0
 	beam_x = null
-	if level==L.ORBIT:
+	if level==L.RELAY:
+		ports = [0,0,0,0]
+		cursor = 0
+	elif level==L.ORBIT:
 		ports = [0,0]
 	else:
 		choices = L.FRESH_CHOICES if mode=="fresh" else L.CHOICES[level]
@@ -123,6 +126,8 @@ func visible_count():
 	return batch.size() if revealed else 1
 
 func evaluate(sample):
+	if level==L.RELAY:
+		return M.parallel(sample,ports)
 	return M.steer(sample,ports) if level==L.ORBIT else M.run(sample,ports)
 
 func refresh():
@@ -172,6 +177,17 @@ func _input(event):
 			level = (level+1)%L.TITLES.size()
 			begin()
 			ping(3)
+	elif level==L.RELAY and action<4:
+		if action>=2:
+			cursor = posmod(cursor+(1 if action==3 else -1),4)
+			ping(1)
+		else:
+			var next = clampi(ports[cursor]+action*2-1,-1,1)
+			if next!=ports[cursor]:
+				ports[cursor] = next
+				moves += 1
+				refresh()
+				ping(6 if matches==visible_count() else 2+cursor)
 	elif level==L.ORBIT and action<4:
 		var pair = 0 if action<2 else 1
 		var step = 1 if action in [1,2] else -1
@@ -257,7 +273,7 @@ func _draw():
 	beetle()
 	label(91,53,"JEWEL BEETLE",23,MINT)
 	for i in L.TITLES.size():
-		box(346+i*52,40,44,8,MINT if i<level or (i==level and won) else (GOLD if i==level else PANEL))
+		box(330+i*49,40,41,8,MINT if i<level or (i==level and won) else (GOLD if i==level else PANEL))
 	label(842,51,"EDITS  %02d     PAR  %02d     BEST  %s"%[moves,L.PAR[level],profile.get_value("best",str(level),"—")],21,GOLD)
 	box(36,82,1208,2,PANEL)
 	var title = L.TITLES[level]
@@ -271,21 +287,24 @@ func _draw():
 	var spacing = 730.0/count
 	box(36,156,850,333,PANEL)
 	box(902,156,342,333,PANEL)
-	if level==L.ORBIT:
+	if level==L.RELAY:
+		draw_relay(sample,spacing,probe)
+	elif level==L.ORBIT:
 		draw_orbit(sample,spacing,probe)
 	else:
 		draw_ports_board(sample,count,spacing,probe)
 	label(926,191,"CASE  %02d / %02d"%[sample_index+1,batch.size()],19,DIM)
 	label(1090,191,"%d/%d PASS"%[matches,batch.size()] if revealed else "5 UNSEEN",19,MINT)
-	label(993,239,"OUTPUT",17,DIM,true)
-	label(1150,239,"TARGET",17,DIM,true)
-	gem(993,295,M.symbol(trace[0]),44)
-	gem(1150,295,sample[3],44)
-	var mass = trace[0]["ABCDE".find(sample[3])]
-	var tint = MINT if L.hit(sample,trace) else GOLD
-	box(928,363,289,10,INK)
-	box(928,363,289*mass,10,tint)
-	label(1073,406,"%.1f%%   /   98%% required"%(mass*100),20,tint,true)
+	if level!=L.RELAY:
+		label(993,239,"OUTPUT",17,DIM,true)
+		label(1150,239,"TARGET",17,DIM,true)
+		gem(993,295,M.symbol(trace[0]),44)
+		gem(1150,295,sample[3],44)
+		var mass = trace[0]["ABCDE".find(sample[3])]
+		var tint = MINT if L.hit(sample,trace) else GOLD
+		box(928,363,289,10,INK)
+		box(928,363,289*mass,10,tint)
+		label(1073,406,"%.1f%%   /   98%% required"%(mass*100),20,tint,true)
 	var action = "Lock" if matches==batch.size() else "Test all"
 	if won:
 		action = "Next" if level+1<L.TITLES.size() else "Replay"
@@ -299,7 +318,9 @@ func _draw():
 		call = "Miss   /   Check this case"
 	box(913,428,320,50,MINT if won else (RED if flash>0 else INK))
 	label(1073,460,call,20,INK if won or flash>0 else WHITE,true)
-	if level==L.ORBIT:
+	if level==L.RELAY:
+		label(38,653,"↑ ↓   Row      ← →   Aim / mix      A   %s      X   Retry      %sStart   Quit"%[action,"LB  RB   Case      " if revealed else ""],22)
+	elif level==L.ORBIT:
 		draw_controls(action)
 	else:
 		draw_ports(action)
@@ -434,3 +455,56 @@ func draw_controls(action):
 				draw_circle(Vector2(cx,560),25,GOLD,true,-1,true)
 			label(cx,568,"%+d"%step if step else "0",21,INK if active else WHITE,true)
 	label(38,653,"Align gold Q with both key hands.     A   %s     X   Retry     %sStart   Quit"%[action,"LB  RB   Case     " if revealed else ""],21)
+
+func draw_relay(sample,spacing,probe):
+	var start = 145+spacing/2
+	box(start+probe*spacing-40,162,80,318,Color(GOLD,0.12))
+	for i in sample[0].length():
+		label(start+i*spacing,197,"Q" if i==probe else str(i+1),21,GOLD if i==probe else DIM,true)
+	label(948,235,"OUT",17,DIM,true)
+	label(1042,235,"GOAL",17,DIM,true)
+	label(1159,235,"Need 98%",17,DIM,true)
+	for h in 2:
+		var tint = [MINT,PALETTE[4]][h]
+		var y = 263+136*h
+		var focus = cursor==h and not won
+		var weights = trace[1][h][1]
+		box(42,y-51,110,104,GOLD if focus else INK)
+		label(97,y-16,["H1 Token","H2 Tag"][h],19,INK if focus else tint,true)
+		label(97,y+26,"← %+d →"%ports[h],22,INK if focus else WHITE,true)
+		for i in weights.size():
+			var x = start+i*spacing
+			gem(x,y,sample[h][i],29)
+			box(x-34,y+46,68,7,INK)
+			box(x-34,y+46,68*weights[i],7,tint)
+			if weights[i]>0.5:
+				draw_arc(Vector2(x,y),36+2*sin(clock*6),0,TAU,48,tint,4,true)
+		var out = trace[0][h]
+		var target = sample[3][h]
+		var mass = out["ABCDE".find(target)]
+		var cy = 286+h*91
+		gem(948,cy,M.symbol(out),35)
+		gem(1042,cy,target,35)
+		box(1100,cy+17,118,7,INK)
+		box(1100,cy+17,118*mass,7,MINT if mass>=0.98 else GOLD)
+		label(1159,cy+2,"%.1f%%"%(100*mass),22,MINT if mass>=0.98 else GOLD,true)
+		var py = 531+56*h
+		var active = cursor==h+2 and not won
+		box(36,py-25,1208,50,PANEL)
+		box(36,py-25,200,50,GOLD if active else PANEL)
+		label(136,py+8,"Project  %d"%(h+1),22,INK if active else WHITE,true)
+		for source in 2:
+			var x = 300+source*285
+			var color = [MINT,PALETTE[4]][source]
+			var weight = (1+ports[2+h]*(2*source-1))*0.5
+			label(x,py+8,"%.1f × H%d"%[weight,source+1],22,color if weight else DIM,true)
+			gem(x+94,py,M.symbol(trace[1][source][0]),23)
+			var a = Vector2(x+125,py)
+			var b = a+Vector2(78,0)
+			draw_line(a,b,color if weight else INK,2+weight*4)
+			if weight:
+				draw_circle(a.lerp(b,fmod(clock*1.6,1)),5,WHITE)
+		label(523,py+8,"+",24)
+		label(818,py+8,"=",24)
+		gem(881,py,M.symbol(out),25)
+		label(1081,py+8,"← H1     Mix     H2 →",21,GOLD if active else DIM,true)

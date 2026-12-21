@@ -11,12 +11,14 @@ const P = M.PAST
 const C = M.THROUGH
 const O = M.OPEN
 const ORBIT = 8
-const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit"]
+const RELAY = 9
+const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit","Split relay"]
 const GOALS = ["Match the probe token to a past token.","Return the tag on the matching token.",
 	"Find the token marked with the probe token.","Use the probe tag to find a past token. Read its tag.",
 	"Read the prior match’s tag. Cut out self and future.","Read the token two slots back at every probe.",
 	"Copy what followed this token last time.","Return the tag of the earlier match’s successor.",
-	"Pull the token two slots left of Q on every deal."]
+	"Pull the token two slots left of Q on every deal.",
+	"Aim at opposite neighbors of Q. Project the clues into target order."]
 const CHOICES = [
 	[[S],[T],[G,T],[T],[T],[P]],
 	[[S],[T],[T],[T],[T,G],[P]],
@@ -27,7 +29,7 @@ const CHOICES = [
 	[[S,D,B],[T],[T,G],[T,G,R],[T,G],[P]],
 	[[S,B,D],[G,T],[G,T,S],[G,T,S,R],[T,G],[O,C,P]]
 ]
-const PAR = [1,1,2,3,3,4,2,6,4]
+const PAR = [1,1,2,3,3,4,2,6,4,4]
 const DATA = [
 	[["BACDA","DCEAB",4,"A"]],
 	[["CEADC","BAEDD",4,"B"],["DBACB","ECAAD",4,"C"]],
@@ -50,7 +52,29 @@ static func orbit_cases():
 		batch.append([tokens,"AAAAAAAA",probe,target])
 	return batch
 
+static func relay_cases():
+	var batch = []
+	var offset = [-1,1].pick_random()
+	var swap = randi()%2
+	for probe in [3,1,6,4,2,5]:
+		var letters = ["A","B","C","D","E"]
+		letters.shuffle()
+		var tokens = ""
+		var tags = ""
+		for i in 8:
+			tokens += letters.pick_random()
+			tags += letters.pick_random()
+		# Disambiguate the four neighbors in both preview and transfer.
+		if probe in [3,1]:
+			tokens = tokens.substr(0,probe-1)+letters[0]+letters[1]+letters[2]+tokens.substr(probe+2)
+			tags = tags.substr(0,probe-1)+letters[3]+letters[1]+letters[4]+tags.substr(probe+2)
+		var clues = [tokens[probe+offset],tags[probe-offset]]
+		batch.append([tokens,tags,probe,clues[swap]+clues[1-swap]])
+	return batch
+
 static func cases(n):
+	if n==RELAY:
+		return relay_cases()
 	if n==ORBIT:
 		return orbit_cases()
 	if n < DATA.size():
@@ -90,6 +114,11 @@ static func fresh_induction():
 	return batch
 
 static func hit(sample,result):
+	if sample[3].length()==2:
+		for row in 2:
+			if result[0][row]["ABCDE".find(sample[3][row])]<0.98:
+				return false
+		return true
 	return result[0]["ABCDE".find(sample[3])] >= 0.98
 
 static func passes(batch,p):
