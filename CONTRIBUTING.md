@@ -54,7 +54,7 @@ supports different parts of the entry in different ways.
 | `aliases` | “Synchrony-induced bonding” names the same response. Exertion can vary separately, so it has its own link to CHL-0003. |
 | `how` and `source` | The methods document identical movement cards and a verbal cue to switch. The comparison group had different cards. Matching gestures on cue makes coordination visible, which may help dancers feel closer. |
 | `mechanism` | Dancers doing the same moves reported a larger increase in bonding with fellow dancers. The study found no comparable benefit for absent classmates. |
-| `cause` and `status` | Tarr and colleagues suggest that moving together helps groups bond. Blurring self and partner is a possible mechanism. Mehr and colleagues propose that coordinated displays advertise coalition strength, in which case closeness could be incidental. The status is `hypothesised` because the accounts disagree about what coordination evolved to do. |
+| `cause` and `status` | Tarr and colleagues suggest that moving together helps groups bond. They doubt that dancers feel merged with every partner in a large group. Mehr and colleagues propose that coordinated displays advertise coalition strength, in which case closeness could be incidental. Both accounts propose a function. Neither establishes the evolutionary origin, so the status is `hypothesised`. |
 | `application` | Try a shared sequence with partners in view, then compare separate sequences on the same beat. This is a proposed design test. |
 
 ## Select and link examples
