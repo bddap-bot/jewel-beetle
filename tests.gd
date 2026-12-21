@@ -56,6 +56,7 @@ func _init():
 	test_detector()
 	test_stack()
 	test_encoder()
+	test_cross()
 	call_deferred("test_return")
 	create_timer(0.4).timeout.connect(quit)
 	print("256 unseen successor tags recovered")
@@ -252,6 +253,25 @@ func test_return():
 	press(game,"R")
 	assert(game.batch!=deal and not game.revealed)
 	press(game,encoder_answer(game.batch[0])+"AA")
+	assert(game.level==L.CROSS and not game.revealed)
+	deal = game.batch
+	path = cross_answer(deal[0])
+	press(game,path.left(6)+"A")
+	assert(not game.won and game.matches==0)
+	press(game,"X"+path)
+	var query_left = deal[5].left
+	var query_right = deal[5].right
+	deal[5].left = query_right
+	deal[5].right = query_left
+	press(game,"A")
+	assert(not game.won and game.matches==5 and game.sample_index==5)
+	deal[5].left = query_left
+	deal[5].right = query_right
+	press(game,"A")
+	assert(game.won and game.profile.get_value("best",str(L.CROSS))==4)
+	press(game,"R")
+	assert(game.batch!=deal and not game.revealed)
+	press(game,cross_answer(game.batch[0])+"AA")
 	assert(game.level==0)
 	game.free()
 	print("Campaign, steering miss, retry, best and lap verified")
@@ -608,3 +628,66 @@ func check_encoder(sample,p,actual):
 				expected["ABCDE".find(channels[p[2]+1][j])] += mass
 		for d in 16:
 			assert(abs(actual.memory[i][d]-expected[d])<1e-9)
+
+func cross_answer(sample):
+	var path = ""
+	for i in 4:
+		var slot = sample.keys_in.find(sample.left[i])
+		var value = sample.tags[sample.keys_in.find(sample.tags[slot])]
+		path += "LD" if value==sample.targets[i] else "RD"
+	return path
+
+func test_cross():
+	for deal in 8:
+		var batch = L.cases(L.CROSS)
+		var answer = cross_answer(batch[0])
+		var sources = [[],[],[],[]]
+		for sample in batch:
+			assert(cross_answer(sample)==answer)
+			var winners = 0
+			for code in 81:
+				var ports = []
+				for i in 4:
+					ports.append(int(code/pow(3,i))%3-1)
+				var actual = L.cross_pass(sample,ports)
+				check_cross(sample,ports,actual)
+				if not L.hit(sample,actual):
+					continue
+				winners += 1
+				assert(4-ports.count(0)==L.PAR[L.CROSS])
+				var used = []
+				for i in 4:
+					var weights = actual.steps[i].weights
+					var slot = weights.find(weights.max())
+					assert(slot not in used)
+					used.append(slot)
+					sources[i].append(slot)
+			assert(winners==1)
+		for slots in sources:
+			for slot in 5:
+				assert(slot in slots)
+	print("Switchboard: 81 settings on 48 cases, four distinct sources, unique par 4")
+
+func check_cross(sample,ports,actual):
+	# The encoder has one matching key per row, with logit 9 against four zeros.
+	var z = exp(9.0)+4.0
+	for i in 4:
+		var weights = []
+		var total = 0.0
+		for key in sample.keys_in:
+			var score = 0.0
+			if sample.left[i]==key:
+				score += 4.5*(1-ports[i])
+			if sample.right[i]==key:
+				score += 4.5*(1+ports[i])
+			weights.append(exp(score))
+			total += exp(score)
+		var expected = M.unit(-1)
+		for j in 5:
+			var w = weights[j]/total
+			assert(abs(w-actual.steps[i].weights[j])<1e-9)
+			for k in 5:
+				var inner = exp(9.0) if sample.tags[j]==sample.keys_in[k] else 1.0
+				expected["ABCDE".find(sample.tags[k])] += w*inner/z
+		for d in 16:
+			assert(abs(expected[d]-actual.steps[i].output[d])<1e-9)

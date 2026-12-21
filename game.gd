@@ -137,6 +137,8 @@ func visible_count():
 	return batch.size() if revealed else 1
 
 func evaluate(sample):
+	if level==L.CROSS:
+		return L.cross_pass(sample,ports)
 	if level==L.ENCODER:
 		return L.encoder_pass(sample,ports)
 	if level==L.STACK:
@@ -311,7 +313,9 @@ func _draw():
 	var spacing = 730.0/count if count else 0
 	box(36,156,850,333,PANEL)
 	box(902,156,342,333,PANEL)
-	if level==L.ENCODER:
+	if level==L.CROSS:
+		draw_cross(sample)
+	elif level==L.ENCODER:
 		draw_encoder(sample)
 	elif level==L.STACK:
 		draw_stack(sample)
@@ -766,3 +770,59 @@ func draw_encoder(sample):
 		box(x-60,343,120,10,INK)
 		box(x-60,343,120*mass,10,color)
 		label(x,390,"%.2f%%"%(100*mass),22,color,true)
+
+func draw_cross(sample):
+	label(56,192,"DECODER   /   QUERY",20,DIM)
+	label(610,192,"ENCODER",20,DIM)
+	label(744,192,"KEY",18,DIM,true)
+	label(832,192,"VALUE",18,DIM,true)
+	for j in trace.memory.size():
+		var y = 236+55*j
+		var mass = trace.steps[cursor].weights[j]
+		if mass>0.01:
+			box(594,y-24,277,48,Color("254850"))
+		label(650,y+7,"%.1f%%"%(100*mass),19,MINT if mass>0.01 else DIM,true)
+		gem(744,y,M.symbol(trace.memory[j][0]))
+		gem(832,y,M.symbol(trace.memory[j][1]))
+	label(985,232,"OUTPUT",19,DIM,true)
+	label(1160,232,"TARGET",19,DIM,true)
+	for i in trace.steps.size():
+		var step = trace.steps[i]
+		var y = 248+66*i
+		var active = cursor==i
+		var tint = GOLD if active else DIM
+		box(48,y-29,256,58,GOLD if active else INK)
+		label(69,y+7,i+1,21,INK if active else WHITE,true)
+		label(185,y+7,["←","½","→"][ports[i]+1],23,INK if active else DIM,true)
+		for side in 2:
+			var x = 122+127*side
+			if ports[i]==2*side-1:
+				draw_circle(Vector2(x,y),27,WHITE,false,3,true)
+			gem(x,y,[sample.left,sample.right][side][i])
+		for j in step.weights.size():
+			var mass = step.weights[j]
+			if mass<0.01:
+				continue
+			var start = Vector2(305,y)
+			var end = Vector2(594,236+55*j)
+			draw_line(start,end,tint if active else Color("43607c"),2+3*mass,true)
+			var pos = end.lerp(start,fmod(clock+i*0.25,1.0))
+			gem(pos.x,pos.y,M.symbol(trace.memory[j][1]),17)
+		var target = sample.targets[i]
+		var mass = step.output["ABCDE".find(target)]
+		var color = MINT if mass>=0.98 else RED
+		var oy = 267+43*i
+		label(935,oy+7,i+1,19,tint,true)
+		gem(985,oy,M.symbol(step.output),21)
+		label(1068,oy+7,"%.1f%%"%(100*mass),19,color,true)
+		gem(1160,oy,target,21)
+		draw_circle(Vector2(1207,oy),6,color)
+	box(36,506,1208,105,PANEL)
+	label(59,548,"CROSS-ATTENTION    /    STEP %d"%(cursor+1),21,GOLD)
+	label(59,585,"Choose a query with ← →    •    Half mixes both keys",21)
+	var peak = trace.steps[cursor].weights.find(trace.steps[cursor].weights.max())
+	if ports[cursor]==0:
+		label(908,566,"Split signal",25,GOLD,true)
+	else:
+		label(908,566,"Query %s   →   Key %s   →   Value %s"%[M.symbol(trace.steps[cursor].query),
+			M.symbol(trace.memory[peak][0]),M.symbol(trace.memory[peak][1])],23,MINT,true)

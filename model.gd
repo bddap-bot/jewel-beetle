@@ -168,3 +168,17 @@ static func encode(source,query,key,value,mask):
 		memory.append(result[0])
 		attention.append(result[1])
 	return {"memory":memory,"attention":attention}
+
+static func cross_attention(source,decoder,mixes):
+	var context = encode(source,TAG,TOKEN,TAG,OPEN).memory
+	var memory = []
+	for j in source.size():
+		memory.append([source[j][TOKEN],context[j]])
+	var steps = []
+	for i in decoder.size():
+		var q = unit(-1)
+		for d in D:
+			q[d] = mixes[i][0]*decoder[i][TOKEN][d]+mixes[i][1]*decoder[i][TAG][d]
+		var result = head(memory,i,q,0,1,OPEN)
+		steps.append({"query":q,"weights":result[1],"output":result[0]})
+	return {"memory":memory,"steps":steps}
