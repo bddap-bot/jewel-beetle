@@ -118,6 +118,8 @@ func test_return():
 	assert(game.sample_index==0 and not game.revealed and game.matches==1)
 	press(game,"A")
 	assert(not game.won and game.revealed and game.sample_index==1)
+	press(game,"E")
+	assert(game.sample_index==2)
 	press(game,"XLLDDA")
 	assert(game.batch==deal and game.won and game.matches==6)
 	assert(game.profile.get_value("best",str(L.ORBIT))==4)
