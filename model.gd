@@ -100,3 +100,12 @@ static func parallel(case,offsets,projection):
 			channel.append(weights[0]*heads[0][0][d]+weights[1]*heads[1][0][d])
 		output.append(channel)
 	return [output,heads]
+
+static func residual(token,projected,connected):
+	var input = [unit(-1),unit(-1),token]
+	var update = [projected[0],projected[1],unit(-1)]
+	if connected:
+		for row in input.size():
+			for d in D:
+				update[row][d] += input[row][d]
+	return update

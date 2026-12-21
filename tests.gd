@@ -52,6 +52,7 @@ func _init():
 		assert(cheapest(L.INDUCTION,batch,[],0,true)==L.PAR[L.INDUCTION])
 	test_orbit()
 	test_relay()
+	test_residual()
 	call_deferred("test_return")
 	create_timer(0.4).timeout.connect(quit)
 	print("256 unseen successor tags recovered")
@@ -152,6 +153,32 @@ func test_return():
 	assert(not game.won and game.matches==5 and game.sample_index==5)
 	game.batch[5][3] = target
 	press(game,"AA")
+	assert(game.level==L.RESIDUAL)
+	deal = game.batch
+	for step in relay_answer(deal[0]):
+		press(game,"LD" if step<0 else "RD")
+	press(game,"A")
+	assert(not game.won and game.matches==0 and game.moves==4)
+	press(game,"R")
+	assert(game.matches==6)
+	press(game,"LA")
+	assert(not game.won and game.matches==0)
+	press(game,"X")
+	assert(game.batch==deal and game.revealed)
+	for step in relay_answer(deal[0]):
+		press(game,"LD" if step<0 else "RD")
+	var goal = deal[5][3]
+	deal[5][3] = goal.left(2)+("B" if goal[2]=="A" else "A")
+	press(game,"RA")
+	assert(not game.won and game.matches==5 and game.sample_index==5)
+	deal[5][3] = goal
+	press(game,"A")
+	assert(game.won and game.profile.get_value("best",str(L.RESIDUAL))==5)
+	press(game,"R")
+	assert(game.batch!=deal and not game.revealed and game.level==L.RESIDUAL)
+	for step in relay_answer(game.batch[0]):
+		press(game,"LD" if step<0 else "RD")
+	press(game,"RAA")
 	assert(game.level==0)
 	game.free()
 	print("Campaign, steering miss, retry, best and lap verified")
@@ -257,3 +284,29 @@ func check_projection(sample,ports,result):
 			var right = values[1][d]
 			var expected = [left,(left+right)/2,right][ports[row+2]+1]
 			assert(abs(result[0][row][d]-expected)<1e-10)
+
+func test_residual():
+	for deal in 8:
+		var batch = L.cases(L.RESIDUAL)
+		var answer = relay_answer(batch[0])+[1]
+		for index in 162:
+			var ports = []
+			var code = index
+			for row in 4:
+				ports.append(code%3-1)
+				code = floori(code/3.0)
+			ports.append(code)
+			var solves = true
+			for sample in batch:
+				var result = L.project(sample,ports)
+				check_projection(sample,ports,result)
+				var token = sample[0][sample[2]]
+				assert(sample[3][2]==token)
+				for d in M.D:
+					assert(result[0][2][d]==(code if d=="ABCDE".find(token) else 0))
+				if not L.hit(sample,result):
+					solves = false
+			assert(solves==(ports==answer))
+			if solves:
+				assert(ports.reduce(func(total,n): return total+abs(n),0)==L.PAR[L.RESIDUAL])
+	print("Lifeline: 162 wirings on 48 cases, only the full residual solves each deal at par 5")

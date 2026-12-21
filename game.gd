@@ -102,8 +102,8 @@ func begin(retry=false):
 		attempt = 1
 	submission = 0
 	beam_x = null
-	if level==L.RELAY:
-		ports = [0,0,0,0]
+	if level in [L.RELAY,L.RESIDUAL]:
+		ports = [0,0,0,0,0] if level==L.RESIDUAL else [0,0,0,0]
 		cursor = 0
 	elif level==L.ORBIT:
 		ports = [0,0]
@@ -126,7 +126,7 @@ func visible_count():
 	return batch.size() if revealed else 1
 
 func evaluate(sample):
-	if level==L.RELAY:
+	if level in [L.RELAY,L.RESIDUAL]:
 		return L.project(sample,ports)
 	return M.steer(sample,ports) if level==L.ORBIT else M.run(sample,ports)
 
@@ -173,19 +173,19 @@ func _input(event):
 		refresh()
 		ping(2)
 	elif won:
-		if level==L.RELAY and action==1:
+		if level in [L.RELAY,L.RESIDUAL] and action==1:
 			begin()
 			ping(3)
 		elif action == 4:
 			level = (level+1)%L.TITLES.size()
 			begin()
 			ping(3)
-	elif level==L.RELAY and action<4:
+	elif level in [L.RELAY,L.RESIDUAL] and action<4:
 		if action>=2:
-			cursor = posmod(cursor+(1 if action==3 else -1),4)
+			cursor = posmod(cursor+(1 if action==3 else -1),ports.size())
 			ping(1)
 		else:
-			var next = clampi(ports[cursor]+action*2-1,-1,1)
+			var next = clampi(ports[cursor]+action*2-1,0 if cursor==4 else -1,1)
 			if next!=ports[cursor]:
 				ports[cursor] = next
 				moves += 1
@@ -276,7 +276,7 @@ func _draw():
 	beetle()
 	label(91,53,"JEWEL BEETLE",23,MINT)
 	for i in L.TITLES.size():
-		box(330+i*49,40,41,8,MINT if i<level or (i==level and won) else (GOLD if i==level else PANEL))
+		box(330+i*45,40,37,8,MINT if i<level or (i==level and won) else (GOLD if i==level else PANEL))
 	label(842,51,"EDITS  %02d     PAR  %02d     BEST  %s"%[moves,L.PAR[level],profile.get_value("best",str(level),"—")],21,GOLD)
 	box(36,82,1208,2,PANEL)
 	var title = L.TITLES[level]
@@ -290,15 +290,15 @@ func _draw():
 	var spacing = 730.0/count
 	box(36,156,850,333,PANEL)
 	box(902,156,342,333,PANEL)
-	if level==L.RELAY:
+	if level in [L.RELAY,L.RESIDUAL]:
 		draw_relay(sample,spacing,probe)
 	elif level==L.ORBIT:
 		draw_orbit(sample,spacing,probe)
 	else:
 		draw_ports_board(sample,count,spacing,probe)
 	label(926,191,"CASE  %02d / %02d"%[sample_index+1,batch.size()],19,DIM)
-	label(1090,191,"%d/%d PASS"%[matches,batch.size()] if revealed else "5 UNSEEN",19,MINT)
-	if level!=L.RELAY:
+	label(1090,191,"%d/%d PASS"%[matches,batch.size()] if revealed else "5 UNSEEN",19,GOLD if revealed and matches<batch.size() else MINT)
+	if level<L.RELAY:
 		label(993,239,"OUTPUT",17,DIM,true)
 		label(1150,239,"TARGET",17,DIM,true)
 		gem(993,295,M.symbol(trace[0]),44)
@@ -314,9 +314,9 @@ func _draw():
 	var call = "A    "+action
 	if won:
 		call = "A    Next  /  "+L.TITLES[level+1] if level+1<L.TITLES.size() else "A    Complete!   Replay"
-		if level==L.RELAY:
-			call = "A   New lap     →   New deal"
-			action = "New lap"
+		if level in [L.RELAY,L.RESIDUAL]:
+			action = "New lap" if level==L.RESIDUAL else "Next"
+			call = "A   "+action+"     →   New deal"
 		if mode!="campaign":
 			action = "Resume"
 			call = "A    Resume campaign"
@@ -324,8 +324,8 @@ func _draw():
 		call = "Miss   /   Check this case"
 	box(913,428,320,50,MINT if won else (RED if flash>0 else INK))
 	label(1073,460,call,20,INK if won or flash>0 else WHITE,true)
-	if level==L.RELAY:
-		label(38,653,"↑ ↓   Row      ← →   Aim / mix      A   %s      X   Retry      %sStart   Quit"%[action,"LB  RB   Case      " if revealed else ""],22)
+	if level in [L.RELAY,L.RESIDUAL]:
+		label(38,653,"↑ ↓   Row      ← →   Adjust      A   %s      X   Retry      %sStart   Quit"%[action,"LB  RB   Case      " if revealed else ""],22)
 	elif level==L.ORBIT:
 		draw_controls(action)
 	else:
@@ -497,13 +497,14 @@ func draw_relay(sample,spacing,probe):
 		var out = trace[0][h]
 		var target = sample[3][h]
 		var mass = out["ABCDE".find(target)]
-		var cy = 286+h*91
-		projected_gem(948,cy,h,35)
-		gem(1042,cy,target,35)
+		var cy = 270+h*61 if level==L.RESIDUAL else 286+h*91
+		var radius = 29 if level==L.RESIDUAL else 35
+		projected_gem(948,cy,h,radius)
+		gem(1042,cy,target,radius)
 		box(1100,cy+17,118,7,INK)
 		box(1100,cy+17,118*mass,7,MINT if mass>=0.98 else GOLD)
 		label(1159,cy+2,"%.1f%%"%(100*mass),24,MINT if mass>=0.98 else GOLD,true)
-		var py = 531+56*h
+		var py = (503 if level==L.RESIDUAL else 531)+56*h
 		var active = cursor==h+2 and not won
 		box(36,py-25,1208,50,PANEL)
 		box(36,py-25,200,50,GOLD if active else PANEL)
@@ -523,3 +524,30 @@ func draw_relay(sample,spacing,probe):
 		label(818,py+8,"=",24)
 		projected_gem(881,py,h,25)
 		label(1081,py+8,"← H1     Mix     H2 →",23,GOLD if active else DIM,true)
+
+	if level==L.RESIDUAL:
+		draw_skip(sample,start+probe*spacing)
+
+func draw_skip(sample,qx):
+	var connected = ports[4]==1
+	var token = sample[0][sample[2]]
+	var tint = MINT if connected else RED
+	var focus = cursor==4 and not won
+	box(36,588,1208,39,INK)
+	box(36,588,225,39,GOLD if focus else INK)
+	label(149,615,"Skip   ← Cut   Add →",21,INK if focus else WHITE,true)
+	var start = Vector2(qx,299)
+	var corner = Vector2(qx,331)
+	var end = Vector2(852,331)
+	draw_line(start,corner,tint,4)
+	if connected:
+		draw_line(corner,end,tint,4)
+		gem(corner.lerp(end,fmod(clock*0.8,1)).x,331,token,17)
+	else:
+		draw_dashed_line(corner,end,RED,3,9)
+		label(852,340,"×",32,RED,true)
+	label(565,615,"Q  +  projected update" if connected else "Skip cut    /    Lost Q token  "+token,22,tint,true)
+	label(1060,615,"Residual  /  "+("ON" if connected else "OFF"),21,tint,true)
+	gem(948,392,M.symbol(trace[0][2]),29)
+	gem(1042,392,sample[3][2],29)
+	label(1159,400,"Q kept" if connected else "Lost "+token,22,tint,true)

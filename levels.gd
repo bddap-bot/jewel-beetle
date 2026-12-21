@@ -12,14 +12,16 @@ const C = M.THROUGH
 const O = M.OPEN
 const ORBIT = 8
 const RELAY = 9
+const RESIDUAL = 10
 const MIX = [[1.0,0.0],[0.5,0.5],[0.0,1.0]]
-const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit","Split relay"]
+const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit","Split relay","Lifeline"]
 const GOALS = ["Match the probe token to a past token.","Return the tag on the matching token.",
 	"Find the token marked with the probe token.","Use the probe tag to find a past token. Read its tag.",
 	"Read the prior match’s tag. Cut out self and future.","Read the token two slots back at every probe.",
 	"Copy what followed this token last time.","Return the tag of the earlier match’s successor.",
 	"Pull the token two slots left of Q on every deal.",
-	"Aim at opposite neighbors of Q. Project the clues into target order."]
+	"Aim at opposite neighbors of Q. Project the clues into target order.",
+	"Keep Q’s token when you add the two projected clues."]
 const CHOICES = [
 	[[S],[T],[G,T],[T],[T],[P]],
 	[[S],[T],[T],[T],[T,G],[P]],
@@ -30,7 +32,7 @@ const CHOICES = [
 	[[S,D,B],[T],[T,G],[T,G,R],[T,G],[P]],
 	[[S,B,D],[G,T],[G,T,S],[G,T,S,R],[T,G],[O,C,P]]
 ]
-const PAR = [1,1,2,3,3,4,2,6,4,4]
+const PAR = [1,1,2,3,3,4,2,6,4,4,5]
 const DATA = [
 	[["BACDA","DCEAB",4,"A"]],
 	[["CEADC","BAEDD",4,"B"],["DBACB","ECAAD",4,"C"]],
@@ -74,8 +76,12 @@ static func relay_cases():
 	return batch
 
 static func cases(n):
-	if n==RELAY:
-		return relay_cases()
+	if n in [RELAY,RESIDUAL]:
+		var batch = relay_cases()
+		if n==RESIDUAL:
+			for sample in batch:
+				sample[3] += sample[0][sample[2]]
+		return batch
 	if n==ORBIT:
 		return orbit_cases()
 	if n < DATA.size():
@@ -115,11 +121,15 @@ static func fresh_induction():
 	return batch
 
 static func project(sample,ports):
-	return M.parallel(sample,ports.slice(0,2),[MIX[ports[2]+1],MIX[ports[3]+1]])
+	var result = M.parallel(sample,ports.slice(0,2),[MIX[ports[2]+1],MIX[ports[3]+1]])
+	if ports.size()==5:
+		var token = M.unit("ABCDE".find(sample[0][sample[2]]))
+		result[0] = M.residual(token,result[0],ports[4]==1)
+	return result
 
 static func hit(sample,result):
-	if sample[3].length()==2:
-		for row in 2:
+	if sample[3].length()>1:
+		for row in sample[3].length():
 			if result[0][row]["ABCDE".find(sample[3][row])]<0.98:
 				return false
 		return true
