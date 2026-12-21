@@ -15,6 +15,8 @@ installing the engine.
 | LB / RB | Q / E | Inspect another case |
 | A | Enter | Check or lock all cases, then advance on success |
 | X | R | Restart this board, including after a win |
+| Y / B | Y / B | On return, start fresh / classic induction practice |
+| Back | Tab | Leave practice and reload the saved campaign board |
 | Start | Esc | Quit |
 
 Try changing the query on the first board. Watch which column lights up.
@@ -36,6 +38,12 @@ resetting before advancing. Finishing the last board starts a new lap.
 Godot stores progress and best scores in `user://best.cfg`. Local
 `user://sessions.jsonl` records elapsed game time, including idle time,
 at 15-second intervals and on attempts, misses, retries, solves and exits.
+Practice shares the induction best and leaves campaign progress intact.
+Each board has a visit count across launches. X increments attempt within
+a visit and keeps the cases. Each check increments submission within an
+attempt. For a clean first solve filter solved events to mode fresh with
+visit, attempt and submission all equal to 1. Classic visits after the first
+measure replay of the original induction cases.
 Group by session and take the largest seconds value. A final-stage solve
 without a miss means no failed submission. Live previews and retries cannot
 establish delayed retention.

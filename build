@@ -5,7 +5,7 @@ XDG_DATA_HOME=$(mktemp -d)
 trap 'rm -rf "$XDG_DATA_HOME"' EXIT
 for mode in --quit '--script tests.gd'; do
     read -ra args <<< "$mode"
-    timeout 45 godot --headless "${args[@]}" >"$XDG_DATA_HOME/output" 2>&1 || {
+    XDG_DATA_HOME="$XDG_DATA_HOME/$mode" JEWEL_TEST=1 timeout 45 godot --headless "${args[@]}" >"$XDG_DATA_HOME/output" 2>&1 || {
         cat "$XDG_DATA_HOME/output"
         exit 1
     }

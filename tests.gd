@@ -44,14 +44,67 @@ func _init():
 				assert(result[2][j][M.TRACE]["ABCDE".find(sample[0][j-1])]>0.99)
 		assert(L.passes(batch,circuit))
 		assert(not L.passes(batch,[M.SLOT,M.TOKEN,M.TOKEN,M.TRACE,M.TAG,M.PAST]))
+	for i in 8:
+		var batch = L.fresh_induction()
+		for sample in batch:
+			var at = sample[0].find(sample[0][sample[2]])
+			assert(at<4 and sample[3]==sample[0][at+1])
+		assert(cheapest(L.INDUCTION,batch,[],0,true)==L.PAR[L.INDUCTION])
+	call_deferred("test_return")
+	create_timer(0.4).timeout.connect(quit)
 	print("256 unseen successor tags recovered")
-	quit()
 
-func cheapest(n,batch,p,cost):
+func cheapest(n,batch,p,cost,induction=false):
 	if p.size()==6:
-		return cost if L.passes(batch,p) else INF
+		if not L.passes(batch,p):
+			return INF
+		if induction:
+			assert(p==[M.BACK,M.TOKEN,M.TOKEN,M.TRACE,M.TOKEN,M.PAST])
+		return cost
 	var options = L.CHOICES[n][p.size()]
 	var best = INF
 	for i in options.size():
-		best = min(best,cheapest(n,batch,p+[options[i]],cost+min(i,options.size()-i)))
+		best = min(best,cheapest(n,batch,p+[options[i]],cost+min(i,options.size()-i),induction))
 	return best
+
+func test_return():
+	if OS.get_environment("JEWEL_TEST")!="1":
+		push_error("Run ./build with isolated test data")
+		return
+	var game = preload("res://game.gd").new()
+	root.add_child(game)
+	assert(not game.returning)
+	press(game,"UA")
+	game.free()
+	game = preload("res://game.gd").new()
+	root.add_child(game)
+	assert(game.returning and game.level==1)
+	press(game,"BBY")
+	var original = game.batch
+	assert(game.fresh and original!=L.cases(L.INDUCTION))
+	press(game,"AXDRRDA")
+	assert(game.won and game.batch==original)
+	press(game,"Y")
+	assert(game.batch!=original)
+	press(game,"ADRRDA")
+	assert(game.won)
+	press(game,"A")
+	assert(game.level==1 and not game.practice)
+	game.free()
+	var log_file = FileAccess.open("user://sessions.jsonl",FileAccess.READ)
+	var outcomes = []
+	while log_file.get_position()<log_file.get_length():
+		var row = JSON.parse_string(log_file.get_line())
+		if row.mode=="classic":
+			outcomes.append(int(row.visit))
+		if row.mode=="fresh" and row.event in ["miss","solved"]:
+			outcomes.append([row.event,int(row.attempt),int(row.submission),row.board==JSON.stringify(original)])
+	assert(outcomes==[1,2,["miss",1,1,true],["solved",2,1,true],["miss",1,1,false],["solved",1,2,false]])
+	print("Return, replay, retry and resubmission distinguished")
+
+func press(game,keys):
+	for key in keys:
+		var event = InputEventJoypadButton.new()
+		event.button_index = game.BUTTONS["LRUDAXEQSYB".find(key)]
+		event.pressed = true
+		game._input(event)

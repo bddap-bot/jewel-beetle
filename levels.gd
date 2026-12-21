@@ -58,6 +58,20 @@ static func cases(n):
 		batch.append([tokens,tags,5,tags[at+1]])
 	return batch
 
+const INDUCTION = 6
+
+static func fresh_induction():
+	var batch = []
+	for at in [3,0,2,1]:
+		var letters = ["A","B","C","D","E"]
+		letters.shuffle()
+		var tokens = "".join(letters)
+		var tags = tokens.substr(2)+tokens.substr(0,2)
+		# Vary the probe tag offset to rule out a second lookup via tags.
+		var offset = 3 if at%2 else 4
+		batch.append([tokens+tokens[at],tags+tokens[(at+offset)%5],5,tokens[at+1]])
+	return batch
+
 static func hit(sample,result):
 	return result[0]["ABCDE".find(sample[3])] >= 0.98
 
