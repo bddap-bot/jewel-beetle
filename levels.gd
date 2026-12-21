@@ -59,6 +59,7 @@ static func cases(n):
 	return batch
 
 const INDUCTION = 6
+const FRESH_CHOICES = [[D,B,S],[T],[T,G],[G,R,T],[T,G],[P]]
 
 static func fresh_induction():
 	var batch = []

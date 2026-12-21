@@ -28,8 +28,7 @@ var next_log = 15
 var session = Time.get_unix_time_from_system()
 const LOG_PATH = "user://sessions.jsonl"
 var returning = false
-var practice = false
-var fresh = false
+var mode = "campaign"
 var visits = {}
 var board
 var attempt
@@ -57,8 +56,7 @@ func _ready():
 	resume_campaign()
 
 func resume_campaign():
-	practice = false
-	fresh = false
+	mode = "campaign"
 	var saved = profile.get_value("progress","next",0)
 	level = saved if saved is int and saved>=0 and saved<L.TITLES.size() else 0
 	begin()
@@ -83,12 +81,13 @@ func log_event(event):
 	file.seek_end()
 	file.store_line(JSON.stringify({"session":session,"seconds":clock,"level":level+1,"event":event,"edits":moves,"case":sample_index+1,
 		"board":board,"visit":visits[board],"attempt":attempt,"submission":submission,
-		"mode":"fresh" if fresh else ("classic" if practice else "campaign")}))
+		"mode":mode}))
 
 func begin(retry=false):
 	if retry:
 		attempt += 1
 	else:
+		var fresh = mode=="fresh"
 		batch = L.fresh_induction() if fresh else L.cases(level)
 		board = "stage-%d"%(level+1)
 		if fresh or level==7:
@@ -99,7 +98,7 @@ func begin(retry=false):
 		visits[board] = visits.get(board,0)+1
 		attempt = 1
 	submission = 0
-	choices = L.CHOICES[level]
+	choices = L.FRESH_CHOICES if mode=="fresh" else L.CHOICES[level]
 	ports = []
 	for options in choices:
 		ports.append(options[0])
@@ -140,12 +139,11 @@ func _input(event):
 	if action == 8:
 		log_event("exit")
 		get_tree().quit()
-	elif practice and (action==11 or (won and action==4)):
+	elif mode!="campaign" and (action==11 or (won and action==4)):
 		resume_campaign()
 		ping(3)
 	elif returning and action in [9,10]:
-		practice = true
-		fresh = action==9
+		mode = "fresh" if action==9 else "classic"
 		level = L.INDUCTION
 		begin()
 		ping(3)
@@ -180,7 +178,7 @@ func _input(event):
 		if won:
 			var key = str(level)
 			profile.set_value("best",key,min(moves,profile.get_value("best",key,99999)))
-			if not practice:
+			if mode=="campaign":
 				profile.set_value("progress","next",(level+1)%8)
 			if profile.save("user://best.cfg") != OK:
 				push_error("Cannot save progress")
@@ -239,8 +237,8 @@ func _draw():
 	label(842,51,"EDITS  %02d     PAR  %02d     BEST  %s"%[moves,L.PAR[level],profile.get_value("best",str(level),"—")],21,GOLD)
 	box(36,82,1208,2,PANEL)
 	var title = L.TITLES[level]
-	if practice:
-		title = "Fresh induction" if fresh else "Classic induction"
+	if mode!="campaign":
+		title = "Fresh induction" if mode=="fresh" else "Classic induction"
 	label(38,130,"%02d   %s"%[level+1,title],33)
 	label(431,128,L.GOALS[level],23,DIM)
 	var sample = batch[sample_index]
@@ -315,7 +313,7 @@ func _draw():
 	var call = "A    "+action
 	if won:
 		call = "A    Next  /  "+L.TITLES[level+1] if level<7 else "A    Complete!   Replay"
-		if practice:
+		if mode!="campaign":
 			action = "Resume"
 			call = "A    Resume campaign"
 	elif flash>0:
@@ -336,7 +334,7 @@ func _draw():
 	label(38,654,"← →   Port       ↑ ↓   Edit       A   %s       X   Retry       LB  RB   Case       Start   Quit"%action,22,WHITE)
 	if returning:
 		var hint = "Y   Fresh induction       B   Classic induction"
-		if practice:
+		if mode!="campaign":
 			hint += "       Back   Resume campaign"
 		label(38,699,hint,22,MINT)
 	if won and flash>0:

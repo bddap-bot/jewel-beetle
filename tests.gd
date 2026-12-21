@@ -61,7 +61,7 @@ func cheapest(n,batch,p,cost,induction=false):
 		if induction:
 			assert(p==[M.BACK,M.TOKEN,M.TOKEN,M.TRACE,M.TOKEN,M.PAST])
 		return cost
-	var options = L.CHOICES[n][p.size()]
+	var options = (L.FRESH_CHOICES if induction else L.CHOICES[n])[p.size()]
 	var best = INF
 	for i in options.size():
 		best = min(best,cheapest(n,batch,p+[options[i]],cost+min(i,options.size()-i),induction))
@@ -79,17 +79,21 @@ func test_return():
 	game = preload("res://game.gd").new()
 	root.add_child(game)
 	assert(game.returning and game.level==1)
-	press(game,"BBY")
+	press(game,"B")
+	game.free()
+	game = preload("res://game.gd").new()
+	root.add_child(game)
+	press(game,"BY")
 	var original = game.batch
-	assert(game.fresh and original!=L.cases(L.INDUCTION))
-	press(game,"AXDRRDA")
+	assert(game.mode=="fresh" and original!=L.cases(L.INDUCTION))
+	press(game,"DRRDAXURRUA")
 	assert(game.won and game.batch==original)
 	press(game,"Y")
 	assert(game.batch!=original)
-	press(game,"ADRRDA")
+	press(game,"AURRUA")
 	assert(game.won)
 	press(game,"A")
-	assert(game.level==1 and not game.practice)
+	assert(game.level==1 and game.mode=="campaign")
 	game.free()
 	var log_file = FileAccess.open("user://sessions.jsonl",FileAccess.READ)
 	var outcomes = []
@@ -105,6 +109,7 @@ func test_return():
 func press(game,keys):
 	for key in keys:
 		var event = InputEventJoypadButton.new()
-		event.button_index = game.BUTTONS["LRUDAXEQSYB".find(key)]
+		event.button_index = {"Y":JOY_BUTTON_Y,"B":JOY_BUTTON_B,"A":JOY_BUTTON_A,"X":JOY_BUTTON_X,
+			"U":JOY_BUTTON_DPAD_UP,"D":JOY_BUTTON_DPAD_DOWN,"R":JOY_BUTTON_DPAD_RIGHT}[key]
 		event.pressed = true
 		game._input(event)

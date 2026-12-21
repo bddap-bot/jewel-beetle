@@ -13,3 +13,4 @@ for mode in --quit '--script tests.gd'; do
     if grep -q 'ERROR:' "$XDG_DATA_HOME/output"; then exit 1; fi
 done
 grep -q '256 unseen successor tags recovered' "$XDG_DATA_HOME/output"
+grep -q 'Return, replay, retry and resubmission distinguished' "$XDG_DATA_HOME/output"
