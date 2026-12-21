@@ -127,7 +127,7 @@ func visible_count():
 
 func evaluate(sample):
 	if level==L.RELAY:
-		return M.parallel(sample,ports)
+		return L.project(sample,ports)
 	return M.steer(sample,ports) if level==L.ORBIT else M.run(sample,ports)
 
 func refresh():
@@ -173,7 +173,10 @@ func _input(event):
 		refresh()
 		ping(2)
 	elif won:
-		if action == 4:
+		if level==L.RELAY and action==1:
+			begin()
+			ping(3)
+		elif action == 4:
 			level = (level+1)%L.TITLES.size()
 			begin()
 			ping(3)
@@ -311,6 +314,9 @@ func _draw():
 	var call = "A    "+action
 	if won:
 		call = "A    Next  /  "+L.TITLES[level+1] if level+1<L.TITLES.size() else "A    Complete!   Replay"
+		if level==L.RELAY:
+			call = "A   New lap     →   New deal"
+			action = "New lap"
 		if mode!="campaign":
 			action = "Resume"
 			call = "A    Resume campaign"
@@ -456,6 +462,15 @@ func draw_controls(action):
 			label(cx,568,"%+d"%step if step else "0",21,INK if active else WHITE,true)
 	label(38,653,"Align gold Q with both key hands.     A   %s     X   Retry     %sStart   Quit"%[action,"LB  RB   Case     " if revealed else ""],21)
 
+func projected_gem(x,y,row,r):
+	var first = M.symbol(trace[1][0][0])
+	var second = M.symbol(trace[1][1][0])
+	if ports[2+row]==0 and first!=second:
+		gem(x-20,y,first,20)
+		gem(x+20,y,second,20)
+	else:
+		gem(x,y,M.symbol(trace[0][row]),r)
+
 func draw_relay(sample,spacing,probe):
 	var start = 145+spacing/2
 	box(start+probe*spacing-40,162,80,318,Color(GOLD,0.12))
@@ -471,7 +486,7 @@ func draw_relay(sample,spacing,probe):
 		var weights = trace[1][h][1]
 		box(42,y-51,110,104,GOLD if focus else INK)
 		label(97,y-16,["H1 Token","H2 Tag"][h],19,INK if focus else tint,true)
-		label(97,y+26,"← %+d →"%ports[h],22,INK if focus else WHITE,true)
+		label(97,y+26,"← %+d →"%ports[h] if ports[h] else "← 0 →",22,INK if focus else WHITE,true)
 		for i in weights.size():
 			var x = start+i*spacing
 			gem(x,y,sample[h][i],29)
@@ -483,11 +498,11 @@ func draw_relay(sample,spacing,probe):
 		var target = sample[3][h]
 		var mass = out["ABCDE".find(target)]
 		var cy = 286+h*91
-		gem(948,cy,M.symbol(out),35)
+		projected_gem(948,cy,h,35)
 		gem(1042,cy,target,35)
 		box(1100,cy+17,118,7,INK)
 		box(1100,cy+17,118*mass,7,MINT if mass>=0.98 else GOLD)
-		label(1159,cy+2,"%.1f%%"%(100*mass),22,MINT if mass>=0.98 else GOLD,true)
+		label(1159,cy+2,"%.1f%%"%(100*mass),24,MINT if mass>=0.98 else GOLD,true)
 		var py = 531+56*h
 		var active = cursor==h+2 and not won
 		box(36,py-25,1208,50,PANEL)
@@ -496,8 +511,8 @@ func draw_relay(sample,spacing,probe):
 		for source in 2:
 			var x = 300+source*285
 			var color = [MINT,PALETTE[4]][source]
-			var weight = (1+ports[2+h]*(2*source-1))*0.5
-			label(x,py+8,"%.1f × H%d"%[weight,source+1],22,color if weight else DIM,true)
+			var weight = L.MIX[ports[2+h]+1][source]
+			label(x,py+8,"%.1f × H%d"%[weight,source+1],23,color if weight else DIM,true)
 			gem(x+94,py,M.symbol(trace[1][source][0]),23)
 			var a = Vector2(x+125,py)
 			var b = a+Vector2(78,0)
@@ -506,5 +521,5 @@ func draw_relay(sample,spacing,probe):
 				draw_circle(a.lerp(b,fmod(clock*1.6,1)),5,WHITE)
 		label(523,py+8,"+",24)
 		label(818,py+8,"=",24)
-		gem(881,py,M.symbol(out),25)
-		label(1081,py+8,"← H1     Mix     H2 →",21,GOLD if active else DIM,true)
+		projected_gem(881,py,h,25)
+		label(1081,py+8,"← H1     Mix     H2 →",23,GOLD if active else DIM,true)

@@ -127,7 +127,9 @@ func test_return():
 	press(game,"A")
 	assert(game.level==L.RELAY)
 	deal = game.batch
-	press(game,"EA")
+	press(game,"E")
+	assert(not game.revealed and game.sample_index==0)
+	press(game,"A")
 	assert(game.revealed and not game.won)
 	press(game,"E")
 	assert(game.sample_index==1)
@@ -139,7 +141,17 @@ func test_return():
 		press(game,"D")
 	press(game,"A")
 	assert(game.won and game.matches==6 and game.profile.get_value("best",str(L.RELAY))==4)
+	press(game,"R")
+	assert(game.level==L.RELAY and game.batch!=deal and not game.revealed and game.moves==0)
+	answer = relay_answer(game.batch[0])
+	for step in answer:
+		press(game,"LD" if step<0 else "RD")
+	var target = game.batch[5][3]
+	game.batch[5][3] = ("B" if target[0]=="A" else "A")+target[1]
 	press(game,"A")
+	assert(not game.won and game.matches==5 and game.sample_index==5)
+	game.batch[5][3] = target
+	press(game,"AA")
 	assert(game.level==0)
 	game.free()
 	print("Campaign, steering miss, retry, best and lap verified")
@@ -193,6 +205,13 @@ func relay_answer(sample):
 	return [offset,-offset,-1,1] if token_first else [offset,-offset,1,-1]
 
 func test_relay():
+	var boundary = [[0.98,0.02],[0.02,0.98]]
+	var sample_goal = ["","","","AB"]
+	assert(L.hit(sample_goal,[boundary]))
+	for row in 2:
+		boundary[row][row] = 0.979
+		assert(not L.hit(sample_goal,[boundary]))
+		boundary[row][row] = 0.98
 	var solutions = {}
 	for deal in 16:
 		var batch = L.cases(L.RELAY)
@@ -206,7 +225,7 @@ func test_relay():
 						var ports = [a,b,u,v]
 						var solves = true
 						for sample in batch:
-							var result = M.parallel(sample,ports)
+							var result = L.project(sample,ports)
 							check_projection(sample,ports,result)
 							if not L.hit(sample,result):
 								solves = false

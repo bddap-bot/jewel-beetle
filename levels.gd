@@ -12,6 +12,7 @@ const C = M.THROUGH
 const O = M.OPEN
 const ORBIT = 8
 const RELAY = 9
+const MIX = [[1.0,0.0],[0.5,0.5],[0.0,1.0]]
 const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit","Split relay"]
 const GOALS = ["Match the probe token to a past token.","Return the tag on the matching token.",
 	"Find the token marked with the probe token.","Use the probe tag to find a past token. Read its tag.",
@@ -112,6 +113,9 @@ static func fresh_induction():
 		var offset = 3 if at%2 else 4
 		batch.append([tokens+tokens[at],tags+tokens[(at+offset)%5],5,tokens[at+1]])
 	return batch
+
+static func project(sample,ports):
+	return M.parallel(sample,ports.slice(0,2),[MIX[ports[2]+1],MIX[ports[3]+1]])
 
 static func hit(sample,result):
 	if sample[3].length()==2:
