@@ -1,3 +1,4 @@
 .scratch/
 .godot/
 *.uid
+__pycache__/

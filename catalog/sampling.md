@@ -132,3 +132,26 @@ generic socializing row does not establish role-play.
 
 Replay the recorded cutoff and union from these dated rows. Reopening a
 live chart produces a new observation. Keep prior rounds intact.
+
+## Recorded rounds
+
+Rounds live in [samples.jsonl](samples.jsonl). The checker confirms that
+each list's ranks follow its order, that a complete list keeps its runner-up
+and every row tied at the cutoff, that its status matches the verified ranks
+and that every selected row names a catalog work.
+
+* **steam-1** (retrieved 21 December 2026): all 36 Steam lists complete,
+  108 selections covering 71 games. Coverage gaps: SteamSpy warned that
+  ownership estimates from June 2025 to November 2026 may repeat older
+  values, and its tag tables state no pool size beyond the published rows
+  (43 for Rhythm to 1,980 for Action). One SteamSpy title is outdated
+  (Counter-Strike: Global Offensive for app 730); work names follow the
+  current store page. Steam's review scores count English reviews only.
+
+List each selection in a round, one line per work, list and rank:
+
+```sh
+jq -r 'select(.round == "steam-1") | .n as $n | .category as $c | .metric as $m
+  | .rows[] | select(.rank != null and .rank <= $n)
+  | [.work, $c, $m, .rank] | @tsv' catalog/samples.jsonl | sort
+```

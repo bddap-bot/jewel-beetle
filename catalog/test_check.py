@@ -15,8 +15,20 @@ class CatalogTest(unittest.TestCase):
         self.edge = dict(work="work-test", lever="CHL-0001", how="Example",
                          source="https://example.org")
         self.redirect = dict(id="CHL-0002", target="CHL-0001")
-        self.tables = dict(levers=[self.lever], works=[self.work],
-                           edges=[self.edge], redirects=[self.redirect])
+        rows = [dict(id=f"steam:{app}", title=f"Game {app}", url="https://example.org",
+                     values=dict(owners=owners), position=position, rank=rank,
+                     work="work-test" if rank <= 2 else None, excluded=None)
+                for app, owners, position, rank in [
+                    (9, "10 .. 20", 3, 1), (2, "5 .. 10", 1, 2), (4, "5 .. 10", 2, 3),
+                    (3, "5 .. 9", 4, 4), (1, "1 .. 5", 5, 5)]]
+        self.popularity = dict(round="r", category="C", metric="popularity", n=2,
+                               retrieved="2026-01-01T00:00:00Z", urls=["https://example.org"],
+                               order="owners", filters="All", warnings=[], status="complete",
+                               candidates=9, missing=None, rows=rows)
+        self.rating = dict(self.popularity, metric="rating", order="source", status="unavailable",
+                           candidates=None, missing="Access wall", rows=[])
+        self.tables = dict(levers=[self.lever], works=[self.work], edges=[self.edge],
+                           redirects=[self.redirect], samples=[self.popularity, self.rating])
 
     def run_check(self):
         with TemporaryDirectory() as directory:
@@ -27,7 +39,8 @@ class CatalogTest(unittest.TestCase):
             return check(root)
 
     def test_uncited_and_redirect(self):
-        self.assertEqual(self.run_check(), "levers=1 works=1 edges=1 redirects=1")
+        self.assertEqual(self.run_check(),
+                         "levers=1 works=1 edges=1 redirects=1 samples=2 selected=1")
 
     def test_duplicates(self):
         for table, rows in self.tables.items():
@@ -72,6 +85,92 @@ class CatalogTest(unittest.TestCase):
                     self.run_check()
                 finally:
                     row[key] = original
+
+    def rated(self, *ranks):
+        self.rating.update(status="partial", missing="Stopped", rows=[
+            dict(self.popularity["rows"][0], id=f"steam:{position}", position=position,
+                 values=dict(positive="90%"), rank=rank, work=rank and "work-test",
+                 excluded=None if rank else "Unrated")
+            for position, rank in enumerate(ranks, 1)])
+
+    def test_sample_mutations(self):
+        def row(index, **changes):
+            return lambda: self.popularity["rows"][index].update(changes)
+
+        def popularity(**changes):
+            return lambda: self.popularity.update(changes)
+
+        def rating(**changes):
+            return lambda: self.rating.update(changes)
+
+        for change in [
+            lambda: (row(1, rank=3, work=None)(), row(2, rank=2, work="work-test")()),
+            row(0, rank=True), row(2, rank=6), row(0, work="work-missing"),
+            row(2, work="work-test"), row(1, position=3), row(1, position=0),
+            row(1, id="steam:9"), row(1, id="itch:2"), row(1, id="steam:2:x"),
+            row(1, values=dict(owners="5 - 10")), row(3, values=dict(owners="5 .. 11")),
+            row(1, values={}), row(1, values=dict(owners=5)), row(1, values=[]),
+            row(1, values=dict(owners="10 .. 5")), row(1, values=dict(owners="5,0 .. 10")),
+            row(1, id="steam:x"), row(1, id="steam:02"), row(1, values=dict(owners="05 .. 10")), row(1, id=2), row(0, work=["work-test"]), row(1, work=None),
+            row(4, rank=None, excluded="DLC", work="work-test"),
+            row(3, url="https://example.org/a b"), popularity(category=" "), popularity(order=[]),
+            row(1, title=" "), row(1, url="example.org"), row(1, extra=1),
+            row(1, rank=None), row(1, rank=None, work=None),
+            row(1, excluded="DLC"), lambda: self.popularity["rows"].pop(0),
+            lambda: self.popularity["rows"].pop(), lambda: self.popularity["rows"].__delitem__(slice(3, None)),
+            lambda: self.works.__setitem__(0, dict(self.work, kind="media")),
+            popularity(metric="views"), popularity(n=0), popularity(n=True),
+            popularity(round=" "), popularity(filters=""), popularity(rows={}),
+            popularity(urls=[]), popularity(urls=["example.org"]), popularity(warnings=[""]),
+            popularity(retrieved="2026-01-01"), popularity(retrieved="2026-13-01T00:00:00Z"),
+            popularity(retrieved="2026-1-1T0:0:0Z"),
+            popularity(order="votes"), popularity(status="done"),
+            popularity(candidates=None), popularity(candidates=4), popularity(missing="Note"),
+            popularity(status="short", missing="Small pool"),
+            popularity(status="partial", missing="Stopped"),
+            rating(status="complete", missing=None), rating(candidates=-1),
+            rating(status="partial"), rating(missing=None), rating(n=3),
+            rating(metric="popularity"), lambda: self.tables["samples"].pop(),
+            lambda: (self.rated(1), self.rating["rows"][0].update(id="steam:9", work="work-other"),
+                     self.works.append(dict(self.work, id="work-other", name="Other"))),
+            lambda: (self.rated(1, 2), self.rating["rows"][1].update(position=3)),
+            lambda: (self.rated(1, 2, 3), self.rating["rows"][2].update(work=None)),
+            lambda: self.rated(None),
+            lambda: (self.rated(1, None), self.rating["rows"][1].update(work="work-test")),
+            lambda: (self.rated(1), self.rating["rows"][0].update(position=2)),
+            lambda: (self.rated(1, 2), self.rating["rows"][1].update(id="steam:1", work=None,
+                                                                    rank=None, excluded="Dup")),
+            lambda: (self.rated(1), self.rating.update(status="unavailable")),
+            lambda: self.popularity.update(status="short", missing="Small pool",
+                                           rows=self.popularity["rows"][:1]),
+            lambda: (self.rated(1, 2), self.rating.update(status="complete", missing=None)),
+        ]:
+            self.setUp()
+            self.works = self.tables["works"]
+            change()
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.run_check()
+
+    def test_valid_samples(self):
+        rows = self.popularity["rows"]
+        rows[1:] = [dict(rows[1], rank=None, work=None, excluded="DLC"),
+                    dict(rows[2], rank=2, work="work-test"), dict(rows[3], rank=3),
+                    dict(rows[4], rank=4)]
+        self.rated(None, 1)
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
+        self.rated(1, None, 2, 3)
+        self.rating["rows"][-1]["work"] = None
+        self.rating.update(status="complete", missing=None)
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
+        self.rated(1, 2)
+        self.rating.update(status="complete", missing=None, candidates=2)
+        self.rating["rows"][1]["values"]["positive"] = None
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
+        self.popularity.update(rows=self.popularity["rows"][:3], candidates=3)
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
+        self.popularity.update(status="short", missing="Small pool", candidates=1,
+                               rows=self.popularity["rows"][:1])
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
 
     def test_missing_evidence(self):
         del self.lever["uncited"]
