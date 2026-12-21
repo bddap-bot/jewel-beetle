@@ -583,8 +583,8 @@ func draw_detector(sample):
 			var y = 195+d*59
 			if sample.inputs[i][d]:
 				if ports[d]:
-					box(x-2,y,4,368-y,PALETTE[d].darkened(0.45))
-					draw_circle(Vector2(x,y+fmod(clock*96,368-y)),4,WHITE)
+					box(x-2,y,4,345-y,PALETTE[d].darkened(0.45))
+					draw_circle(Vector2(x,y+fmod(clock*96,345-y)),4,WHITE)
 				gem(x,y,"ABC"[d],20)
 			else:
 				draw_circle(Vector2(x,y),6,INK)
@@ -600,17 +600,17 @@ func draw_detector(sample):
 		draw_circle(Vector2(x,446),20+2*sin(clock*6) if fire else 7,color if fire or target else INK,true,-1,true)
 		if fire:
 			label(x,453,int(trace[0][i]),20,INK,true)
-	label(1073,240,"REQUIRED PAIR",19,DIM,true)
+	label(1073,240,"RETRY  ·  SAME PAIR" if attempt>1 else "REQUIRED PAIR",19,DIM,true)
 	var gx = 1030
 	for d in 3:
 		if sample.required & (1<<d):
 			gem(gx,296,"ABC"[d],34)
 			gx += 86
 	label(1073,305,"+",28,WHITE,true)
-	label(1073,373,"%d / 8 correct"%(8-errors),26,RED if errors else MINT,true)
+	label(1073,373,"%d / 8 columns"%(8-errors),26,RED if errors else MINT,true)
 	label(1073,405,"Gold rings mark targets",19,GOLD,true)
 	box(36,508,1208,104,PANEL)
-	label(60,550,"Shared weights",23,MINT)
-	label(60,586,"Sum = wired clues − threshold (negative bias).",21)
+	label(60,550,"Fire above threshold",23,MINT)
+	label(60,586,"Sum = wired clues + bias     •     Bias = −threshold",21)
 	label(625,550,"Feed-forward",23,MINT)
 	label(625,586,"Fire = 2 × ReLU(sum)     •     ReLU keeps only positives",21)
