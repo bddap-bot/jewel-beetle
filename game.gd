@@ -137,6 +137,8 @@ func visible_count():
 	return batch.size() if revealed else 1
 
 func evaluate(sample):
+	if level==L.DECODER:
+		return L.decoder_pass(sample,ports)
 	if level==L.CROSS:
 		return L.cross_pass(sample,ports)
 	if level==L.ENCODER:
@@ -204,7 +206,7 @@ func _input(event):
 			cursor = posmod(cursor+(1 if action==3 else -1),ports.size())
 			ping(1)
 		else:
-			var low = 0 if cursor==4 or level==L.DETECTOR else -1
+			var low = 0 if cursor==4 or level==L.DETECTOR or (level==L.DECODER and cursor==0) else -1
 			var high = 2 if level==L.DETECTOR and cursor==3 else 1
 			var next = clampi(ports[cursor]+action*2-1,low,high)
 			if next!=ports[cursor]:
@@ -313,7 +315,9 @@ func _draw():
 	var spacing = 730.0/count if count else 0
 	box(36,156,850,333,PANEL)
 	box(902,156,342,333,PANEL)
-	if level==L.CROSS:
+	if level==L.DECODER:
+		draw_decoder(sample)
+	elif level==L.CROSS:
 		draw_cross(sample)
 	elif level==L.ENCODER:
 		draw_encoder(sample)
@@ -831,3 +835,64 @@ func draw_cross(sample):
 	else:
 		label(908,566,"Query %s   →   Key %s   →   Value %s"%[M.symbol(trace.steps[cursor].query),
 			M.symbol(trace.memory[peak][0]),M.symbol(trace.memory[peak][1])],23,MINT,true)
+
+func draw_decoder(sample):
+	var phase = fmod(clock*1.45,4.0)
+	var step = int(phase)
+	var tape = sample.prompt+trace.tokens
+	label(58,195,"SELF-ATTENTION    /    STEP %d"%[step+1],21,GOLD)
+	label(501,195,"Read one slot back from Q",20,DIM)
+	for i in 6:
+		var x = 230+i*112
+		var y = 261
+		var tint = MINT if i==step else GOLD if i==step+1 else DIM
+		if i<=step+1:
+			gem(x,y,tape[i],29)
+			label(x,326,"%.1f%%"%(100*trace.steps[step].weights[i]),19,tint,true)
+		else:
+			label(x,y+9,"×" if ports[0] else "?",28,DIM if ports[0] else RED,true)
+		if i==step+1:
+			draw_circle(Vector2(x,y),34,GOLD,false,3,true)
+			label(x+46,y+7,"Q",20,GOLD,true)
+		if i<2:
+			continue
+		var ok = trace.tokens[i-2]==sample.targets[i-2]
+		if i==step+2:
+			box(x-44,343,88,131,Color("28415a"))
+		gem(x,377,trace.tokens[i-2],26)
+		box(x-28,408,56,4,MINT if ok else RED)
+		gem(x,446,sample.targets[i-2],24)
+	label(58,269,"INPUT",21)
+	label(58,326,"WEIGHT",19,DIM)
+	label(58,384,"GENERATED",19)
+	label(58,453,"TARGET",19,DIM)
+	label(286,385,"2 seeds",20,DIM,true)
+	label(286,451,"then feed back ↑",18,DIM,true)
+	var pos = Vector2(454+112*step,377).lerp(Vector2(454+112*step,261),phase-step)
+	gem(pos.x,pos.y,trace.tokens[step],18)
+	for i in 4:
+		var y = 236+i*51
+		var active = cursor==i and not won
+		box(919,y-23,308,46,GOLD if active else INK)
+		var tint = INK if active else WHITE
+		if i==0:
+			label(934,y+7,"Mask",21,tint)
+			label(1123,y+7,"← Through Q" if ports[0] else "Open →",21,tint,true)
+		else:
+			gem(957,y,"ABC"[i-1],21)
+			label(1003,y+7,"→",22,tint,true)
+			for j in 3:
+				var x = 1053+68*j
+				if ports[i]+1==j:
+					box(x-25,y-21,50,42,WHITE if active else GOLD)
+					label(x,y+8,"ABC"[sample.routes[i-1][j]],24,INK,true)
+				else:
+					label(x,y+7,"ABC"[sample.routes[i-1][j]],20,tint,true)
+	box(36,506,1208,105,PANEL)
+	label(58,546,"OUTPUT PROJECTION   /   STEP %d"%(step+1),20,GOLD)
+	for i in 3:
+		label(58+147*i,583,"%s   %.3f"%["ABC"[i],trace.steps[step].logits[i]],22,WHITE)
+	var sealed = trace.leak==0.0
+	label(545,548,"Future blocked" if sealed else "Future leak on replay",23,MINT if sealed else RED)
+	label(545,584,"Route each input letter to its output." if not won else
+		"24 woven!   •   "+("Par met" if moves==4 else "X   Retry for par"),22)

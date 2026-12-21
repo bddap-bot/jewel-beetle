@@ -57,6 +57,7 @@ func _init():
 	test_stack()
 	test_encoder()
 	test_cross()
+	test_decoder()
 	call_deferred("test_return")
 	create_timer(0.4).timeout.connect(quit)
 	print("256 unseen successor tags recovered")
@@ -272,6 +273,21 @@ func test_return():
 	press(game,"R")
 	assert(game.batch!=deal and not game.revealed)
 	press(game,cross_answer(game.batch[0])+"AA")
+	assert(game.level==L.DECODER and not game.revealed)
+	deal = game.batch
+	path = decoder_answer(deal[0])
+	press(game,path.substr(1)+"A")
+	assert(game.trace.tokens==deal[0].targets and not game.won and game.matches==0)
+	var original_sequence = deal[5].targets
+	deal[5].targets = "AAAA"
+	press(game,"DRA")
+	assert(not game.won and game.matches==5 and game.sample_index==5)
+	deal[5].targets = original_sequence
+	press(game,"A")
+	assert(game.won and game.profile.get_value("best",str(L.DECODER))==4)
+	press(game,"R")
+	assert(not game.revealed)
+	press(game,decoder_answer(game.batch[0])+"AA")
 	assert(game.level==0)
 	game.free()
 	print("Campaign, steering miss, retry, best and lap verified")
@@ -699,3 +715,64 @@ func check_cross(sample,ports,actual):
 				expected["ABCDE".find(sample.tags[k])] += w*inner/z
 		for d in 16:
 			assert(abs(expected[d]-actual.steps[i].output[d])<1e-9)
+
+func decoder_answer(sample):
+	var path = "R"
+	var inputs = sample.prompt+sample.targets
+	for i in 3:
+		var target = sample.targets[inputs.find("ABC"[i])]
+		path += "DL" if sample.routes[i][0]=="ABC".find(target) else "DR"
+	return path
+
+func test_decoder():
+	for deal in 8:
+		var batch = L.cases(L.DECODER)
+		var winners = 0
+		for code in 54:
+			var ports = [code%2,code/2%3-1,code/6%3-1,code/18-1]
+			var passed = 0
+			for sample in batch:
+				var actual = L.decoder_pass(sample,ports)
+				var tape = sample.prompt
+				for i in 4:
+					var step = actual.steps[i]
+					var scores = []
+					var total = 0.0
+					for j in tape.length():
+						var delta = j-i
+						var w = exp(9.0*(cos(delta)+cos(0.6*delta)))
+						scores.append(w)
+						total += w
+					var logits = [0.0,0.0,0.0]
+					for j in tape.length():
+						var d = "ABC".find(tape[j])
+						logits[sample.routes[d][1+ports[d+1]]] += scores[j]/total
+						assert(abs(step.weights[j]-scores[j]/total)<1e-9)
+					for d in 3:
+						assert(abs(step.logits[d]-logits[d])<1e-9)
+					tape += "ABC"[logits.find(logits.max())]
+				assert(actual.tokens==tape.substr(2))
+				assert((actual.leak==0.0)==(ports[0]==1))
+				if L.hit(sample,actual):
+					passed += 1
+			if passed:
+				assert(passed==6 and ports.count(0)==0 and L.PAR[L.DECODER]==4)
+				winners += 1
+		assert(winners==1)
+	for sample in L.cases(L.DECODER):
+		var tape = sample.prompt+sample.targets
+		for i in range(1,5):
+			var prefix = tape.left(i+1)
+			var expected = M.predict(M.rows(prefix,prefix),i,M.THROUGH,[1,2,0])
+			var exposed = false
+			for suffix in ["AAAA","BBBB","CCCC"]:
+				var changed = prefix+suffix
+				var x = M.rows(changed,changed)
+				var actual = M.predict(x,i,M.THROUGH,[1,2,0])
+				assert(actual.logits==expected.logits and actual.token==expected.token)
+				for j in range(i+1,x.size()):
+					assert(actual.weights[j]==0.0)
+				if M.predict(x,i,M.OPEN,[1,2,0]).logits!=expected.logits:
+					exposed = true
+			assert(exposed)
+	print("Echo loom: 54 wirings on 48 cases, unique par 4, masked logits invariant under suffix changes")

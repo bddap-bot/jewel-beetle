@@ -15,12 +15,13 @@ const RELAY = 9
 const RESIDUAL = 10
 const DETECTOR = 11
 const STACK = 12
+const DECODER = 15
 const CROSS = 14
 const ENCODER = 13
 const ENCODER_WIRES = [[T,S,G],[T,S,G],[T,S,G],[P,C,O]]
 const SHARE = 0.49
 const MIX = [[1.0,0.0],[0.5,0.5],[0.0,1.0]]
-const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit","Split relay","Lifeline","Spark gap","Steady pulse","Twin currents","Switchboard"]
+const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit","Split relay","Lifeline","Spark gap","Steady pulse","Twin currents","Switchboard","Echo loom"]
 const GOALS = ["Match the probe token to a past token.","Return the tag on the matching token.",
 	"Find the token marked with the probe token.","Use the probe tag to find a past token. Read its tag.",
 	"Read the prior match’s tag. Cut out self and future.","Read the token two slots back at every probe.",
@@ -31,7 +32,8 @@ const GOALS = ["Match the probe token to a past token.","Return the tag on the m
 	"Fire wherever both marked clues appear, even with an extra clue.",
 	"Restore mean 0 and spread 1 after every addition.",
 	"Encode both target letters at Q. Give each at least 49%.",
-	"Match each decoder query to a key. Deliver 98% per target."]
+	"Match each decoder query to a key. Deliver 98% per target.",
+	"Weave four outputs from two seeds. Block all future reads."]
 const CHOICES = [
 	[[S],[T],[G,T],[T],[T],[P]],
 	[[S],[T],[T],[T],[T,G],[P]],
@@ -42,7 +44,7 @@ const CHOICES = [
 	[[S,D,B],[T],[T,G],[T,G,R],[T,G],[P]],
 	[[S,B,D],[G,T],[G,T,S],[G,T,S,R],[T,G],[O,C,P]]
 ]
-const PAR = [1,1,2,3,3,4,2,6,4,4,5,3,4,4,4]
+const PAR = [1,1,2,3,3,4,2,6,4,4,5,3,4,4,4,4]
 const DATA = [
 	[["BACDA","DCEAB",4,"A"]],
 	[["CEADC","BAEDD",4,"B"],["DBACB","ECAAD",4,"C"]],
@@ -185,6 +187,8 @@ static func cross_pass(sample,ports):
 		ports.map(func(port): return MIX[port+1]))
 
 static func cases(n):
+	if n==DECODER:
+		return decoder_cases()
 	if n==CROSS:
 		return cross_cases()
 	if n==ENCODER:
@@ -247,6 +251,8 @@ static func project(sample,ports):
 	return result
 
 static func hit(sample,result):
+	if sample is Dictionary and sample.has("prompt"):
+		return result.tokens==sample.targets and result.leak==0.0
 	if sample is Dictionary and sample.has("keys_in"):
 		for i in sample.targets.length():
 			if result.steps[i].output["ABCDE".find(sample.targets[i])]<0.98:
@@ -289,3 +295,28 @@ static func passes(batch,p):
 static func stable(row):
 	var stats = M.moments(row)
 	return abs(stats[0])<0.001 and abs(stats[1]-1.0)<0.001
+
+static func decoder_cases():
+	var prompts = ["AB","AC","BA","BC","CA","CB"]
+	prompts.shuffle()
+	var shift = randi_range(1,2)
+	var routes = []
+	for i in 3:
+		var sides = [(i+1)%3,(i+2)%3]
+		sides.shuffle()
+		routes.append([sides[0],i,sides[1]])
+	var batch = []
+	for prompt in prompts:
+		var targets = ""
+		for letter in prompt:
+			targets += "ABC"[("ABC".find(letter)+shift)%3]
+		for letter in targets.left(2):
+			targets += "ABC"[("ABC".find(letter)+shift)%3]
+		batch.append({"prompt":prompt,"routes":routes,"targets":targets})
+	return batch
+
+static func decoder_pass(sample,ports):
+	var projection = []
+	for i in 3:
+		projection.append(sample.routes[i][ports[i+1]+1])
+	return M.generate(sample.prompt,4,C if ports[0] else O,projection)

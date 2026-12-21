@@ -182,3 +182,27 @@ static func cross_attention(source,decoder,mixes):
 		var result = head(memory,i,q,0,1,OPEN)
 		steps.append({"query":q,"weights":result[1],"output":result[0]})
 	return {"memory":memory,"steps":steps}
+
+static func predict(x,i,mask,projection):
+	var result = head(x,i,x[i][BACK],SLOT,TOKEN,mask)
+	var logits = [0.0,0.0,0.0]
+	for d in projection.size():
+		logits[projection[d]] += result[0][d]
+	return {"weights":result[1],"logits":logits,"token":"ABC"[logits.find(logits.max())]}
+
+static func generate(prompt,count,mask,projection):
+	var tokens = prompt
+	var steps = []
+	for i in count:
+		var step = predict(rows(tokens,tokens),tokens.length()-1,mask,projection)
+		tokens += step.token
+		steps.append(step)
+	# Replay with the completed tape to expose any path from a future input.
+	var tape = rows(tokens,tokens)
+	var leak = 0.0
+	for i in count:
+		var at = prompt.length()-1+i
+		var replay = predict(tape,at,mask,projection)
+		for j in range(at+1,tape.size()):
+			leak += replay.weights[j]
+	return {"steps":steps,"tokens":tokens.substr(prompt.length()),"leak":leak}
