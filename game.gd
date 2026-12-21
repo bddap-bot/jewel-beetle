@@ -773,7 +773,8 @@ func draw_encoder(sample):
 
 func draw_cross(sample):
 	label(56,192,"DECODER   /   QUERY",20,DIM)
-	label(610,192,"ENCODER",20,DIM)
+	label(434,192,"ENCODER",20,DIM)
+	label(650,192,"WEIGHT",18,DIM,true)
 	label(744,192,"KEY",18,DIM,true)
 	label(832,192,"VALUE",18,DIM,true)
 	for j in trace.memory.size():
@@ -784,7 +785,8 @@ func draw_cross(sample):
 		label(650,y+7,"%.1f%%"%(100*mass),19,MINT if mass>0.01 else DIM,true)
 		gem(744,y,M.symbol(trace.memory[j][0]))
 		gem(832,y,M.symbol(trace.memory[j][1]))
-	label(985,232,"OUTPUT",19,DIM,true)
+	label(975,232,"OUTPUT",18,DIM,true)
+	label(1068,232,"SHARE",18,DIM,true)
 	label(1160,232,"TARGET",19,DIM,true)
 	for i in trace.steps.size():
 		var step = trace.steps[i]
@@ -806,8 +808,9 @@ func draw_cross(sample):
 			var start = Vector2(305,y)
 			var end = Vector2(594,236+55*j)
 			draw_line(start,end,tint if active else Color("43607c"),2+3*mass,true)
-			var pos = end.lerp(start,fmod(clock+i*0.25,1.0))
-			gem(pos.x,pos.y,M.symbol(trace.memory[j][1]),17)
+			if active:
+				var pos = end.lerp(start,fmod(clock,1.0))
+				gem(pos.x,pos.y,M.symbol(trace.memory[j][1]),17)
 		var target = sample.targets[i]
 		var mass = step.output["ABCDE".find(target)]
 		var color = MINT if mass>=0.98 else RED
@@ -821,7 +824,9 @@ func draw_cross(sample):
 	label(59,548,"CROSS-ATTENTION    /    STEP %d"%(cursor+1),21,GOLD)
 	label(59,585,"Choose a query with ← →    •    ½ blends both queries",21)
 	var peak = trace.steps[cursor].weights.find(trace.steps[cursor].weights.max())
-	if ports[cursor]==0:
+	if won:
+		label(908,566,"All 24 routed!   •   "+("Par met" if moves==L.PAR[level] else "X   Retry for par"),24,MINT,true)
+	elif ports[cursor]==0:
 		label(908,566,"Split signal",25,GOLD,true)
 	else:
 		label(908,566,"Query %s   →   Key %s   →   Value %s"%[M.symbol(trace.steps[cursor].query),
