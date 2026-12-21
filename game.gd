@@ -102,7 +102,10 @@ func begin(retry=false):
 		attempt = 1
 	submission = 0
 	beam_x = null
-	if level in [L.RELAY,L.RESIDUAL]:
+	if level==L.DETECTOR:
+		ports = [0,0,0,0]
+		cursor = 0
+	elif level in [L.RELAY,L.RESIDUAL]:
 		ports = [0,0,0,0,0] if level==L.RESIDUAL else [0,0,0,0]
 		cursor = 0
 	elif level==L.ORBIT:
@@ -126,6 +129,8 @@ func visible_count():
 	return batch.size() if revealed else 1
 
 func evaluate(sample):
+	if level==L.DETECTOR:
+		return M.detect(sample.inputs,ports.slice(0,3),-ports[3])
 	if level in [L.RELAY,L.RESIDUAL]:
 		return L.project(sample,ports)
 	return M.steer(sample,ports) if level==L.ORBIT else M.run(sample,ports)
@@ -173,19 +178,21 @@ func _input(event):
 		refresh()
 		ping(2)
 	elif won:
-		if level in [L.RELAY,L.RESIDUAL] and action==1:
+		if level in [L.RELAY,L.RESIDUAL,L.DETECTOR] and action==1:
 			begin()
 			ping(3)
 		elif action == 4:
 			level = (level+1)%L.TITLES.size()
 			begin()
 			ping(3)
-	elif level in [L.RELAY,L.RESIDUAL] and action<4:
+	elif level in [L.RELAY,L.RESIDUAL,L.DETECTOR] and action<4:
 		if action>=2:
 			cursor = posmod(cursor+(1 if action==3 else -1),ports.size())
 			ping(1)
 		else:
-			var next = clampi(ports[cursor]+action*2-1,0 if cursor==4 else -1,1)
+			var low = 0 if cursor==4 or level==L.DETECTOR else -1
+			var high = 2 if level==L.DETECTOR and cursor==3 else 1
+			var next = clampi(ports[cursor]+action*2-1,low,high)
 			if next!=ports[cursor]:
 				ports[cursor] = next
 				moves += 1
@@ -276,7 +283,7 @@ func _draw():
 	beetle()
 	label(91,53,"JEWEL BEETLE",23,MINT)
 	for i in L.TITLES.size():
-		box(330+i*45,40,37,8,MINT if i<level or (i==level and won) else (GOLD if i==level else PANEL))
+		box(315+i*43,40,35,8,MINT if i<level or (i==level and won) else (GOLD if i==level else PANEL))
 	label(842,51,"EDITS  %02d     PAR  %02d     BEST  %s"%[moves,L.PAR[level],profile.get_value("best",str(level),"—")],21,GOLD)
 	box(36,82,1208,2,PANEL)
 	var title = L.TITLES[level]
@@ -285,12 +292,14 @@ func _draw():
 	label(38,130,"%02d   %s"%[level+1,title],33)
 	label(431,128,L.GOALS[level],23,DIM)
 	var sample = batch[sample_index]
-	var count = sample[0].length()
-	var probe = sample[2]
+	var count = sample.inputs.size() if level==L.DETECTOR else sample[0].length()
+	var probe = null if level==L.DETECTOR else sample[2]
 	var spacing = 730.0/count
 	box(36,156,850,333,PANEL)
 	box(902,156,342,333,PANEL)
-	if level in [L.RELAY,L.RESIDUAL]:
+	if level==L.DETECTOR:
+		draw_detector(sample)
+	elif level in [L.RELAY,L.RESIDUAL]:
 		draw_relay(sample,spacing,probe)
 	elif level==L.ORBIT:
 		draw_orbit(sample,spacing,probe)
@@ -314,8 +323,8 @@ func _draw():
 	var call = "A    "+action
 	if won:
 		call = "A    Next  /  "+L.TITLES[level+1] if level+1<L.TITLES.size() else "A    Complete!   Replay"
-		if level in [L.RELAY,L.RESIDUAL]:
-			action = "New lap" if level==L.RESIDUAL else "Next"
+		if level in [L.RELAY,L.RESIDUAL,L.DETECTOR]:
+			action = "New lap" if level+1==L.TITLES.size() else "Next"
 			call = "A   "+action+"     →   New deal"
 		if mode!="campaign":
 			action = "Resume"
@@ -324,7 +333,7 @@ func _draw():
 		call = "Miss   /   Check this case"
 	box(913,428,320,50,MINT if won else (RED if flash>0 else INK))
 	label(1073,460,call,20,INK if won or flash>0 else WHITE,true)
-	if level in [L.RELAY,L.RESIDUAL]:
+	if level in [L.RELAY,L.RESIDUAL,L.DETECTOR]:
 		label(38,653,"↑ ↓   Row      ← →   Adjust      A   %s      X   Retry      %sStart   Quit"%[action,"LB  RB   Case      " if revealed else ""],22)
 	elif level==L.ORBIT:
 		draw_controls(action)
@@ -553,3 +562,58 @@ func draw_skip(sample,qx):
 	gem(948,392,M.symbol(trace[0][2]),29)
 	gem(1042,392,sample[3][2],29)
 	label(1159,400,"Q kept" if connected else "Lost "+token,22,tint,true)
+
+func draw_detector(sample):
+	for row in 4:
+		var y = 195+row*59
+		var active = cursor==row
+		if active:
+			box(44,y-26,834,52,Color("233e52"))
+			box(44,y-26,5,52,GOLD)
+		if row<3:
+			gem(87,y,"ABC"[row],22)
+			label(160,y+8,"× %d"%ports[row],24,GOLD if active else WHITE,true)
+		else:
+			label(65,y+8,"Bias    −%d"%ports[3],23,GOLD if active else WHITE)
+		if active:
+			label(207,y+7,"◀ ▶",16,GOLD,true)
+	label(65,454,"Fire",23)
+	label(156,454,"Goal",23,DIM)
+	var errors = 0
+	for i in sample.inputs.size():
+		var x = 270+i*81
+		for d in 3:
+			var y = 195+d*59
+			if sample.inputs[i][d]:
+				if ports[d]:
+					box(x-2,y,4,368-y,PALETTE[d].darkened(0.45))
+					draw_circle(Vector2(x,y+fmod(clock*96,368-y)),4,WHITE)
+				gem(x,y,"ABC"[d],20)
+			else:
+				draw_circle(Vector2(x,y),6,INK)
+		var score = int(trace[1][i])-ports[3]
+		label(x,380,"%+d"%score,24,MINT if score>0 else DIM,true)
+		var fire = trace[0][i]>0
+		var target = sample.targets[i]
+		var color = MINT if fire==target else RED
+		if fire!=target:
+			errors += 1
+		if target:
+			draw_circle(Vector2(x,446),31,GOLD,false,3,true)
+		draw_circle(Vector2(x,446),20+2*sin(clock*6) if fire else 7,color if fire or target else INK,true,-1,true)
+		if fire:
+			label(x,453,int(trace[0][i]),20,INK,true)
+	label(1073,240,"REQUIRED PAIR",19,DIM,true)
+	var gx = 1030
+	for d in 3:
+		if sample.required & (1<<d):
+			gem(gx,296,"ABC"[d],34)
+			gx += 86
+	label(1073,305,"+",28,WHITE,true)
+	label(1073,373,"%d / 8 correct"%(8-errors),26,RED if errors else MINT,true)
+	label(1073,405,"Gold rings mark targets",19,GOLD,true)
+	box(36,508,1208,104,PANEL)
+	label(60,550,"Shared weights",23,MINT)
+	label(60,586,"Each column adds its wired clues and bias.",21)
+	label(625,550,"Feed-forward",23,MINT)
+	label(625,586,"Fire = 2 × ReLU(sum)     •     ReLU keeps only positives",21)

@@ -107,3 +107,14 @@ static func residual(input,update):
 		for d in D:
 			output[row][d] += input[row][d]
 	return output
+
+static func detect(inputs,weights,bias):
+	var sums = []
+	var output = []
+	for clues in inputs:
+		var total = 0.0
+		for d in weights.size():
+			total += clues[d]*weights[d]
+		sums.append(total)
+		output.append(2.0*maxf(0.0,total+bias))
+	return [output,sums]

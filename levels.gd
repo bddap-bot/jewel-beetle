@@ -13,15 +13,17 @@ const O = M.OPEN
 const ORBIT = 8
 const RELAY = 9
 const RESIDUAL = 10
+const DETECTOR = 11
 const MIX = [[1.0,0.0],[0.5,0.5],[0.0,1.0]]
-const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit","Split relay","Lifeline"]
+const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit","Split relay","Lifeline","Spark gap"]
 const GOALS = ["Match the probe token to a past token.","Return the tag on the matching token.",
 	"Find the token marked with the probe token.","Use the probe tag to find a past token. Read its tag.",
 	"Read the prior match’s tag. Cut out self and future.","Read the token two slots back at every probe.",
 	"Copy what followed this token last time.","Return the tag of the earlier match’s successor.",
 	"Pull the token two slots left of Q on every deal.",
 	"Aim at opposite neighbors of Q. Project the clues into target order.",
-	"Keep Q’s token when you add the two projected clues."]
+	"Keep Q’s token when you add the two projected clues.",
+	"Fire wherever both marked clues appear, even with an extra clue."]
 const CHOICES = [
 	[[S],[T],[G,T],[T],[T],[P]],
 	[[S],[T],[T],[T],[T,G],[P]],
@@ -32,7 +34,7 @@ const CHOICES = [
 	[[S,D,B],[T],[T,G],[T,G,R],[T,G],[P]],
 	[[S,B,D],[G,T],[G,T,S],[G,T,S,R],[T,G],[O,C,P]]
 ]
-const PAR = [1,1,2,3,3,4,2,6,4,4,5]
+const PAR = [1,1,2,3,3,4,2,6,4,4,5,3]
 const DATA = [
 	[["BACDA","DCEAB",4,"A"]],
 	[["CEADC","BAEDD",4,"B"],["DBACB","ECAAD",4,"C"]],
@@ -75,7 +77,27 @@ static func relay_cases():
 		batch.append([tokens,tags,probe,clues[swap]+clues[1-swap]])
 	return batch
 
+static func detector_cases():
+	var batch = []
+	var seen = []
+	var required = [3,5,6].pick_random()
+	for i in 6:
+		var masks = [7,0,1,2,4,0,7,0] if i==0 else range(8)
+		masks.shuffle()
+		while masks in seen:
+			masks.shuffle()
+		seen.append(masks)
+		var inputs = []
+		var targets = []
+		for mask in masks:
+			inputs.append([mask&1,(mask>>1)&1,(mask>>2)&1])
+			targets.append((mask&required)==required)
+		batch.append({"inputs":inputs,"required":required,"targets":targets})
+	return batch
+
 static func cases(n):
+	if n==DETECTOR:
+		return detector_cases()
 	if n in [RELAY,RESIDUAL]:
 		var batch = relay_cases()
 		if n==RESIDUAL:
@@ -130,6 +152,11 @@ static func project(sample,ports):
 	return result
 
 static func hit(sample,result):
+	if sample is Dictionary:
+		for i in sample.targets.size():
+			if (result[0][i]>0)!=sample.targets[i]:
+				return false
+		return true
 	if sample[3].length()>1:
 		for row in sample[3].length():
 			if result[0][row]["ABCDE".find(sample[3][row])]<0.98:

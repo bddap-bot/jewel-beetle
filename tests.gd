@@ -53,6 +53,7 @@ func _init():
 	test_orbit()
 	test_relay()
 	test_residual()
+	test_detector()
 	call_deferred("test_return")
 	create_timer(0.4).timeout.connect(quit)
 	print("256 unseen successor tags recovered")
@@ -179,6 +180,25 @@ func test_return():
 	for step in relay_answer(game.batch[0]):
 		press(game,"LD" if step<0 else "RD")
 	press(game,"RAA")
+	assert(game.level==L.DETECTOR and not game.revealed)
+	deal = game.batch
+	press(game,"RDRDRDRR")
+	assert(game.matches==1)
+	press(game,"A")
+	assert(not game.won and game.matches==1 and game.sample_index==1)
+	press(game,"X")
+	assert(game.batch==deal)
+	press(game,detector_answer(deal[0].required))
+	var targets = deal[5].targets
+	targets[0] = not targets[0]
+	press(game,"A")
+	assert(not game.won and game.matches==5 and game.sample_index==5)
+	targets[0] = not targets[0]
+	press(game,"A")
+	assert(game.won and game.profile.get_value("best",str(L.DETECTOR))==3)
+	press(game,"R")
+	assert(game.batch!=deal and not game.revealed)
+	press(game,detector_answer(game.batch[0].required)+"AA")
 	assert(game.level==0)
 	game.free()
 	print("Campaign, steering miss, retry, best and lap verified")
@@ -315,3 +335,42 @@ func test_residual():
 			if solves:
 				assert(ports.reduce(func(total,n): return total+abs(n),0)==L.PAR[L.RESIDUAL])
 	print("Lifeline: 162 wirings on 48 cases, only the full residual solves each deal at par 5")
+
+func detector_answer(required):
+	return {3:"RDRDDR",5:"RDDRDR",6:"DRDRDR"}[required]
+
+func test_detector():
+	var pairs = []
+	for trial in 16:
+		var batch = L.cases(L.DETECTOR)
+		var pair = batch[0].required
+		if pair not in pairs:
+			pairs.append(pair)
+		var winners = 0
+		for a in 2:
+			for b in 2:
+				for c in 2:
+					for threshold in 3:
+						var solved = true
+						for sample in batch:
+							var result = M.detect(sample.inputs,[a,b,c],-threshold)
+							var correct = true
+							for i in 8:
+								var x = sample.inputs[i]
+								var total = a*x[0]+b*x[1]+c*x[2]
+								var expected = (total-threshold)*2 if total>threshold else 0
+								var target = {3:x[0]*x[1],5:x[0]*x[2],6:x[1]*x[2]}[pair]==1
+								assert(sample.targets[i]==target)
+								assert(result[1][i]==total and result[0][i]==expected)
+								if (expected>0)!=target:
+									correct = false
+							assert(L.hit(sample,result)==correct)
+							if not correct:
+								solved = false
+						if solved:
+							assert(a+2*b+4*c==pair and threshold==1)
+							assert(a+b+c+threshold==L.PAR[L.DETECTOR])
+							winners += 1
+		assert(winners==1)
+	assert(pairs.size()==3)
+	print("Spark gap: all 24 settings on 96 sequences, one solution per deal at par 3")
