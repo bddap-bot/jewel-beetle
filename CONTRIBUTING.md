@@ -59,6 +59,8 @@ supports different parts of the entry in different ways.
 
 ## Select and link examples
 
+Use the [sampling frames](catalog/sampling.md) for categories, sources and cutoff rules.
+
 For each sample record the date, public ranking URLs, categories, N,
 popularity and rating metrics, and tie rules. In each category take the
 union of the top N by popularity and the top N by rating. Document which

@@ -1,0 +1,134 @@
+# Sampling games, media and activities
+
+Use **N = 3 per metric per category**. Rank popularity and rating independently,
+then take their union. A category with two complete lists contributes three
+to six distinct examples. Never fill overlaps with lower ranks. These frames
+contrast reach with appreciation within particular audiences. Neither the
+categories nor the sources represent everyone.
+
+The lists below define the complete first round. Each Steam tag, each
+format–genre pair and each activity group is a separate category. Freeze
+these choices before looking at winners. Record later changes as new rounds.
+
+## Steam games
+
+Use these 18 Steam tags, spanning genres, play modes, access and presentation.
+The number is the Steam store tag ID. The name is the SteamSpy path component
+with spaces replaced by `+` (for example `Massively+Multiplayer`).
+
+| Tag | ID | Tag | ID | Tag | ID |
+| --- | --- | --- | --- | --- | --- |
+| Action | 19 | Adventure | 21 | Casual | 597 |
+| Indie | 492 | RPG | 122 | Simulation | 599 |
+| Strategy | 9 | Sports | 701 | Racing | 699 |
+| Massively Multiplayer | 128 | Free to Play | 113 | Co-op | 1685 |
+| Puzzle | 1664 | Horror | 1667 | Rhythm | 1752 |
+| VR | 21978 | Platformer | 1625 | Visual Novel | 3799 |
+
+* **Popularity** — In [SteamSpy’s Action table](https://steamspy.com/tag/Action),
+  replace `Action` with the tag name. Use all rows of the public “Games tagged”
+  table across pages. Sort the **Owners** ranges by numeric lower bound
+  descending, then upper bound descending, then numeric Steam app ID ascending.
+  Keep both bounds and any data recovery warning. Ownership estimates include
+  free claims, can be stale and often tie. They measure potential reach poorly
+  for games with large inactive audiences.
+* **Rating** — In [Steam store search](https://store.steampowered.com/search/?sort_by=Reviews_DESC&tags=19&category1=998&cc=us&l=english),
+  replace only the 19 in `tags=19` with the chosen tag ID. Keep Games (998),
+  US, English and User Reviews descending. Use Steam’s order. Record the
+  positive percentage and review count when shown. Rounded percentages alone
+  cannot reconstruct this order.
+
+Use the respective source's tag membership independently. Keep individual
+game app IDs, including free and early access games. Exclude packages, demos,
+DLC, soundtracks and software. Record the listing or store URL supporting
+each exclusion. Different tag coverage and storefront visibility can give
+the two rankings different candidate pools.
+
+## Other media
+
+Cross each row with **all four** columns for 12 categories. Cells give
+literal genre paths. Genres overlap. Keep the source's whole format section,
+including specials in anime and novels in manga.
+
+| Section | Comedy | Drama | Horror | Science fiction |
+| --- | --- | --- | --- | --- |
+| TMDB movies | 35-comedy | 18-drama | 27-horror | 878-science-fiction |
+| MyAnimeList anime | 4/Comedy | 8/Drama | 14/Horror | 24/Sci-Fi |
+| MyAnimeList manga | 4/Comedy | 8/Drama | 14/Horror | 24/Sci-Fi |
+
+* For films, replace `35-comedy` in TMDB’s [Popularity descending](https://www.themoviedb.org/genre/35-comedy/movie?sort_by=popularity.desc)
+  and [Rating descending](https://www.themoviedb.org/genre/35-comedy/movie?sort_by=vote_average.desc)
+  charts. Use the site's popularity order and vote average order respectively.
+  Record movie ID and visible user score. Popularity reflects platform interest.
+* Replace `4/Comedy` in the MyAnimeList [anime](https://myanimelist.net/anime/genre/4/Comedy)
+  and [manga](https://myanimelist.net/manga/genre/4/Comedy) charts. Leave all
+  other filters at defaults. Run each twice, selecting **Members** (list
+  membership as popularity) and **Score** (community rating), highest first.
+  Verify “Sorted by” after reload and record it even if the URL stays the
+  same. Keep section, entry ID and displayed counts and scores including
+  rounding suffixes. Membership can include plans to read or watch.
+
+Use source order for both sites. Keep separately listed seasons and adaptations
+distinct. If the same film appears on both sites, match original title,
+release year and director against the entry pages. Cite the match and retain
+both source IDs. Leave ambiguous matches separate with a note for review.
+
+## Human activities
+
+Rank the **Activities** rows of [Mean affect by situation (2004), Table 1, p. 1777](https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3)
+within the following four groups. Row numbers count from one under Activities,
+stopping before Interaction partners. Keep combined survey responses intact.
+
+| Group | Rows and activities |
+| --- | --- |
+| Relationships and care | 1 intimate relations, 2 socializing, 10 phone use, 12 caring for children |
+| Rest and reflection | 3 relaxing, 4 prayer/worship/meditation, 7 watching TV, 11 napping |
+| Food and household | 5 eating, 8 shopping, 9 food preparation, 14 housework |
+| Exercise, work and travel | 6 exercising, 13 computer/email/Internet, 15 working, 16 commuting |
+
+Use the **proportion of the sample reporting** at least one episode for
+popularity and **mean positive affect** during the activity for rating
+(0–6, combining happiness, friendliness and enjoyment). Sort each printed
+column descending, breaking ties by ascending row number. Record all four
+rows per group. These are reconstructed workdays of 909 employed women.
+Participation includes obligations, and affect rates the experience during
+an episode. Neither measures voluntary preference in the general population.
+
+If cooperative tabletop role-play is absent from the union, add it once as
+a **supplement** with a public rules source, date and rationale (shared play
+and rewards after the session). Leave category ranks and scores null. A
+generic socializing row does not establish role-play.
+
+## Record and replay a round
+
+1. Use signed-out, freely readable pages with no key or payment. For each
+   category make two records, even when both fail. Expect 36 Steam, 24 media
+   and 8 activity records. Save the round, UTC retrieval timestamp, category,
+   metric, N, exact public URLs including pagination, active sort, filters,
+   locale, tie rule and source warnings. Keep the survey publication year
+   separate from the retrieval date.
+2. For source-ordered charts start at the first result, skip ads and retain
+   displayed order even for tied scores. Count each eligible source ID once,
+   at first appearance. Skip unrated entries for rating only. Preserve original
+   positions, exclusions with reasons, and consecutive eligible ranks from
+   one through the first runner-up or end. For calculated orders keep the
+   same cutoff evidence plus every candidate tied on the primary value at
+   third place. Record candidate totals for calculated orders.
+3. For each retained row save source ID, title, item URL or table row,
+   displayed metric values, source position and eligible rank. Use null
+   with a reason for unpublished numbers on an explicitly ordered chart.
+   For example, a fourth entry tied with third on a chart retains fourth
+   place and supplies cutoff evidence only. Mark ranks 1–3 selected and map each to a catalog work ID. Group selected
+   rows by work ID **after** ranking. Keep every qualifying row as a reason,
+   even if a work wins both lists or appears in multiple categories.
+4. Mark each list `complete` for three verified ranks, `short` for an
+   exhausted smaller pool, `partial` for an interrupted verified prefix or
+   `unavailable` for no verifiable ranking. Record the attempted URL, failure
+   or missing field, affected rows, verified count and missing ranks. Skip
+   access walls. If an incomplete table could change a calculated order,
+   mark it unavailable. Never assign a zero to missing data or substitute
+   another sort. Include only verified ranks in the union and retain the
+   other list independently.
+
+Replay the recorded cutoff and union from these dated rows. Reopening a
+live chart produces a new observation. Keep prior rounds intact.
