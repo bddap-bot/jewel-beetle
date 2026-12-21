@@ -14,8 +14,9 @@ const ORBIT = 8
 const RELAY = 9
 const RESIDUAL = 10
 const DETECTOR = 11
+const STACK = 12
 const MIX = [[1.0,0.0],[0.5,0.5],[0.0,1.0]]
-const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit","Split relay","Lifeline","Spark gap"]
+const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit","Split relay","Lifeline","Spark gap","Steady pulse"]
 const GOALS = ["Match the probe token to a past token.","Return the tag on the matching token.",
 	"Find the token marked with the probe token.","Use the probe tag to find a past token. Read its tag.",
 	"Read the prior match’s tag. Cut out self and future.","Read the token two slots back at every probe.",
@@ -23,7 +24,8 @@ const GOALS = ["Match the probe token to a past token.","Return the tag on the m
 	"Pull the token two slots left of Q on every deal.",
 	"Aim at opposite neighbors of Q. Project the clues into target order.",
 	"Keep Q’s token when you add the two projected clues.",
-	"Fire wherever both marked clues appear, even with an extra clue."]
+	"Fire wherever both marked clues appear, even with an extra clue.",
+	"Restore mean 0 and spread 1 after every addition."]
 const CHOICES = [
 	[[S],[T],[G,T],[T],[T],[P]],
 	[[S],[T],[T],[T],[T,G],[P]],
@@ -34,7 +36,7 @@ const CHOICES = [
 	[[S,D,B],[T],[T,G],[T,G,R],[T,G],[P]],
 	[[S,B,D],[G,T],[G,T,S],[G,T,S,R],[T,G],[O,C,P]]
 ]
-const PAR = [1,1,2,3,3,4,2,6,4,4,5,3]
+const PAR = [1,1,2,3,3,4,2,6,4,4,5,3,4]
 const DATA = [
 	[["BACDA","DCEAB",4,"A"]],
 	[["CEADC","BAEDD",4,"B"],["DBACB","ECAAD",4,"C"]],
@@ -95,7 +97,22 @@ static func detector_cases():
 		batch.append({"inputs":inputs,"required":required,"targets":targets})
 	return batch
 
+static func stack_cases():
+	var fitted = [-1,-1,1,1]
+	fitted.shuffle()
+	var batch = []
+	for i in 6:
+		var inputs = []
+		for token in 3:
+			var row = [0.0,randf(),1.0,randf_range(2.0,4.0)]
+			row.shuffle()
+			inputs.append(row)
+		batch.append({"inputs":inputs,"fitted":fitted})
+	return batch
+
 static func cases(n):
+	if n==STACK:
+		return stack_cases()
 	if n==DETECTOR:
 		return detector_cases()
 	if n in [RELAY,RESIDUAL]:
@@ -152,6 +169,12 @@ static func project(sample,ports):
 	return result
 
 static func hit(sample,result):
+	if sample is Dictionary and sample.has("fitted"):
+		for stage in result:
+			for row in stage.output:
+				if not stable(row):
+					return false
+		return true
 	if sample is Dictionary:
 		for i in sample.targets.size():
 			if (result[0][i]>0)!=sample.targets[i]:
@@ -169,3 +192,8 @@ static func passes(batch,p):
 		if not hit(sample,M.run(sample,p)):
 			return false
 	return true
+
+
+static func stable(row):
+	var stats = M.moments(row)
+	return abs(stats[0])<0.001 and abs(stats[1]-1.0)<0.001

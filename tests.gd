@@ -54,6 +54,7 @@ func _init():
 	test_relay()
 	test_residual()
 	test_detector()
+	test_stack()
 	call_deferred("test_return")
 	create_timer(0.4).timeout.connect(quit)
 	print("256 unseen successor tags recovered")
@@ -209,6 +210,29 @@ func test_return():
 	press(game,"R")
 	assert(game.batch!=deal and not game.revealed)
 	press(game,detector_answer(game.batch[0].required)+"AA")
+	assert(game.level==L.STACK and not game.revealed)
+	deal = game.batch
+	var solution = ""
+	for step in deal[0].fitted:
+		solution += "RD" if step==-1 else "LD"
+	press(game,solution.left(6)+"A")
+	assert(not game.won and game.matches==0)
+	press(game,"X")
+	assert(game.batch==deal)
+	press(game,solution)
+	var last = deal[5].fitted.duplicate()
+	last[1] *= -1
+	deal[5].fitted = last
+	press(game,"A")
+	assert(not game.won and game.matches==5 and game.sample_index==5)
+	deal[5].fitted = deal[0].fitted
+	press(game,"A")
+	assert(game.won and game.profile.get_value("best",str(L.STACK))==4)
+	press(game,"R")
+	assert(game.batch!=deal and not game.revealed)
+	for step in game.batch[0].fitted:
+		press(game,"RD" if step==-1 else "LD")
+	press(game,"AA")
 	assert(game.level==0)
 	game.free()
 	print("Campaign, steering miss, retry, best and lap verified")
@@ -391,3 +415,77 @@ func test_detector():
 		assert(winners==1)
 	assert(pairs.size()==3)
 	print("Spark gap: all 24 settings on 96 sequences, one solution per deal at par 3")
+
+func test_stack():
+	var sample0 = L.cases(L.STACK)[0]
+	var answer = sample0.fitted.map(func(op): return -op)
+	var complete = M.stack(sample0.inputs,sample0.fitted,answer)
+	assert(not L.hit(sample0,complete.slice(0,3)))
+	complete[3].output.pop_back()
+	assert(not L.hit(sample0,complete))
+	for trial in 8:
+		var batch = L.cases(L.STACK)
+		assert(batch.size()==6)
+		var seen = []
+		for sample in batch:
+			assert(sample.inputs not in seen and sample.fitted==batch[0].fitted)
+			seen.append(sample.inputs)
+		var wins = 0
+		for code in 81:
+			var ports = [code%3-1,code/3%3-1,code/9%3-1,code/27-1]
+			var solved = true
+			for sample in batch:
+				var actual = M.stack(sample.inputs,sample.fitted,ports)
+				check_stack(sample,ports,actual)
+				if not L.hit(sample,actual):
+					solved = false
+			if solved:
+				wins += 1
+				assert(4-ports.count(0)==L.PAR[L.STACK])
+				for i in 4:
+					assert(ports[i]==-batch[0].fitted[i])
+					for j in 3:
+						var broken = M.stack(batch[0].inputs,batch[0].fitted,ports)
+						broken[i].output[j][0] += 0.2
+						assert(not L.hit(batch[0],broken))
+		assert(wins==1)
+	print("Steady pulse: all 81 settings on 48 sequences, one solution per deal at par 4")
+
+func check_stack(sample,ports,actual):
+	var state = sample.inputs
+	assert(actual.size()==4)
+	for layer in 4:
+		var next = []
+		for x in state:
+			var weights = []
+			for key in state:
+				weights.append((x[0]*key[0]+x[1]*key[1]+x[2]*key[2]+x[3]*key[3])/2.0)
+			var peak = weights.max()
+			var w = weights.map(func(a): return exp(a-peak))
+			var sum = []
+			var j = next.size()
+			for d in 4:
+				var value = (w[0]*state[0][d]+w[1]*state[1][d]+w[2]*state[2][d])/(w[0]+w[1]+w[2])
+				var update = 1+2*value if layer in [0,2] else 1+x[d]+abs(x[d])
+				assert(abs(update-actual[layer].update[j][d])<1e-8)
+				sum.append(x[d]+update)
+				assert(abs(sum[d]-actual[layer].sums[j][d])<1e-8)
+			var mean = (sum[0]+sum[1]+sum[2]+sum[3])/4.0
+			# Population variance from all unordered pairwise differences.
+			var variance = 0.0
+			for a in 4:
+				for b in a:
+					variance += pow(sum[a]-sum[b],2)/16.0
+			var row = []
+			for d in 4:
+				var y = sum[d]
+				for op in [sample.fitted[layer],ports[layer]]:
+					if op==-1:
+						y -= mean
+				for op in [sample.fitted[layer],ports[layer]]:
+					if op==1:
+						y /= sqrt(variance+0.00001)
+				assert(abs(y-actual[layer].output[j][d])<1e-8)
+				row.append(y)
+			next.append(row)
+		state = next

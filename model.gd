@@ -44,14 +44,14 @@ static func rows(tokens, tags):
 static func masked(mask,i,j):
 	return (mask == PAST and j >= i) or (mask == THROUGH and j > i)
 
-static func head(x, i, q, k, v, mask):
+static func head(x, i, q, k, v, mask, gain_squared=36.0):
 	var w = []
 	var peak = -INF
 	for j in x.size():
 		var score = 0.0
-		for d in D:
+		for d in q.size():
 			score += q[d]*x[j][k][d]
-		score *= 36.0/sqrt(D)
+		score *= gain_squared/sqrt(q.size())
 		if masked(mask,i,j):
 			score = -INF
 		w.append(score)
@@ -60,11 +60,13 @@ static func head(x, i, q, k, v, mask):
 	for j in w.size():
 		w[j] = exp(w[j]-peak) if peak != -INF else 0.0
 		total += w[j]
-	var out = unit(-1)
+	var out = []
+	out.resize(q.size())
+	out.fill(0.0)
 	if total:
 		for j in w.size():
 			w[j] /= total
-			for d in D:
+			for d in q.size():
 				out[d] += w[j]*x[j][v][d]
 	return [out,w]
 
@@ -104,7 +106,7 @@ static func parallel(case,offsets,projection):
 static func residual(input,update):
 	var output = update.duplicate(true)
 	for row in input.size():
-		for d in D:
+		for d in input[row].size():
 			output[row][d] += input[row][d]
 	return output
 
@@ -118,3 +120,42 @@ static func detect(inputs,weights,bias):
 		sums.append(total)
 		output.append(2.0*maxf(0.0,total))
 	return [output,sums]
+
+static func moments(row):
+	var mean = row.reduce(func(a,b): return a+b)/float(row.size())
+	var variance = 0.0
+	for value in row:
+		var delta = value-mean
+		variance += delta*delta
+	return [mean,sqrt(variance/row.size())]
+
+# Both controls use statistics of the original sum. A duplicate
+# correction subtracts its mean twice or divides by its spread twice.
+static func normalize(row,fitted,patch):
+	var stats = moments(row)
+	var scale = sqrt(stats[1]*stats[1]+1e-5)
+	var output = []
+	var steps = [fitted,patch]
+	for value in row:
+		output.append((value-steps.count(-1)*stats[0])/pow(scale,steps.count(1)))
+	return output
+
+static func stack(inputs,fitted,ports):
+	var stages = []
+	var state = inputs
+	for i in ports.size():
+		var update = []
+		if i%2==0:
+			var keys = state.map(func(row): return [row])
+			for j in state.size():
+				var context = head(keys,j,state[j],0,0,OPEN,1.0)[0]
+				update.append(context.map(func(x): return 2.0*x+1.0))
+		else:
+			for row in state:
+				update.append(row.map(func(x): return 2.0*maxf(0,x)+1.0))
+		var sums = residual(state,update)
+		state = []
+		for row in sums:
+			state.append(normalize(row,fitted[i],ports[i]))
+		stages.append({"update":update,"sums":sums,"output":state})
+	return stages

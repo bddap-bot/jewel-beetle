@@ -113,7 +113,7 @@ func begin(retry=false):
 		attempt = 1
 	submission = 0
 	beam_x = null
-	if level in [L.RELAY,L.RESIDUAL,L.DETECTOR]:
+	if level in [L.RELAY,L.RESIDUAL,L.DETECTOR,L.STACK]:
 		ports = [0,0,0,0,0] if level==L.RESIDUAL else [0,0,0,0]
 		cursor = 0
 	elif level==L.ORBIT:
@@ -137,6 +137,8 @@ func visible_count():
 	return batch.size() if revealed else 1
 
 func evaluate(sample):
+	if level==L.STACK:
+		return M.stack(sample.inputs,sample.fitted,ports)
 	if level==L.DETECTOR:
 		return M.detect(sample.inputs,ports.slice(0,3),-ports[3])
 	if level in [L.RELAY,L.RESIDUAL]:
@@ -186,14 +188,14 @@ func _input(event):
 		refresh()
 		ping(2)
 	elif won:
-		if level in [L.RELAY,L.RESIDUAL,L.DETECTOR] and action==1:
+		if level in [L.RELAY,L.RESIDUAL,L.DETECTOR,L.STACK] and action==1:
 			begin()
 			ping(3)
 		elif action == 4:
 			level = (level+1)%L.TITLES.size()
 			begin()
 			ping(3)
-	elif level in [L.RELAY,L.RESIDUAL,L.DETECTOR] and action<4:
+	elif level in [L.RELAY,L.RESIDUAL,L.DETECTOR,L.STACK] and action<4:
 		if action>=2:
 			cursor = posmod(cursor+(1 if action==3 else -1),ports.size())
 			ping(1)
@@ -301,12 +303,14 @@ func _draw():
 	label(38,130,"%02d   %s"%[level+1,title],33)
 	label(431,128,L.GOALS[level],23,DIM)
 	var sample = batch[sample_index]
-	var count = sample.inputs.size() if level==L.DETECTOR else sample[0].length()
-	var probe = null if level==L.DETECTOR else sample[2]
+	var count = sample.inputs.size() if level in [L.DETECTOR,L.STACK] else sample[0].length()
+	var probe = null if level in [L.DETECTOR,L.STACK] else sample[2]
 	var spacing = 730.0/count
 	box(36,156,850,333,PANEL)
 	box(902,156,342,333,PANEL)
-	if level==L.DETECTOR:
+	if level==L.STACK:
+		draw_stack(sample)
+	elif level==L.DETECTOR:
 		draw_detector(sample)
 	elif level in [L.RELAY,L.RESIDUAL]:
 		draw_relay(sample,spacing,probe)
@@ -332,7 +336,7 @@ func _draw():
 	var call = "A    "+action
 	if won:
 		call = "A    Next  /  "+L.TITLES[level+1] if level+1<L.TITLES.size() else "A    Complete!   Replay"
-		if level in [L.RELAY,L.RESIDUAL,L.DETECTOR]:
+		if level in [L.RELAY,L.RESIDUAL,L.DETECTOR,L.STACK]:
 			action = "New lap" if level+1==L.TITLES.size() else "Next"
 			call = "A   "+action+"     →   New deal"
 		if mode!="campaign":
@@ -342,7 +346,7 @@ func _draw():
 		call = "Miss   /   Check this case"
 	box(913,428,320,50,MINT if won else (RED if flash>0 else INK))
 	label(1073,460,call,20,INK if won or flash>0 else WHITE,true)
-	if level in [L.RELAY,L.RESIDUAL,L.DETECTOR]:
+	if level in [L.RELAY,L.RESIDUAL,L.DETECTOR,L.STACK]:
 		label(38,653,"↑ ↓   Row      ← →   Adjust      A   %s      X   Retry      %sStart   Quit"%[action,"LB  RB   Case      " if revealed else ""],22)
 	elif level==L.ORBIT:
 		draw_controls(action)
@@ -626,3 +630,61 @@ func draw_detector(sample):
 	label(60,586,"Sum = wired clues + bias     •     Bias = −threshold",21)
 	label(625,550,"Feed-forward",23,MINT)
 	label(625,586,"Fire = 2 × ReLU(sum)     •     ReLU keeps only positives",21)
+
+func draw_stack(sample):
+	label(60,192,"BLOCK",18,DIM)
+	label(250,192,"FITTED",18,DIM)
+	label(425,192,"ADD STEP",18,DIM,true)
+	label(558,192,"MEAN",18,DIM,true)
+	label(678,192,"SPREAD",18,DIM,true)
+	label(800,192,"TOKENS",18,DIM,true)
+	var names = ["Center","—","Scale"]
+	for i in 4:
+		var y = 235+69*i
+		if i==cursor:
+			box(44,y-30,834,60,Color("233e52"))
+			box(44,y-30,5,60,GOLD)
+		var color = GOLD if i==cursor else WHITE
+		label(60,y+7,["1   Attention +","1   Feed-fwd +","2   Attention +","2   Feed-fwd +"][i],20)
+		label(250,y+7,names[sample.fitted[i]+1],20,DIM)
+		label(425,y+7,names[ports[i]+1],21,color,true)
+		if i==cursor:
+			label(360,y+6,"◀",16,color,true)
+			label(491,y+6,"▶",16,color,true)
+		var stats = M.moments(trace[i].output[0])
+		for d in 2:
+			var ok = abs(stats[d]-d)<0.001
+			label(558+120*d,y+8,"%.2f"%(float(d) if ok else stats[d]),23,MINT if ok else RED,true)
+		for j in 3:
+			var ok = L.stable(trace[i].output[j])
+			var x = 765+35*j
+			draw_circle(Vector2(x,y),14 if ok else 9,MINT if ok else RED)
+			if ok:
+				label(x,y+6,"✓",17,INK,true)
+			if j==0:
+				draw_circle(Vector2(x,y),16,WHITE,false,2,true)
+		if i<3:
+			box(222,y+8,3,51,DIM)
+			draw_circle(Vector2(223,y+8+fmod(clock*80,51)),5,GOLD)
+	label(1073,234,"TOKEN 1   /   LAYER NORM",19,WHITE,true)
+	var stage = trace[cursor]
+	var peak = 1.0
+	for row in [stage.sums[0],stage.output[0]]:
+		for value in row:
+			peak = maxf(peak,abs(value))
+	box(923,324,300,2,DIM)
+	for i in 4:
+		for j in 2:
+			var row = stage.sums[0] if j==0 else stage.output[0]
+			var h = 72*row[i]/peak
+			box(943+i*72+j*21,325-maxf(h,0),18,abs(h),[GOLD,MINT][j])
+	label(996,415,"Sum",19,GOLD,true)
+	label(1140,415,"Output",19,MINT,true)
+	box(36,508,1208,104,PANEL)
+	var raw = M.moments(stage.sums[0])
+	label(60,548,"←   Center",23,GOLD)
+	label(60,585,"Subtract mean   %.2f"%raw[0],21)
+	label(443,548,"Scale   →",23,GOLD)
+	label(443,585,"Divide by spread   %.2f"%raw[1],21)
+	label(850,548,"All three tokens",23,MINT)
+	label(850,585,"Each uses its own statistics",21)
