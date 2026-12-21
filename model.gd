@@ -12,11 +12,33 @@ static func unit(i):
 		v[i] = 1
 	return v
 
+const RATES = [1.0,0.6]
+const PHASE = 5
+
+static func position_key(i):
+	var key = unit(-1)
+	for pair in RATES.size():
+		var angle = i*RATES[pair]
+		key[PHASE+2*pair] = cos(angle)
+		key[PHASE+2*pair+1] = sin(angle)
+	return key
+
+static func rotate_key(key,steps):
+	var q = key.duplicate()
+	for pair in RATES.size():
+		var d = PHASE+2*pair
+		var angle = steps[pair]*RATES[pair]
+		q[d] = key[d]*cos(angle)-key[d+1]*sin(angle)
+		q[d+1] = key[d]*sin(angle)+key[d+1]*cos(angle)
+	return q
+
 static func rows(tokens, tags):
 	var result = []
 	for i in tokens.length():
+		var key = position_key(i)
 		result.append([unit("ABCDE".find(tokens[i])),unit("ABCDE".find(tags[i])),
-			unit(5+i),unit(4+i) if i else unit(-1),unit(3+i) if i>=2 else unit(-1)])
+			key,rotate_key(key,[-1,-1]) if i else unit(-1),
+			rotate_key(key,[-2,-2]) if i>=2 else unit(-1)])
 	return result
 
 static func masked(mask,i,j):
@@ -46,10 +68,17 @@ static func head(x, i, q, k, v, mask):
 				out[d] += w[j]*x[j][v][d]
 	return [out,w]
 
+static func steer(case,steps):
+	var x = rows(case[0],case[1])
+	var probe = case[2]
+	x[probe].append(rotate_key(x[probe][SLOT],steps))
+	var result = head(x,probe,TRACE,SLOT,TOKEN,OPEN)
+	return [result[0],result[1],x]
+
 static func run(case, p):
 	var x = rows(case[0],case[1])
 	for j in x.size():
-		x[j].append(head(x,j,p[0],SLOT,p[1],THROUGH)[0] if x[j][p[0]].max() else unit(-1))
+		x[j].append(head(x,j,p[0],SLOT,p[1],THROUGH)[0] if x[j][p[0]] != unit(-1) else unit(-1))
 	var result = head(x,case[2],p[2],p[3],p[4],p[5])
 	return [result[0],result[1],x]
 

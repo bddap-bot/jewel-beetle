@@ -25,13 +25,20 @@ Past excludes the probe, Through includes it, and Open permits future keys.
 A cross means masked. A dot means no majority. Percentages are rounded for
 display. The test uses full precision.
 
-In the last two stages the first head writes a trace at every slot.
+In Induction and Black box the first head writes a trace at every slot.
 Its key is always position. The second head can read that trace as a key.
 Both use scaled dot product attention with 16 coordinates, one-hot token,
-tag and position features, and query and key gain 6 each. Shifted positions
-are fixed linear maps. A missing source position writes zero. The trace has
+and tag features, and query and key gain 6 each. Each position key has two
+cosine/sine pairs advancing by 1 and 0.6 radians per slot. A shift rotates
+both pairs. A missing source position writes zero. The trace has
 its own initially empty residual coordinates. This is a hand-designed
 attention circuit without training, normalization or feed-forward layers.
+
+In Twin orbit, use left/right for the fast pair and down/up for the slow
+pair. The long gold hands show the rotated query against every key. Align
+both with the short hands in the column two places left of Q. A checks
+the preview and five unseen sequences with the same rotations. Use the
+bumpers to inspect them after checking. Retry keeps the deal.
 
 Par counts the fewest edits from the initial wiring. Beat your best by
 resetting before advancing. Finishing the last board starts a new lap.

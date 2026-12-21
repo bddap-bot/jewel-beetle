@@ -10,11 +10,13 @@ const R = M.TRACE
 const P = M.PAST
 const C = M.THROUGH
 const O = M.OPEN
-const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box"]
+const ORBIT = 8
+const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit"]
 const GOALS = ["Match the probe token to a past token.","Return the tag on the matching token.",
 	"Find the token marked with the probe token.","Use the probe tag to find a past token. Read its tag.",
 	"Read the prior match’s tag. Cut out self and future.","Read the token two slots back at every probe.",
-	"Copy what followed this token last time.","Return the tag of the earlier match’s successor."]
+	"Copy what followed this token last time.","Return the tag of the earlier match’s successor.",
+	"Pull the token two slots left of Q on every deal."]
 const CHOICES = [
 	[[S],[T],[G,T],[T],[T],[P]],
 	[[S],[T],[T],[T],[T,G],[P]],
@@ -25,7 +27,7 @@ const CHOICES = [
 	[[S,D,B],[T],[T,G],[T,G,R],[T,G],[P]],
 	[[S,B,D],[G,T],[G,T,S],[G,T,S,R],[T,G],[O,C,P]]
 ]
-const PAR = [1,1,2,3,3,4,2,6]
+const PAR = [1,1,2,3,3,4,2,6,4]
 const DATA = [
 	[["BACDA","DCEAB",4,"A"]],
 	[["CEADC","BAEDD",4,"B"],["DBACB","ECAAD",4,"C"]],
@@ -36,7 +38,21 @@ const DATA = [
 	[["CABDEC","DBCEAD",5,"A"],["EBDACB","DCABEE",5,"D"],["BCDEAD","CEBBCC",5,"E"]]
 ]
 
+static func orbit_cases():
+	var batch = []
+	for probe in [4,2,7,3,6,5]:
+		var letters = ["A","B","C","D","E"]
+		letters.shuffle()
+		var target = letters.pop_back()
+		var tokens = ""
+		for i in 8:
+			tokens += target if i==probe-2 else letters.pick_random()
+		batch.append([tokens,"AAAAAAAA",probe,target])
+	return batch
+
 static func cases(n):
+	if n==ORBIT:
+		return orbit_cases()
 	if n < DATA.size():
 		return DATA[n]
 	var batch = []

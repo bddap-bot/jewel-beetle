@@ -50,6 +50,7 @@ func _init():
 			var at = sample[0].find(sample[0][sample[2]])
 			assert(at<4 and sample[3]==sample[0][at+1])
 		assert(cheapest(L.INDUCTION,batch,[],0,true)==L.PAR[L.INDUCTION])
+	test_orbit()
 	call_deferred("test_return")
 	create_timer(0.4).timeout.connect(quit)
 	print("256 unseen successor tags recovered")
@@ -105,11 +106,64 @@ func test_return():
 			outcomes.append([row.event,int(row.attempt),int(row.submission),row.board==JSON.stringify(original)])
 	assert(outcomes==[1,2,["miss",1,1,true],["solved",2,1,true],["miss",1,1,false],["solved",1,2,false]])
 	print("Return, replay, retry and resubmission distinguished")
+	game = preload("res://game.gd").new()
+	root.add_child(game)
+	for keys in ["U","URU","URURU","URRURD","UURURU","DRRD","URURURDRURU"]:
+		press(game,keys+"A")
+		assert(game.won and game.moves==L.PAR[game.level])
+		press(game,"A")
+	assert(game.level==L.ORBIT)
+	var deal = game.batch
+	press(game,"ELLD")
+	assert(game.sample_index==0 and not game.revealed)
+	press(game,"AE")
+	assert(not game.won and game.revealed and game.sample_index==1)
+	press(game,"XLLDDA")
+	assert(game.batch==deal and game.won and game.matches==6)
+	assert(game.profile.get_value("best",str(L.ORBIT))==4)
+	press(game,"A")
+	assert(game.level==0)
+	game.free()
+	print("Campaign, steering miss, retry, best and lap verified")
 
 func press(game,keys):
 	for key in keys:
 		var event = InputEventJoypadButton.new()
 		event.button_index = {"Y":JOY_BUTTON_Y,"B":JOY_BUTTON_B,"A":JOY_BUTTON_A,"X":JOY_BUTTON_X,
-			"U":JOY_BUTTON_DPAD_UP,"D":JOY_BUTTON_DPAD_DOWN,"R":JOY_BUTTON_DPAD_RIGHT}[key]
+			"L":JOY_BUTTON_DPAD_LEFT,"E":JOY_BUTTON_RIGHT_SHOULDER,"U":JOY_BUTTON_DPAD_UP,"D":JOY_BUTTON_DPAD_DOWN,"R":JOY_BUTTON_DPAD_RIGHT}[key]
 		event.pressed = true
 		game._input(event)
+
+func test_orbit():
+	var seen = {}
+	for deal in 16:
+		var batch = L.cases(L.ORBIT)
+		for sample in batch:
+			var tokens = sample[0]
+			var probe = sample[2]
+			assert(tokens[probe-2]==sample[3])
+			seen[tokens] = true
+			for fast in range(-3,4):
+				for slow in range(-3,4):
+					var result = M.steer(sample,[fast,slow])
+					var weights = []
+					var total = 0.0
+					for j in tokens.length():
+						var score = cos(probe+fast-j)+cos(0.6*(probe+slow-j))
+						weights.append(exp(9.0*score))
+						total += weights[j]
+					var output = M.unit(-1)
+					for j in tokens.length():
+						var w = weights[j]/total
+						assert(abs(result[1][j]-w)<1e-10)
+						output["ABCDE".find(tokens[j])] += w
+					for d in M.D:
+						assert(abs(result[0][d]-output[d])<1e-10)
+		for fast in range(-3,4):
+			for slow in range(-3,4):
+				var solves = batch.all(func(sample): return L.hit(sample,M.steer(sample,[fast,slow])))
+				assert(solves==(fast==-2 and slow==-2))
+				if solves:
+					assert(abs(fast)+abs(slow)==L.PAR[L.ORBIT])
+	assert(seen.size()>80)
+	print("49 rotations checked against cosine reference on ",seen.size()," sequences. Unique solution at par 4")

@@ -22,6 +22,8 @@ var moves
 var won
 var trace
 var matches
+var revealed
+var beam_x
 var clock = 0.0
 var flash = 0.0
 var next_log = 15
@@ -90,7 +92,8 @@ func begin(retry=false):
 		var fresh = mode=="fresh"
 		batch = L.fresh_induction() if fresh else L.cases(level)
 		board = "stage-%d"%(level+1)
-		if fresh or level==7:
+		revealed = level!=L.ORBIT
+		if fresh or level>=7:
 			board = JSON.stringify(batch)
 			while fresh and visits.has(board):
 				batch = L.fresh_induction()
@@ -98,13 +101,17 @@ func begin(retry=false):
 		visits[board] = visits.get(board,0)+1
 		attempt = 1
 	submission = 0
-	choices = L.FRESH_CHOICES if mode=="fresh" else L.CHOICES[level]
-	ports = []
-	for options in choices:
-		ports.append(options[0])
-	cursor = 0
-	while choices[cursor].size()==1:
-		cursor += 1
+	beam_x = null
+	if level==L.ORBIT:
+		ports = [0,0]
+	else:
+		choices = L.FRESH_CHOICES if mode=="fresh" else L.CHOICES[level]
+		ports = []
+		for options in choices:
+			ports.append(options[0])
+		cursor = 0
+		while choices[cursor].size()==1:
+			cursor += 1
 	moves = 0
 	won = false
 	sample_index = 0
@@ -112,11 +119,17 @@ func begin(retry=false):
 	refresh()
 	log_event("retry" if retry else "attempt")
 
+func visible_count():
+	return batch.size() if revealed else 1
+
+func evaluate(sample):
+	return M.steer(sample,ports) if level==L.ORBIT else M.run(sample,ports)
+
 func refresh():
 	matches = 0
-	for i in batch.size():
+	for i in visible_count():
 		var sample = batch[i]
-		var result = M.run(sample,ports)
+		var result = evaluate(sample)
 		if i==sample_index:
 			trace = result
 		if L.hit(sample,result):
@@ -150,15 +163,24 @@ func _input(event):
 	elif action == 5:
 		begin(true)
 		ping(1)
-	elif action in [6,7]:
+	elif action in [6,7] and revealed:
 		sample_index = posmod(sample_index+(1 if action == 6 else -1),batch.size())
 		refresh()
 		ping(2)
 	elif won:
 		if action == 4:
-			level = (level+1)%8
+			level = (level+1)%L.TITLES.size()
 			begin()
 			ping(3)
+	elif level==L.ORBIT and action<4:
+		var pair = 0 if action<2 else 1
+		var step = 1 if action in [1,2] else -1
+		var adjusted = clampi(ports[pair]+step,-3,3)
+		if adjusted!=ports[pair]:
+			ports[pair] = adjusted
+			moves += 1
+			refresh()
+			ping(6 if matches==visible_count() else adjusted+3)
 	elif action < 2:
 		while true:
 			cursor = posmod(cursor+action*2-1,6)
@@ -173,21 +195,23 @@ func _input(event):
 		ping(2+min(matches,4))
 	elif action == 4:
 		submission += 1
+		revealed = true
+		refresh()
 		won = matches == batch.size()
 		flash = 1.0
 		if won:
 			var key = str(level)
 			profile.set_value("best",key,min(moves,profile.get_value("best",key,99999)))
 			if mode=="campaign":
-				profile.set_value("progress","next",(level+1)%8)
+				profile.set_value("progress","next",(level+1)%L.TITLES.size())
 			if profile.save("user://best.cfg") != OK:
 				push_error("Cannot save progress")
 			log_event("solved")
 			ping(7)
 		else:
-			while L.passes([batch[sample_index]],ports):
+			while L.hit(batch[sample_index],trace):
 				sample_index = (sample_index+1)%batch.size()
-			refresh()
+				refresh()
 			log_event("miss")
 			ping(0)
 
@@ -232,8 +256,8 @@ func _draw():
 	box(0,0,1280,720,INK)
 	beetle()
 	label(91,53,"JEWEL BEETLE",23,MINT)
-	for i in 8:
-		box(346+i*56,40,48,8,MINT if i<level or (i==level and won) else (GOLD if i==level else PANEL))
+	for i in L.TITLES.size():
+		box(346+i*52,40,44,8,MINT if i<level or (i==level and won) else (GOLD if i==level else PANEL))
 	label(842,51,"EDITS  %02d     PAR  %02d     BEST  %s"%[moves,L.PAR[level],profile.get_value("best",str(level),"—")],21,GOLD)
 	box(36,82,1208,2,PANEL)
 	var title = L.TITLES[level]
@@ -247,6 +271,64 @@ func _draw():
 	var spacing = 730.0/count
 	box(36,156,850,333,PANEL)
 	box(902,156,342,333,PANEL)
+	if level==L.ORBIT:
+		draw_orbit(sample,spacing,probe)
+	else:
+		draw_ports_board(sample,count,spacing,probe)
+	label(926,191,"CASE  %02d / %02d"%[sample_index+1,batch.size()],19,DIM)
+	label(1090,191,"%d/%d PASS"%[matches,batch.size()] if revealed else "5 UNSEEN",19,MINT)
+	label(993,239,"OUTPUT",17,DIM,true)
+	label(1150,239,"TARGET",17,DIM,true)
+	gem(993,295,M.symbol(trace[0]),44)
+	gem(1150,295,sample[3],44)
+	var mass = trace[0]["ABCDE".find(sample[3])]
+	var tint = MINT if L.hit(sample,trace) else GOLD
+	box(928,363,289,10,INK)
+	box(928,363,289*mass,10,tint)
+	label(1073,406,"%.1f%%   /   98%% required"%(mass*100),20,tint,true)
+	var action = "Lock" if matches==batch.size() else "Test all"
+	if won:
+		action = "Next" if level+1<L.TITLES.size() else "Replay"
+	var call = "A    "+action
+	if won:
+		call = "A    Next  /  "+L.TITLES[level+1] if level+1<L.TITLES.size() else "A    Complete!   Replay"
+		if mode!="campaign":
+			action = "Resume"
+			call = "A    Resume campaign"
+	elif flash>0:
+		call = "Miss   /   Check this case"
+	box(913,428,320,50,MINT if won else (RED if flash>0 else INK))
+	label(1073,460,call,20,INK if won or flash>0 else WHITE,true)
+	if level==L.ORBIT:
+		draw_controls(action)
+	else:
+		draw_ports(action)
+	if returning:
+		var hint = "Y   Fresh induction       B   Classic induction"
+		if mode!="campaign":
+			hint += "       Back   Resume campaign"
+		label(38,699,hint,22,MINT)
+	if won and flash>0:
+		for i in 48:
+			var t = 1-flash
+			var pos = Vector2(1073,430)+Vector2.from_angle(i*2.4)*(80+i*5)*t+Vector2(0,160*t*t)
+			draw_circle(pos,5*flash,PALETTE[i%5])
+
+func draw_ports(action):
+	var first = 0 if level>=6 else 2
+	var width = 1208.0/(6-first)
+	for i in range(first,6):
+		var x = 36+(i-first)*width
+		var focus = cursor==i and not won
+		var active = choices[i].size()>1
+		box(x,517,width-6,102,GOLD if focus else PANEL)
+		label(x+16,548,["Q1 · Trace","V1 · Trace","Query","Key","Value","Mask"][i],20,INK if focus else DIM)
+		label(x+16,594,M.LABELS[ports[i]],26,INK if focus else (WHITE if active else DIM))
+		if active:
+			label(x+width-42,580,"↕",26,INK if focus else MINT)
+	label(38,654,"← →   Port       ↑ ↓   Edit       A   %s       X   Retry       LB  RB   Case       Start   Quit"%action,22,WHITE)
+
+func draw_ports_board(sample,count,spacing,probe):
 	var rows = ["TOKEN","TAG","TRACE","WEIGHT","VALUE"]
 	for j in 5:
 		label(48,245+54*j,"KEY" if j==2 and level<6 else rows[j],19,MINT if j==3 else WHITE)
@@ -296,49 +378,59 @@ func _draw():
 		box(x-34,411,w*68,5,MINT)
 		label(x,402,"×" if hidden else "%d%%"%round(w*100),21,MINT if w>0.01 else DIM,true)
 		gem(x,452,M.symbol(trace[2][i][ports[4]]),20)
-	label(926,191,"CASE  %02d / %02d"%[sample_index+1,batch.size()],19,DIM)
-	label(1090,191,"%d/%d PASS"%[matches,batch.size()],19,MINT)
-	label(993,239,"OUTPUT",17,DIM,true)
-	label(1150,239,"TARGET",17,DIM,true)
-	gem(993,295,M.symbol(trace[0]),44)
-	gem(1150,295,sample[3],44)
-	var mass = trace[0]["ABCDE".find(sample[3])]
-	var tint = MINT if L.hit(sample,trace) else GOLD
-	box(928,363,289,10,INK)
-	box(928,363,289*mass,10,tint)
-	label(1073,406,"%.1f%%   /   98%% required"%(mass*100),20,tint,true)
-	var action = "Lock" if matches==batch.size() else "Test all"
-	if won:
-		action = "Next" if level<7 else "Replay"
-	var call = "A    "+action
-	if won:
-		call = "A    Next  /  "+L.TITLES[level+1] if level<7 else "A    Complete!   Replay"
-		if mode!="campaign":
-			action = "Resume"
-			call = "A    Resume campaign"
-	elif flash>0:
-		call = "Miss   /   Check this case"
-	box(913,428,320,50,MINT if won else (RED if flash>0 else INK))
-	label(1073,460,call,20,INK if won or flash>0 else WHITE,true)
-	var first = 0 if level>=6 else 2
-	var width = 1208.0/(6-first)
-	for i in range(first,6):
-		var x = 36+(i-first)*width
-		var focus = cursor==i and not won
-		var active = choices[i].size()>1
-		box(x,517,width-6,102,GOLD if focus else PANEL)
-		label(x+16,548,["Q1 · Trace","V1 · Trace","Query","Key","Value","Mask"][i],20,INK if focus else DIM)
-		label(x+16,594,M.LABELS[ports[i]],26,INK if focus else (WHITE if active else DIM))
-		if active:
-			label(x+width-42,580,"↕",26,INK if focus else MINT)
-	label(38,654,"← →   Port       ↑ ↓   Edit       A   %s       X   Retry       LB  RB   Case       Start   Quit"%action,22,WHITE)
-	if returning:
-		var hint = "Y   Fresh induction       B   Classic induction"
-		if mode!="campaign":
-			hint += "       Back   Resume campaign"
-		label(38,699,hint,22,MINT)
-	if won and flash>0:
-		for i in 48:
-			var t = 1-flash
-			var pos = Vector2(1073,430)+Vector2.from_angle(i*2.4)*(80+i*5)*t+Vector2(0,160*t*t)
-			draw_circle(pos,5*flash,PALETTE[i%5])
+
+func needle(center,v,pair,r,color):
+	var d = M.PHASE+2*pair
+	var tip = center+Vector2(v[d],-v[d+1])*r
+	draw_line(center,tip,color,3,true)
+	draw_circle(tip,4,color,true,-1,true)
+
+func draw_orbit(sample,spacing,probe):
+	var start = 145+spacing/2
+	var origin = Vector2(start+probe*spacing,202)
+	var peak = start+trace[1].find(trace[1].max())*spacing
+	if beam_x==null:
+		beam_x = peak
+	beam_x = lerpf(beam_x,peak,1-exp(-16*get_process_delta_time()))
+	var end = Vector2(beam_x,202)
+	var path = PackedVector2Array()
+	for i in 33:
+		path.append(origin.bezier_interpolate(origin+Vector2(0,-48),end+Vector2(0,-48),end,i/32.0))
+	draw_polyline(path,GOLD,3,true)
+	draw_circle(path[int(fmod(clock*1.6,1)*32)],6,WHITE)
+	label(52,244,"TOKEN",19)
+	label(52,315,"FAST",19,MINT)
+	label(52,387,"SLOW",19,PALETTE[4])
+	label(52,460,"WEIGHT",19)
+	for i in sample[0].length():
+		var x = start+i*spacing
+		var w = trace[1][i]
+		if i==probe:
+			box(x-40,182,80,299,Color(GOLD,0.12))
+		box(x-39,211,78,270,Color(MINT,w*0.13))
+		label(x,203,"Q" if i==probe else str(i+1),20,GOLD if i==probe else DIM,true)
+		gem(x,237,sample[0][i],26)
+		if w>0.5:
+			draw_arc(Vector2(x,237),31+sin(clock*6),0,TAU,48,MINT,3,true)
+		for pair in 2:
+			var center = Vector2(x,308+72*pair)
+			draw_arc(center,28,0,TAU,48,INK,4,true)
+			needle(center,trace[2][probe][M.TRACE],pair,27,GOLD)
+			needle(center,trace[2][i][M.SLOT],pair,18,MINT if pair==0 else PALETTE[4])
+		box(x-34,426,68,7,INK)
+		box(x-34,426,w*68,7,MINT)
+		label(x,461,"%d%%"%round(w*100),20,MINT if w>0.01 else DIM,true)
+
+func draw_controls(action):
+	for pair in 2:
+		var x = 36+pair*608
+		box(x,508,600,104,PANEL)
+		label(x+20,548,["← →   FAST","↓ ↑   SLOW"][pair],24,MINT if pair==0 else PALETTE[4])
+		label(x+20,586,"%.1f rad / slot"%M.RATES[pair],19,DIM)
+		for step in range(-3,4):
+			var cx = x+380+step*55
+			var active = ports[pair]==step
+			if active:
+				draw_circle(Vector2(cx,560),25,GOLD,true,-1,true)
+			label(cx,568,"%+d"%step if step else "0",21,INK if active else WHITE,true)
+	label(38,653,"Align gold Q with both key hands.     A   %s     X   Retry     %sStart   Quit"%[action,"LB  RB   Case     " if revealed else ""],21)
