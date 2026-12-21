@@ -1,12 +1,20 @@
 # Jewel Beetle
 
-Wire two tiny attention heads with a gamepad. A gold column asks a question.
-The mint bars show where its attention went. Deliver at least 98% of the
-output mass to the target letter on **every** case with one circuit.
+Jewel Beetle is a puzzle game about how a Transformer finds information in
+a sequence. Start by matching a letter. Work up to wiring two attention
+heads that can recall what came after a letter the last time it appeared.
 
-Run `godot --path . --fullscreen` with Godot 4.6 or open project.godot in
-the editor and press Play. No downloads, assets or accounts are needed after
-installing the engine.
+## Play
+
+With Godot 4.6 installed, run `godot --path . --fullscreen` from the project
+root or open `project.godot` in the editor and press Play. The game runs
+offline with a keyboard or gamepad.
+
+The gold column marks the query. Mint bars show how much attention each
+column receives. Your circuit must give the target letter at least **98%**
+of the output on every case without changing the wiring between cases.
+
+## Controls
 
 | Gamepad | Keyboard | Move |
 | --- | --- | --- |
@@ -25,6 +33,8 @@ Past excludes the probe, Through includes it, and Open permits future keys.
 A cross means masked. A dot means no majority. Percentages are rounded for
 display. The test uses full precision.
 
+## How the puzzles work
+
 In Induction and Black box the first head writes a trace at every slot.
 Its key is always position. The second head can read that trace as a key.
 Both use scaled dot product attention with 16 coordinates, one-hot token
@@ -42,6 +52,13 @@ both with the short hands in the column two places left of Q. A checks
 the preview and five unseen sequences with the same rotations. Use the
 bumpers to inspect them after checking. Retry keeps the deal.
 
+In Split relay, press up or down to select a head or projection row.
+Press left or right to aim the selected head or change the mix of clues.
+One head reads letters and the other reads tags. Both outputs must meet
+the 98% threshold. After a win, press right for another deal.
+
+## Progress and local data
+
 Par counts the fewest edits from the initial wiring. Beat your best by
 resetting before advancing. Finishing the last board starts a new lap.
 Godot stores progress and best scores in `user://best.cfg`. Local
@@ -57,8 +74,11 @@ Group by session and take the largest seconds value. A final-stage solve
 without a miss means no failed submission. Live previews and retries cannot
 establish delayed retention.
 
+## Development
+
 Run `./build` on Linux with Godot 4.6 on PATH for the startup smoke test,
 independent reference comparison, exhaustive par search and transfer tests.
+The catalog checks require Python 3.
 
 See the [Common Human Levers catalog](catalog/) for design examples and sources.
-The test suite also requires Python 3.
+See [LICENSE](LICENSE) for the MIT license.
