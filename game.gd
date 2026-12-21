@@ -918,6 +918,9 @@ func draw_final(sample):
 		var y = 238+i*62
 		if now.cross[i]==peak:
 			box(49,y-27,382,54,Color("28415a"))
+			var wire = PackedVector2Array([Vector2(431,y),Vector2(450,y),Vector2(450,395),Vector2(598+69*step,395)])
+			draw_polyline(wire,Color(GOLD,peak),3,true)
+			draw_circle(wire[2].lerp(wire[3],phase-step),4,GOLD)
 		if i==target_row:
 			draw_rect(Rect2(49,y-27,382,54),MINT,false,2)
 		gem(81,y,sample.source[i])
@@ -929,7 +932,7 @@ func draw_final(sample):
 			var x = 254+j*46
 			box(x-14,y+6-14*maxf(0,values[j]),28,14*maxf(0,values[j])+2,tint)
 			box(x-15,y+5-14*maxf(0,goal.memory[i][8+j]),30,2,WHITE)
-			label(x,y+24,"ABCD"[j],16,tint,true)
+			label(x,y+24,"ABCD"[j],18,tint,true)
 	label(81,474,"Key",18,DIM,true)
 	label(151,474,"Tag",18,DIM,true)
 	label(323,474,"Memory",19,DIM,true)
@@ -937,7 +940,7 @@ func draw_final(sample):
 		var x = 496+i*69
 		if i<=step+1:
 			gem(x,242,tape[i],24)
-			label(x,294,"%.0f%%"%(100*now.self_weights[i]),17,MINT,true)
+			label(x,294,"%.0f%%"%(100*now.self_weights[i]),19,MINT,true)
 		else:
 			label(x,249,"×" if ports[1] else "Leak",20,DIM if ports[1] else RED,true)
 		if i<2:
@@ -965,9 +968,9 @@ func draw_final(sample):
 	label(55,544,"LOGITS   /   STEP %d"%(step+1),20,GOLD)
 	for i in 4:
 		label(55+i*120,585,"%s  %.2f"%["ABCD"[i],now.logits[i]],20,PALETTE[i])
-	var clues = ["Match the memory bars to the white marks.",
-		"Seal the future on replay.","Read one slot back from the last input.",
-		"Route the blue row to the mint outline.","Rotate the top logit around ABCD to the goal."]
+	var clues = ["Head mix   /   Match bars to white marks.",
+		"Mask   /   Seal the future on replay.","Self   /   Read one slot back from the last input.",
+		"Cross   /   Route the blue row to the mint outline.","Shift   /   Rotate around ABCD to the goal."]
 	var feedback = first_difference(goal)
 	label(542,544,feedback if not won else "24 letters verified   •   Both stacks match",23,MINT if won or feedback=="Both stacks match" else GOLD)
 	var victory = "Par met!   →   New deal" if moves==L.PAR[level] else "X   Retry for par"
@@ -977,7 +980,7 @@ func first_difference(goal):
 	if not L.Ref.agrees(trace.memory,goal.memory):
 		return "Encoder memory differs"
 	if trace.leak>0:
-		return "Future leak on replay"
+		return "Mask leaks future tokens on replay"
 	for i in goal.steps.size():
 		var actual = trace.steps[i]
 		var target = goal.steps[i]
