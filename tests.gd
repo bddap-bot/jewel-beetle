@@ -725,8 +725,24 @@ func decoder_answer(sample):
 	return path
 
 func test_decoder():
+	var open_mass = 0.0
+	for i in 4:
+		var total = 0.0
+		var future = 0.0
+		for j in 6:
+			var score = exp(9.0*(cos(j-i)+cos(0.6*(j-i))))
+			total += score
+			if j>i+1:
+				future += score
+		open_mass += future/total
+	var answers = {}
 	for deal in 8:
 		var batch = L.cases(L.DECODER)
+		var prompts = {}
+		for sample in batch:
+			prompts[sample.prompt] = true
+		assert(prompts.size()==6)
+		answers[decoder_answer(batch[0])] = true
 		var winners = 0
 		for code in 54:
 			var ports = [code%2,code/2%3-1,code/6%3-1,code/18-1]
@@ -752,13 +768,14 @@ func test_decoder():
 						assert(abs(step.logits[d]-logits[d])<1e-9)
 					tape += "ABC"[logits.find(logits.max())]
 				assert(actual.tokens==tape.substr(2))
-				assert((actual.leak==0.0)==(ports[0]==1))
+				assert(actual.leak==0.0 if ports[0] else abs(actual.leak-open_mass)<1e-13)
 				if L.hit(sample,actual):
 					passed += 1
 			if passed:
 				assert(passed==6 and ports.count(0)==0 and L.PAR[L.DECODER]==4)
 				winners += 1
 		assert(winners==1)
+	assert(answers.size()>1)
 	for sample in L.cases(L.DECODER):
 		var tape = sample.prompt+sample.targets
 		for i in range(1,5):

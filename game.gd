@@ -837,7 +837,7 @@ func draw_cross(sample):
 			M.symbol(trace.memory[peak][0]),M.symbol(trace.memory[peak][1])],23,MINT,true)
 
 func draw_decoder(sample):
-	var phase = fmod(clock*1.45,4.0)
+	var phase = fmod(clock,4.0)
 	var step = int(phase)
 	var tape = sample.prompt+trace.tokens
 	label(58,195,"SELF-ATTENTION    /    STEP %d"%[step+1],21,GOLD)
@@ -850,7 +850,7 @@ func draw_decoder(sample):
 			gem(x,y,tape[i],29)
 			label(x,326,"%.1f%%"%(100*trace.steps[step].weights[i]),19,tint,true)
 		else:
-			label(x,y+9,"×" if ports[0] else "?",28,DIM if ports[0] else RED,true)
+			label(x,y+7,"×" if ports[0] else "LEAK",22,DIM if ports[0] else RED,true)
 		if i==step+1:
 			draw_circle(Vector2(x,y),34,GOLD,false,3,true)
 			label(x+46,y+7,"Q",20,GOLD,true)
@@ -860,7 +860,8 @@ func draw_decoder(sample):
 		if i==step+2:
 			box(x-44,343,88,131,Color("28415a"))
 		gem(x,377,trace.tokens[i-2],26)
-		box(x-28,408,56,4,MINT if ok else RED)
+		label(x+37,418,"=" if ok else "≠",23,MINT if ok else RED,true)
+		box(x-24,408,48,4,MINT if ok else RED)
 		gem(x,446,sample.targets[i-2],24)
 	label(58,269,"INPUT",21)
 	label(58,326,"WEIGHT",19,DIM)
@@ -868,8 +869,7 @@ func draw_decoder(sample):
 	label(58,453,"TARGET",19,DIM)
 	label(286,385,"2 seeds",20,DIM,true)
 	label(286,451,"then feed back ↑",18,DIM,true)
-	var pos = Vector2(454+112*step,377).lerp(Vector2(454+112*step,261),phase-step)
-	gem(pos.x,pos.y,trace.tokens[step],18)
+	gem(454+112*step,333-45*(phase-step),trace.tokens[step],17)
 	for i in 4:
 		var y = 236+i*51
 		var active = cursor==i and not won
@@ -892,7 +892,10 @@ func draw_decoder(sample):
 	label(58,546,"OUTPUT PROJECTION   /   STEP %d"%(step+1),20,GOLD)
 	for i in 3:
 		label(58+147*i,583,"%s   %.3f"%["ABC"[i],trace.steps[step].logits[i]],22,WHITE)
-	var sealed = trace.leak==0.0
-	label(545,548,"Future blocked" if sealed else "Future leak on replay",23,MINT if sealed else RED)
-	label(545,584,"Route each input letter to its output." if not won else
-		"24 woven!   •   "+("Par met" if moves==4 else "X   Retry for par"),22)
+	if won:
+		label(545,550,"6/6 passed   •   24 letters woven",28,MINT)
+		label(545,585,"Par met!   →   New deal" if moves==L.PAR[level] else "X   Retry for par",22)
+	else:
+		var sealed = trace.leak==0.0
+		label(545,548,"Future blocked" if sealed else "Replay leaks   •   Mask slots after Q",23,DIM if sealed else RED)
+		label(545,584,"Route each input letter to its output.",22)
