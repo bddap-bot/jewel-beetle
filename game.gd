@@ -918,7 +918,7 @@ func draw_final(sample):
 		var y = 238+i*62
 		if now.cross[i]==peak:
 			box(49,y-27,382,54,Color("28415a"))
-			var wire = PackedVector2Array([Vector2(431,y),Vector2(450,y),Vector2(450,395),Vector2(598+69*step,395)])
+			var wire = PackedVector2Array([Vector2(431,y),Vector2(450,y),Vector2(450,403),Vector2(598+69*step,403)])
 			draw_polyline(wire,Color(GOLD,peak),3,true)
 			draw_circle(wire[2].lerp(wire[3],phase-step),4,GOLD)
 		if i==target_row:
