@@ -813,10 +813,28 @@ func final_answer(sample):
 	return ("R" if sample.mix>0 else "L")+"DRDLD"+("R" if sample.key>0 else "L")+"D"+("R" if sample.shift>0 else "L")
 
 func test_final():
+	var answers = {}
+	var leak = 0.0
+	for q in range(1,5):
+		var total = 0.0
+		var future = 0.0
+		for j in 6:
+			var delta = q-1-j
+			var weight = exp(9*(cos(delta)+cos(0.6*delta)))
+			total += weight
+			if j>q:
+				future += weight
+		leak += future/total
 	for deal in 8:
 		var batch = L.cases(L.FINAL)
 		var sample = batch[0]
 		var goal = L.oracle(sample)
+		answers[final_answer(sample)] = true
+		var prompts = {}
+		for item in batch:
+			prompts[item.prompt] = true
+			assert(final_answer(item)==final_answer(sample))
+		assert(prompts.size()==6)
 		var solutions = 0
 		for index in 162:
 			var ports = [index%3-1,int(index/3)%2,int(index/6)%3-1,int(index/18)%3-1,int(index/54)-1]
@@ -838,7 +856,20 @@ func test_final():
 					assert(replay.logits==result.steps[i].logits)
 			ports[1] = 0
 			var open = M.translate(item.source,item.cycle,item.prompt,ports)
-			assert(open.tokens==result.tokens and open.leak>0 and not L.hit(item,open))
+			assert(open.tokens==result.tokens and abs(open.leak-leak)<1e-12 and not L.hit(item,open))
+			var a = item.prompt+"AAAA"
+			var b = item.prompt+"BBBB"
+			assert(M.translate_step(M.rows(a,a),1,result.memory,ports).logits!=M.translate_step(M.rows(b,b),1,result.memory,ports).logits)
+		for field in ["forward","reverse"]:
+			var fake = goal.duplicate(true)
+			fake[field].attention[0][1] += 0.01
+			assert(not L.hit(sample,fake))
+		var altered = goal.duplicate(true)
+		altered.tokens = ""
+		assert(not L.hit(sample,altered))
+		altered = goal.duplicate(true)
+		altered.steps[0].token = ""
+		assert(not L.hit(sample,altered))
 		for field in ["states","memory"]:
 			var fake = goal.duplicate(true)
 			fake[field][2][3] += 0.01
@@ -847,4 +878,5 @@ func test_final():
 			var fake = goal.duplicate(true)
 			fake.steps[3][field][0] += 0.01
 			assert(not L.hit(sample,fake))
+	assert(answers.size()>1)
 	print("Full circuit: unique par 5 among 162 wirings per preview, 48 oracle matches and suffix checks")

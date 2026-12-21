@@ -909,14 +909,14 @@ func draw_final(sample):
 	var phase = fmod(clock,4.0)
 	var step = int(phase)
 	var now = trace.steps[step]
-	var selected = now.cross.find(now.cross.max())
+	var peak = now.cross.max()
 	var tape = sample.prompt+trace.tokens
 	var target_row = goal.steps[step].cross.find(goal.steps[step].cross.max())
 	label(56,194,"ENCODER",21,GOLD)
 	label(476,194,"DECODER   /   STEP %d"%(step+1),21,GOLD)
 	for i in 4:
 		var y = 238+i*62
-		if i==selected:
+		if now.cross[i]==peak:
 			box(49,y-27,382,54,Color("28415a"))
 		if i==target_row:
 			draw_rect(Rect2(49,y-27,382,54),MINT,false,2)
@@ -968,15 +968,23 @@ func draw_final(sample):
 	var clues = ["Match the memory bars to the white marks.",
 		"Seal the future on replay.","Read one slot back from the last input.",
 		"Route the blue row to the mint outline.","Rotate the top logit around ABCD to the goal."]
-	var feedback = "Both stacks match" if L.hit(sample,trace) else "Output projection differs"
-	if not L.Ref.agrees(trace.memory,goal.memory):
-		feedback = "Encoder memory differs"
-	elif trace.leak>0:
-		feedback = "Future leak on replay"
-	elif not L.Ref.agrees(trace.steps[step].state,goal.steps[step].state):
-		feedback = "Decoder history differs"
-	elif not L.Ref.agrees(now.cross,goal.steps[step].cross):
-		feedback = "Cross-attention differs"
-	label(542,544,feedback if not won else "24 letters verified   •   Both stacks match",23,MINT if won or L.hit(sample,trace) else GOLD)
+	var feedback = first_difference(goal)
+	label(542,544,feedback if not won else "24 letters verified   •   Both stacks match",23,MINT if won or feedback=="Both stacks match" else GOLD)
 	var victory = "Par met!   →   New deal" if moves==L.PAR[level] else "X   Retry for par"
 	label(542,584,victory if won else clues[cursor],21)
+
+func first_difference(goal):
+	if not L.Ref.agrees(trace.memory,goal.memory):
+		return "Encoder memory differs"
+	if trace.leak>0:
+		return "Future leak on replay"
+	for i in goal.steps.size():
+		var actual = trace.steps[i]
+		var target = goal.steps[i]
+		if not L.Ref.agrees(actual.state,target.state):
+			return "Decoder history differs"
+		if not L.Ref.agrees(actual.cross,target.cross):
+			return "Cross-attention differs"
+		if not L.Ref.agrees(actual.logits,target.logits):
+			return "Output projection differs"
+	return "Both stacks match"
