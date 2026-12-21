@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+<title>Leaf shelter</title>
+<path fill="#12947C" d="M104 62Q97 25 62 21C32 32 22 10 6 13C40 -2 54 6 65 15Q107 20 111 62Z"/>
+<g id="beetle" fill="#12947C" transform="translate(47 48)">
+<path d="M-21 0Q-13 -20 5 -12L8 0H-21Z M12 0L9 -11Q22 -12 21 0Z"/>
+<path stroke="#12947C" stroke-width="4" stroke-linecap="round" d="M-10 -3L-15 4M0 -3L-2 5M8 -3L13 4M18 -5L24 -15"/>
+</g>
+<path fill="#C46521" fill-rule="evenodd" d="M8 63Q8 55 16 55H62C81 55 80 71 94 71H108Q108 67 111 67H116Q119 67 119 70V94Q119 97 116 97H111Q108 97 108 93H94C80 93 81 109 62 109H16Q8 109 8 101Z
+ M38 63H61Q71 63 75 71A3 3 0 0 1 70 74Q66 69 61 69H38A3 3 0 0 1 38 63
+ M17 64a4 4 0 1 0 8 0a4 4 0 1 0-8 0
+ M17 76a4 4 0 1 0 8 0a4 4 0 1 0-8 0
+ M17 88a4 4 0 1 0 8 0a4 4 0 1 0-8 0
+ M17 100a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/>
+<path fill="#12947C" d="M6 115H77Q89 101 100 110L124 115Q104 121 65 121T6 115"/>
+</svg>

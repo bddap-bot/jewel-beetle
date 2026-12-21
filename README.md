@@ -1,4 +1,4 @@
-# Jewel Beetle
+# <img src="icon-512.png" alt="A jewel beetle on an amber bottle under a leaf" width="48"> Jewel Beetle
 
 Jewel Beetle is a puzzle game about how a Transformer finds information in
 a sequence. Start by matching a letter. Work up to wiring two attention
@@ -79,6 +79,7 @@ establish delayed retention.
 Run `./build` on Linux with Godot 4.6 on PATH for the startup smoke test,
 independent reference comparison, exhaustive par search and transfer tests.
 The catalog checks require Python 3.
+Run `python3 icons.py` with `rsvg-convert` on PATH to rebuild the PNGs from `logo.svg`.
 
 See the [Common Human Levers catalog](catalog/) for design examples and sources.
 See [LICENSE](LICENSE) for the MIT license.
