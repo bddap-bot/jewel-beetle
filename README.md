@@ -59,3 +59,6 @@ establish delayed retention.
 
 Run `./build` on Linux with Godot 4.6 on PATH for the startup smoke test,
 independent reference comparison, exhaustive par search and transfer tests.
+
+See the [Common Human Levers catalog](catalog/) for design examples and sources.
+The test suite also requires Python 3.
