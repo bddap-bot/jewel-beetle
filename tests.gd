@@ -286,6 +286,11 @@ func check_projection(sample,ports,result):
 			assert(abs(result[0][row][d]-expected)<1e-10)
 
 func test_residual():
+	var input = [M.unit(1),M.unit(3),M.unit(0)]
+	var update = [M.unit(1),M.unit(2),M.unit(0)]
+	var sum = M.residual(input,update)
+	assert(sum[0][1]==2 and sum[1][2]==1 and sum[1][3]==1 and sum[2][0]==2)
+	assert(input[0][1]==1 and update[0][1]==1)
 	for deal in 8:
 		var batch = L.cases(L.RESIDUAL)
 		var answer = relay_answer(batch[0])+[1]

@@ -124,7 +124,9 @@ static func project(sample,ports):
 	var result = M.parallel(sample,ports.slice(0,2),[MIX[ports[2]+1],MIX[ports[3]+1]])
 	if ports.size()==5:
 		var token = M.unit("ABCDE".find(sample[0][sample[2]]))
-		result[0] = M.residual(token,result[0],ports[4]==1)
+		result[0].append(M.unit(-1))
+		if ports[4]==1:
+			result[0] = M.residual([M.unit(-1),M.unit(-1),token],result[0])
 	return result
 
 static func hit(sample,result):
