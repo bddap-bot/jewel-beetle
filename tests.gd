@@ -10,7 +10,7 @@ func _init():
 	var x = M.rows("ABCDA","BCDEA")
 	for mask in [M.PAST,M.THROUGH,M.OPEN]:
 		for i in x.size():
-			var actual = M.head(x,i,M.TOKEN,M.TAG,M.TOKEN,mask)
+			var actual = M.head(x,i,x[i][M.TOKEN],M.TAG,M.TOKEN,mask)
 			var limit = [i,i+1,x.size()][mask-M.PAST]
 			var ref = M.unit(-1)
 			for j in limit:
@@ -114,9 +114,9 @@ func test_return():
 		press(game,"A")
 	assert(game.level==L.ORBIT)
 	var deal = game.batch
-	press(game,"ELLD")
-	assert(game.sample_index==0 and not game.revealed)
-	press(game,"AE")
+	press(game,"ELLLDD")
+	assert(game.sample_index==0 and not game.revealed and game.matches==1)
+	press(game,"A")
 	assert(not game.won and game.revealed and game.sample_index==1)
 	press(game,"XLLDDA")
 	assert(game.batch==deal and game.won and game.matches==6)

@@ -387,15 +387,15 @@ func needle(center,v,pair,r,color):
 
 func draw_orbit(sample,spacing,probe):
 	var start = 145+spacing/2
-	var origin = Vector2(start+probe*spacing,202)
+	var origin = Vector2(start+probe*spacing,178)
 	var peak = start+trace[1].find(trace[1].max())*spacing
 	if beam_x==null:
 		beam_x = peak
 	beam_x = lerpf(beam_x,peak,1-exp(-16*get_process_delta_time()))
-	var end = Vector2(beam_x,202)
+	var end = Vector2(beam_x,178)
 	var path = PackedVector2Array()
 	for i in 33:
-		path.append(origin.bezier_interpolate(origin+Vector2(0,-48),end+Vector2(0,-48),end,i/32.0))
+		path.append(origin.bezier_interpolate(origin+Vector2(0,-21),end+Vector2(0,-21),end,i/32.0))
 	draw_polyline(path,GOLD,3,true)
 	draw_circle(path[int(fmod(clock*1.6,1)*32)],6,WHITE)
 	label(52,244,"TOKEN",19)
@@ -410,16 +410,16 @@ func draw_orbit(sample,spacing,probe):
 		box(x-39,211,78,270,Color(MINT,w*0.13))
 		label(x,203,"Q" if i==probe else str(i+1),20,GOLD if i==probe else DIM,true)
 		gem(x,237,sample[0][i],26)
-		if w>0.5:
-			draw_arc(Vector2(x,237),31+sin(clock*6),0,TAU,48,MINT,3,true)
 		for pair in 2:
 			var center = Vector2(x,308+72*pair)
 			draw_arc(center,28,0,TAU,48,INK,4,true)
-			needle(center,trace[2][probe][M.TRACE],pair,27,GOLD)
+			needle(center,trace[3],pair,27,GOLD)
 			needle(center,trace[2][i][M.SLOT],pair,18,MINT if pair==0 else PALETTE[4])
 		box(x-34,426,68,7,INK)
 		box(x-34,426,w*68,7,MINT)
 		label(x,461,"%d%%"%round(w*100),20,MINT if w>0.01 else DIM,true)
+	if trace[1].max()>0.5:
+		draw_arc(Vector2(beam_x,237),32+2*sin(clock*6),0,TAU,48,MINT,4,true)
 
 func draw_controls(action):
 	for pair in 2:

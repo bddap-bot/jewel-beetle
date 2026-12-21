@@ -40,7 +40,7 @@ const DATA = [
 
 static func orbit_cases():
 	var batch = []
-	for probe in [4,2,7,3,6,5]:
+	for probe in [2,4,7,3,6,5]:
 		var letters = ["A","B","C","D","E"]
 		letters.shuffle()
 		var target = letters.pop_back()
