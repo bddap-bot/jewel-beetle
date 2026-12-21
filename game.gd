@@ -294,7 +294,7 @@ func _draw():
 	beetle()
 	label(91,53,"JEWEL BEETLE",23,MINT)
 	for i in L.TITLES.size():
-		box(315+i*43,40,35,8,MINT if i<level or (i==level and won) else (GOLD if i==level else PANEL))
+		box(315+i*39,40,31,8,MINT if i<level or (i==level and won) else (GOLD if i==level else PANEL))
 	label(842,51,"EDITS  %02d     PAR  %02d     BEST  %s"%[moves,L.PAR[level],profile.get_value("best",str(level),"—")],21,GOLD)
 	box(36,82,1208,2,PANEL)
 	var title = L.TITLES[level]
@@ -633,12 +633,11 @@ func draw_detector(sample):
 
 func draw_stack(sample):
 	label(60,192,"BLOCK",18,DIM)
-	label(250,192,"FITTED",18,DIM)
-	label(425,192,"ADD STEP",18,DIM,true)
+	label(365,192,"MISSING STEP",18,DIM,true)
 	label(558,192,"MEAN",18,DIM,true)
 	label(678,192,"SPREAD",18,DIM,true)
 	label(800,192,"TOKENS",18,DIM,true)
-	var names = ["Center","—","Scale"]
+	var names = ["Center","Off","Scale"]
 	for i in 4:
 		var y = 235+69*i
 		if i==cursor:
@@ -646,11 +645,12 @@ func draw_stack(sample):
 			box(44,y-30,5,60,GOLD)
 		var color = GOLD if i==cursor else WHITE
 		label(60,y+7,["1   Attention +","1   Feed-fwd +","2   Attention +","2   Feed-fwd +"][i],20)
-		label(250,y+7,names[sample.fitted[i]+1],20,DIM)
-		label(425,y+7,names[ports[i]+1],21,color,true)
-		if i==cursor:
-			label(360,y+6,"◀",16,color,true)
-			label(491,y+6,"▶",16,color,true)
+		for step in range(-1,2):
+			var x = 365+step*89
+			var selected = step==ports[i]
+			if selected:
+				box(x-42,y-19,84,38,color)
+			label(x,y+7,names[step+1],19,INK if selected else DIM,true)
 		var stats = M.moments(trace[i].output[0])
 		for d in 2:
 			var ok = abs(stats[d]-d)<0.001
@@ -682,9 +682,9 @@ func draw_stack(sample):
 	label(1140,415,"Output",19,MINT,true)
 	box(36,508,1208,104,PANEL)
 	var raw = M.moments(stage.sums[0])
-	label(60,548,"←   Center",23,GOLD)
-	label(60,585,"Subtract mean   %.2f"%raw[0],21)
-	label(443,548,"Scale   →",23,GOLD)
-	label(443,585,"Divide by spread   %.2f"%raw[1],21)
-	label(850,548,"All three tokens",23,MINT)
-	label(850,585,"Each uses its own statistics",21)
+	label(60,548,"Center",23,GOLD)
+	label(60,585,"Subtract sum’s mean   %.2f"%raw[0],21)
+	label(443,548,"Scale",23,GOLD)
+	label(443,585,"Divide by sum’s spread   %.2f"%raw[1],21)
+	label(850,548,"One step missing per row",23,MINT)
+	label(850,585,"Each token uses its own sum",21)

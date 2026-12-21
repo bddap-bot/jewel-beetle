@@ -220,14 +220,14 @@ func test_return():
 	press(game,"X")
 	assert(game.batch==deal)
 	press(game,solution)
-	var last = deal[5].fitted.duplicate()
-	last[1] *= -1
-	deal[5].fitted = last
+	var last = deal[5].inputs
+	deal[5].inputs = [[1.0,1.0,1.0,1.0],[2.0,2.0,2.0,2.0],[3.0,3.0,3.0,3.0]]
 	press(game,"A")
 	assert(not game.won and game.matches==5 and game.sample_index==5)
-	deal[5].fitted = deal[0].fitted
+	deal[5].inputs = last
 	press(game,"A")
 	assert(game.won and game.profile.get_value("best",str(L.STACK))==4)
+	check_stack(deal[5],game.ports,game.trace)
 	press(game,"R")
 	assert(game.batch!=deal and not game.revealed)
 	for step in game.batch[0].fitted:
@@ -417,6 +417,10 @@ func test_detector():
 	print("Spark gap: all 24 settings on 96 sequences, one solution per deal at par 3")
 
 func test_stack():
+	assert(L.stable([-0.9995,1.0005]))
+	assert(not L.stable([-0.998,1.002]))
+	assert(not L.stable([-1.002,1.002]))
+	var layouts = []
 	var sample0 = L.cases(L.STACK)[0]
 	var answer = sample0.fitted.map(func(op): return -op)
 	var complete = M.stack(sample0.inputs,sample0.fitted,answer)
@@ -425,6 +429,8 @@ func test_stack():
 	assert(not L.hit(sample0,complete))
 	for trial in 8:
 		var batch = L.cases(L.STACK)
+		if batch[0].fitted not in layouts:
+			layouts.append(batch[0].fitted)
 		assert(batch.size()==6)
 		var seen = []
 		for sample in batch:
@@ -449,6 +455,7 @@ func test_stack():
 						broken[i].output[j][0] += 0.2
 						assert(not L.hit(batch[0],broken))
 		assert(wins==1)
+	assert(layouts.size()>1)
 	print("Steady pulse: all 81 settings on 48 sequences, one solution per deal at par 4")
 
 func check_stack(sample,ports,actual):

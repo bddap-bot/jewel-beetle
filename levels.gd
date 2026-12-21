@@ -170,7 +170,11 @@ static func project(sample,ports):
 
 static func hit(sample,result):
 	if sample is Dictionary and sample.has("fitted"):
+		if result.size()!=sample.fitted.size():
+			return false
 		for stage in result:
+			if stage.output.size()!=sample.inputs.size():
+				return false
 			for row in stage.output:
 				if not stable(row):
 					return false
@@ -192,7 +196,6 @@ static func passes(batch,p):
 		if not hit(sample,M.run(sample,p)):
 			return false
 	return true
-
 
 static func stable(row):
 	var stats = M.moments(row)
