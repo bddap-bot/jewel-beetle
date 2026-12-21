@@ -819,7 +819,7 @@ func draw_cross(sample):
 		draw_circle(Vector2(1207,oy),6,color)
 	box(36,506,1208,105,PANEL)
 	label(59,548,"CROSS-ATTENTION    /    STEP %d"%(cursor+1),21,GOLD)
-	label(59,585,"Choose a query with ← →    •    Half mixes both keys",21)
+	label(59,585,"Choose a query with ← →    •    ½ blends both queries",21)
 	var peak = trace.steps[cursor].weights.find(trace.steps[cursor].weights.max())
 	if ports[cursor]==0:
 		label(908,566,"Split signal",25,GOLD,true)

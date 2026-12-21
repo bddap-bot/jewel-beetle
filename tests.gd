@@ -638,9 +638,11 @@ func cross_answer(sample):
 	return path
 
 func test_cross():
+	var paths = []
 	for deal in 8:
 		var batch = L.cases(L.CROSS)
 		var answer = cross_answer(batch[0])
+		paths.append(answer)
 		var sources = [[],[],[],[]]
 		for sample in batch:
 			assert(cross_answer(sample)==answer)
@@ -654,6 +656,11 @@ func test_cross():
 				if not L.hit(sample,actual):
 					continue
 				winners += 1
+				var target = "ABCDE".find(sample.targets[3])
+				actual.steps[3].output[target] = 0.979
+				assert(not L.hit(sample,actual))
+				actual.steps[3].output[target] = 0.98
+				assert(L.hit(sample,actual))
 				assert(4-ports.count(0)==L.PAR[L.CROSS])
 				var used = []
 				for i in 4:
@@ -666,6 +673,7 @@ func test_cross():
 		for slots in sources:
 			for slot in 5:
 				assert(slot in slots)
+	assert(paths.count(paths[0])<paths.size())
 	print("Switchboard: 81 settings on 48 cases, four distinct sources, unique par 4")
 
 func check_cross(sample,ports,actual):
