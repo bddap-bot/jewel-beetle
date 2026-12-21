@@ -206,3 +206,60 @@ static func generate(prompt,count,mask,projection):
 		for j in range(at+1,tape.size()):
 			leak += replay.weights[j]
 	return {"steps":steps,"tokens":tokens.substr(prompt.length()),"leak":leak}
+
+# Three banks of four channels: identity, tag (decoder history), context.
+static func add_norm(row,update):
+	return normalize(residual([row],[update])[0],-1,1)
+
+static func feed(row):
+	return add_norm(row,row.map(func(x): return 2.0*maxf(x,0.0)+1.0))
+
+static func memory_bank(source,mix):
+	var forward = encode(source,TAG,TOKEN,TAG,OPEN)
+	var reverse = encode(source,TOKEN,TAG,TOKEN,OPEN)
+	var states = []
+	var memory = []
+	for j in source.size():
+		var input = source[j][TOKEN].slice(0,4)+source[j][TAG].slice(0,4)
+		var context = []
+		for d in 4:
+			context.append((0.5+mix*0.25)*forward.memory[j][d]+(0.5-mix*0.25)*reverse.memory[j][d])
+		var state = add_norm(input+[0,0,0,0],[0,0,0,0,0,0,0,0]+context)
+		states.append(state)
+		memory.append(feed(state))
+	return {"forward":forward,"reverse":reverse,"states":states,"memory":memory}
+
+static func translate_step(tape,i,memory,ports):
+	var query = tape[i][BACK if ports[2]<0 else SLOT] if ports[2] else unit(-1)
+	var history = head(tape,i,query,SLOT,TOKEN,THROUGH if ports[1] else OPEN)
+	var state = add_norm(tape[i][TOKEN].slice(0,4)+[0,0,0,0,0,0,0,0],
+		[0,0,0,0]+history[0].slice(0,4)+[0,0,0,0])
+	var bank = []
+	for row in memory:
+		var key = row.slice(0,4) if ports[3]<0 else row.slice(4,8) if ports[3]>0 else [0,0,0,0]
+		bank.append([key,row.slice(8)])
+	var cross = head(bank,i,state.slice(4,8),0,1,OPEN,2.0)
+	var merged = add_norm(state,[0,0,0,0,0,0,0,0]+cross[0])
+	var output = feed(merged)
+	var logits = []
+	for d in 4:
+		logits.append(output[8+posmod(d-ports[4],4)])
+	return {"self_weights":history[1],"state":state,"cross":cross[1],"merged":merged,
+		"output":output,"logits":logits,"token":"ABCD"[logits.find(logits.max())]}
+
+static func translate(keys,tags,prompt,ports):
+	var result = memory_bank(rows(keys,tags),ports[0])
+	var tape = prompt
+	result.steps = []
+	for i in 4:
+		var step = translate_step(rows(tape,tape),i+1,result.memory,ports)
+		result.steps.append(step)
+		tape += step.token
+	result.tokens = tape.substr(2)
+	result.leak = 0.0
+	var full = rows(tape,tape)
+	for i in 4:
+		var replay = translate_step(full,i+1,result.memory,ports)
+		for j in range(i+2,6):
+			result.leak += replay.self_weights[j]
+	return result

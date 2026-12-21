@@ -114,7 +114,7 @@ func begin(retry=false):
 	submission = 0
 	beam_x = null
 	if level>=L.RELAY:
-		ports = [0,0,0,0,0] if level==L.RESIDUAL else [0,0,0,0]
+		ports = [0,0,0,0,0] if level in [L.RESIDUAL,L.FINAL] else [0,0,0,0]
 		cursor = 0
 	elif level==L.ORBIT:
 		ports = [0,0]
@@ -137,6 +137,8 @@ func visible_count():
 	return batch.size() if revealed else 1
 
 func evaluate(sample):
+	if level==L.FINAL:
+		return M.translate(sample.source,sample.cycle,sample.prompt,ports)
 	if level==L.DECODER:
 		return L.decoder_pass(sample,ports)
 	if level==L.CROSS:
@@ -206,7 +208,7 @@ func _input(event):
 			cursor = posmod(cursor+(1 if action==3 else -1),ports.size())
 			ping(1)
 		else:
-			var low = 0 if cursor==4 or level==L.DETECTOR or (level==L.DECODER and cursor==0) else -1
+			var low = 0 if (level==L.RESIDUAL and cursor==4) or (level==L.FINAL and cursor==1) or level==L.DETECTOR or (level==L.DECODER and cursor==0) else -1
 			var high = 2 if level==L.DETECTOR and cursor==3 else 1
 			var next = clampi(ports[cursor]+action*2-1,low,high)
 			if next!=ports[cursor]:
@@ -315,7 +317,9 @@ func _draw():
 	var spacing = 730.0/count if count else 0
 	box(36,156,850,333,PANEL)
 	box(902,156,342,333,PANEL)
-	if level==L.DECODER:
+	if level==L.FINAL:
+		draw_final(sample)
+	elif level==L.DECODER:
 		draw_decoder(sample)
 	elif level==L.CROSS:
 		draw_cross(sample)
@@ -899,3 +903,80 @@ func draw_decoder(sample):
 		var sealed = trace.leak==0.0
 		label(545,548,"Future blocked" if sealed else "Replay leaks   •   Mask slots after Q",23,DIM if sealed else RED)
 		label(545,584,"Route each input letter to its output.",22)
+
+func draw_final(sample):
+	var goal = L.oracle(sample)
+	var phase = fmod(clock,4.0)
+	var step = int(phase)
+	var now = trace.steps[step]
+	var selected = now.cross.find(now.cross.max())
+	var tape = sample.prompt+trace.tokens
+	var target_row = goal.steps[step].cross.find(goal.steps[step].cross.max())
+	label(56,194,"ENCODER",21,GOLD)
+	label(476,194,"DECODER   /   STEP %d"%(step+1),21,GOLD)
+	for i in 4:
+		var y = 238+i*62
+		if i==selected:
+			box(49,y-27,382,54,Color("28415a"))
+		if i==target_row:
+			draw_rect(Rect2(49,y-27,382,54),MINT,false,2)
+		gem(81,y,sample.source[i])
+		gem(151,y,sample.cycle[i])
+		label(209,y+7,"→",24,DIM,true)
+		var values = trace.memory[i].slice(8)
+		for j in 4:
+			var tint = PALETTE[j]
+			var x = 254+j*46
+			box(x-14,y+6-14*maxf(0,values[j]),28,14*maxf(0,values[j])+2,tint)
+			box(x-15,y+5-14*maxf(0,goal.memory[i][8+j]),30,2,WHITE)
+			label(x,y+24,"ABCD"[j],16,tint,true)
+	label(81,474,"Key",18,DIM,true)
+	label(151,474,"Tag",18,DIM,true)
+	label(323,474,"Memory",19,DIM,true)
+	for i in 6:
+		var x = 496+i*69
+		if i<=step+1:
+			gem(x,242,tape[i],24)
+			label(x,294,"%.0f%%"%(100*now.self_weights[i]),17,MINT,true)
+		else:
+			label(x,249,"×" if ports[1] else "Leak",20,DIM if ports[1] else RED,true)
+		if i<2:
+			continue
+		if i==step+2:
+			box(x-30,312,60,157,Color("28415a"))
+			gem(x,331-60*(phase-step),trace.tokens[step],16)
+		gem(x,357,trace.tokens[i-2],25)
+		box(x-21,393,42,4,MINT if trace.tokens[i-2]==goal.tokens[i-2] else RED)
+		gem(x,433,goal.tokens[i-2],25)
+	label(474,365,"OUT",21)
+	label(474,441,"GOAL",21,DIM)
+	var options = [["Key→Tag","Even","Tag→Key"],["","Open","Causal"],["Back 1","Flat","Here"],["Key","Flat","Tag"],["−1","Same","+1"]]
+	for i in 5:
+		var y = 228+i*43
+		var focus = cursor==i and not won
+		var tint = INK if focus else WHITE
+		box(917,y-20,311,40,GOLD if focus else INK)
+		label(929,y+7,["Head mix","Mask","Self","Cross","Shift"][i],20,tint)
+		label(1143,y+7,options[i][ports[i]+1],19,tint,true)
+		if focus:
+			label(1064,y+7,"◀" if ports[i]>(0 if i==1 else -1) else "",18,tint)
+			label(1204,y+7,"▶" if ports[i]<1 else "",18,tint)
+	box(36,506,1208,105,PANEL)
+	label(55,544,"LOGITS   /   STEP %d"%(step+1),20,GOLD)
+	for i in 4:
+		label(55+i*120,585,"%s  %.2f"%["ABCD"[i],now.logits[i]],20,PALETTE[i])
+	var clues = ["Match the memory bars to the white marks.",
+		"Seal the future on replay.","Read one slot back from the last input.",
+		"Route the blue row to the mint outline.","Rotate the top logit around ABCD to the goal."]
+	var feedback = "Both stacks match" if L.hit(sample,trace) else "Output projection differs"
+	if not L.Ref.agrees(trace.memory,goal.memory):
+		feedback = "Encoder memory differs"
+	elif trace.leak>0:
+		feedback = "Future leak on replay"
+	elif not L.Ref.agrees(trace.steps[step].state,goal.steps[step].state):
+		feedback = "Decoder history differs"
+	elif not L.Ref.agrees(now.cross,goal.steps[step].cross):
+		feedback = "Cross-attention differs"
+	label(542,544,feedback if not won else "24 letters verified   •   Both stacks match",23,MINT if won or L.hit(sample,trace) else GOLD)
+	var victory = "Par met!   →   New deal" if moves==L.PAR[level] else "X   Retry for par"
+	label(542,584,victory if won else clues[cursor],21)

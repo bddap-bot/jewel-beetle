@@ -15,13 +15,15 @@ const RELAY = 9
 const RESIDUAL = 10
 const DETECTOR = 11
 const STACK = 12
+const FINAL = 16
+const Ref = preload("res://reference.gd")
 const DECODER = 15
 const CROSS = 14
 const ENCODER = 13
 const ENCODER_WIRES = [[T,S,G],[T,S,G],[T,S,G],[P,C,O]]
 const SHARE = 0.49
 const MIX = [[1.0,0.0],[0.5,0.5],[0.0,1.0]]
-const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit","Split relay","Lifeline","Spark gap","Steady pulse","Twin currents","Switchboard","Echo loom"]
+const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit","Split relay","Lifeline","Spark gap","Steady pulse","Twin currents","Switchboard","Echo loom","Full circuit"]
 const GOALS = ["Match the probe token to a past token.","Return the tag on the matching token.",
 	"Find the token marked with the probe token.","Use the probe tag to find a past token. Read its tag.",
 	"Read the prior match’s tag. Cut out self and future.","Read the token two slots back at every probe.",
@@ -33,7 +35,8 @@ const GOALS = ["Match the probe token to a past token.","Return the tag on the m
 	"Restore mean 0 and spread 1 after every addition.",
 	"Encode both target letters at Q. Give each at least 49%.",
 	"Match each decoder query to a key. Deliver 98% per target.",
-	"Weave four outputs from two seeds. Block all future reads."]
+	"Weave four outputs from two seeds. Block all future reads.",
+	"Wire both stacks. Match all four letters and every activation."]
 const CHOICES = [
 	[[S],[T],[G,T],[T],[T],[P]],
 	[[S],[T],[T],[T],[T,G],[P]],
@@ -44,7 +47,7 @@ const CHOICES = [
 	[[S,D,B],[T],[T,G],[T,G,R],[T,G],[P]],
 	[[S,B,D],[G,T],[G,T,S],[G,T,S,R],[T,G],[O,C,P]]
 ]
-const PAR = [1,1,2,3,3,4,2,6,4,4,5,3,4,4,4,4]
+const PAR = [1,1,2,3,3,4,2,6,4,4,5,3,4,4,4,4,5]
 const DATA = [
 	[["BACDA","DCEAB",4,"A"]],
 	[["CEADC","BAEDD",4,"B"],["DBACB","ECAAD",4,"C"]],
@@ -187,6 +190,8 @@ static func cross_pass(sample,ports):
 		ports.map(func(port): return MIX[port+1]))
 
 static func cases(n):
+	if n==FINAL:
+		return final_cases()
 	if n==DECODER:
 		return decoder_cases()
 	if n==CROSS:
@@ -251,6 +256,8 @@ static func project(sample,ports):
 	return result
 
 static func hit(sample,result):
+	if sample is Dictionary and sample.has("cycle"):
+		return result.leak==0 and Ref.agrees(result,oracle(sample))
 	if sample is Dictionary and sample.has("prompt"):
 		return result.tokens==sample.targets and result.leak==0.0
 	if sample is Dictionary and sample.has("keys_in"):
@@ -320,3 +327,27 @@ static func decoder_pass(sample,ports):
 	for i in 3:
 		projection.append(sample.routes[i][ports[i+1]+1])
 	return M.generate(sample.prompt,4,C if ports[0] else O,projection)
+
+static func final_cases():
+	var batch = []
+	var mix = [-1,1].pick_random()
+	var key = [-1,1].pick_random()
+	var shift = [-1,1].pick_random()
+	var prompts = ["AB","BC","CD","DA","AC","BD"]
+	prompts.shuffle()
+	var letters = ["A","B","C","D"]
+	letters.shuffle()
+	for prompt in prompts:
+		var cycle = letters.duplicate()
+		cycle.shuffle()
+		var keys = letters.duplicate()
+		keys.shuffle()
+		var tags = ""
+		for k in keys:
+			tags += cycle[(cycle.find(k)+1)%4]
+		batch.append({"source":"".join(keys),"cycle":tags,"prompt":letters["ABCD".find(prompt[0])]+letters["ABCD".find(prompt[1])],
+			"mix":mix,"key":key,"shift":shift})
+	return batch
+
+static func oracle(sample):
+	return Ref.run(sample.source,sample.cycle,sample.prompt,sample.mix,sample.key,sample.shift)

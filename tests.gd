@@ -58,6 +58,7 @@ func _init():
 	test_encoder()
 	test_cross()
 	test_decoder()
+	test_final()
 	call_deferred("test_return")
 	create_timer(0.4).timeout.connect(quit)
 	print("256 unseen successor tags recovered")
@@ -288,6 +289,20 @@ func test_return():
 	press(game,"R")
 	assert(not game.revealed)
 	press(game,decoder_answer(game.batch[0])+"AA")
+	assert(game.level==L.FINAL and not game.revealed)
+	path = final_answer(game.batch[0])
+	press(game,path.erase(2,1)+"A")
+	assert(not game.won and game.matches==0)
+	press(game,"X"+path)
+	game.batch[5].shift *= -1
+	press(game,"A")
+	assert(not game.won and game.matches==5 and game.sample_index==5)
+	game.batch[5].shift *= -1
+	press(game,"A")
+	assert(game.won and game.matches==6 and game.moves==5)
+	press(game,"R")
+	assert(not game.revealed)
+	press(game,final_answer(game.batch[0])+"AA")
 	assert(game.level==0)
 	game.free()
 	print("Campaign, steering miss, retry, best and lap verified")
@@ -793,3 +808,43 @@ func test_decoder():
 					exposed = true
 			assert(exposed)
 	print("Echo loom: 54 wirings on 48 cases, unique par 4, masked logits invariant under suffix changes")
+
+func final_answer(sample):
+	return ("R" if sample.mix>0 else "L")+"DRDLD"+("R" if sample.key>0 else "L")+"D"+("R" if sample.shift>0 else "L")
+
+func test_final():
+	for deal in 8:
+		var batch = L.cases(L.FINAL)
+		var sample = batch[0]
+		var goal = L.oracle(sample)
+		var solutions = 0
+		for index in 162:
+			var ports = [index%3-1,int(index/3)%2,int(index/6)%3-1,int(index/18)%3-1,int(index/54)-1]
+			var result = M.translate(sample.source,sample.cycle,sample.prompt,ports)
+			if L.hit(sample,result):
+				solutions += 1
+				assert(ports==[sample.mix,1,-1,sample.key,sample.shift])
+				assert(ports.count(0)==0 and L.PAR[L.FINAL]==5)
+		assert(solutions==1)
+		for item in batch:
+			var ports = [item.mix,1,-1,item.key,item.shift]
+			var result = M.translate(item.source,item.cycle,item.prompt,ports)
+			assert(L.hit(item,result))
+			for i in 4:
+				var prefix = (item.prompt+result.tokens).left(i+2)
+				for suffix in ["AAAA","BBBB","CCCC","DDDD"]:
+					var tape = prefix+suffix.left(4-i)
+					var replay = M.translate_step(M.rows(tape,tape),i+1,result.memory,ports)
+					assert(replay.logits==result.steps[i].logits)
+			ports[1] = 0
+			var open = M.translate(item.source,item.cycle,item.prompt,ports)
+			assert(open.tokens==result.tokens and open.leak>0 and not L.hit(item,open))
+		for field in ["states","memory"]:
+			var fake = goal.duplicate(true)
+			fake[field][2][3] += 0.01
+			assert(not L.hit(sample,fake))
+		for field in ["self_weights","state","cross","merged","output","logits"]:
+			var fake = goal.duplicate(true)
+			fake.steps[3][field][0] += 0.01
+			assert(not L.hit(sample,fake))
+	print("Full circuit: unique par 5 among 162 wirings per preview, 48 oracle matches and suffix checks")
