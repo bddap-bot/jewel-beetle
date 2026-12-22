@@ -1,0 +1,185 @@
+# Cooperative tabletop role-play
+
+- ID: `work-cooperative-tabletop-role-play`
+- Kind: [Activities](../index.md#activity)
+
+## Why it is in the map
+
+Added outside the ranked samples.
+
+## Levers (43)
+
+- [CHL-0137 Feeling more capable as successes accumulate](../levers/CHL-0137.md)
+  - Feature: In eight weekly one-hour sessions, small groups worked together through social, mental and physical dilemmas, ending with a town hailing their characters as heroes.
+  - Effect: A run of solved problems may build a sense of capability. The 25 adults who finished rated their general self-efficacy higher after the last session than before the first, but there was no comparison group.
+  - Source: <https://researchonline.jcu.edu.au/81119/1/JCU_Merrick%20et%20al%202023%20AAM.pdf> ([all uses](../sources.md#source-cfbe24b13ceb))
+- [CHL-0228 Feeling torn between hope and dread](../levers/CHL-0228.md)
+  - Feature: Players roll dice to settle whether an attack hits or whether a character can scale a cliff or dodge a lightning bolt.
+  - Effect: While the die is rolling, success and disaster both remain possible, which could leave the player torn between hope and dread.
+  - Source: <https://www.dndbeyond.com/sources/dnd/basic-rules-2014/introduction> ([all uses](../sources.md#source-9b80fe6a685c))
+- [CHL-0231 Feeling tension stretch while the answer is delayed](../levers/CHL-0231.md)
+  - Feature: Dungeons & Dragons sessions can end on a cliffhanger, and players cannot find out what happens until the group meets again.
+  - Effect: The enforced wait may stretch the tension over an unresolved danger. Some players described anxiety about what came next and others intrigue.
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC13295500/> ([all uses](../sources.md#source-4c573a4ffe53))
+- [CHL-0236 Growing calm around a warning that has stopped predicting harm](../levers/CHL-0236.md)
+  - Feature: One player in a survey of 109 said that much of their anxiety about doing something wrong or looking silly had gone since play gave them space to fail safely.
+  - Effect: Repeatedly looking silly at the table without the feared ridicule may teach a player that the warning no longer predicts harm.
+  - Source: <https://journals.uu.se/IJRP/article/download/649/1007/4525> ([all uses](../sources.md#source-6e9e773cb690))
+- [CHL-0237 Feeling safer by calling a supportive relationship to mind](../levers/CHL-0237.md)
+  - Feature: A player who had been lonely after moving to a new city said an evening alone felt okay because she knew she would see her group in two days.
+  - Effect: Calling the waiting group to mind may bring some of the comfort of company while the player is still alone.
+  - Source: <https://journals.uu.se/IJRP/article/download/321/564/1542> ([all uses](../sources.md#source-095659e66a9e))
+- [CHL-0265 Using exclusion to punish a burdensome member](../levers/CHL-0265.md)
+  - Feature: Most references to problem players in a survey of 1,120 Dungeons & Dragons respondents ended with the group removing them, the players leaving or the group breaking up.
+  - Effect: When one player keeps spoiling the game for the others, the rest may feel justified in shutting that person out.
+  - Source: <https://journals.uu.se/IJRP/article/download/676/1006/4524> ([all uses](../sources.md#source-67f8cfeeab75))
+- [CHL-0308 Wanting someone to share a moment of delight](../levers/CHL-0308.md)
+  - Feature: A Dungeon Master interviewed about play enjoys watching people discover aspects of her stories.
+  - Effect: Seeing players light up at a reveal may satisfy the wish to have others share one’s delight in it.
+  - Source: <https://journals.uu.se/IJRP/article/download/321/564/1542> ([all uses](../sources.md#source-095659e66a9e))
+- [CHL-0309 Enjoying telling someone about oneself](../levers/CHL-0309.md)
+  - Feature: One player described the character as a mouthpiece for emotions they find difficult to talk about, a way to get them out without having to say those feelings are their own.
+  - Effect: Speaking through a character may let a player enjoy telling others something personal while keeping the option to disown it.
+  - Source: <https://journals.uu.se/IJRP/article/download/321/564/1542> ([all uses](../sources.md#source-095659e66a9e))
+- [CHL-0310 Missing access to valued companions](../levers/CHL-0310.md)
+  - Feature: During a ten-week programme, some socially anxious gamers stayed as lonely as before or grew lonelier. The researchers suggest that, for some, regular play with others may magnify loneliness when not playing.
+  - Effect: A weekly gathering may make its absence more noticeable, so players could miss the company more on the other days.
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11978464/> ([all uses](../sources.md#source-88642bc614d8))
+- [CHL-0321 Preferring to accomplish something together](../levers/CHL-0321.md)
+  - Feature: An autistic player contrasted Dungeons & Dragons with other activities as specifically a group game, with no real player-versus-player aspect and no competitiveness.
+  - Effect: A goal that nobody has to win alone may appeal through the chance to accomplish it together.
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11816462/> ([all uses](../sources.md#source-f45f46136259))
+- [CHL-0322 Feeling bound to a teammate by an agreement](../levers/CHL-0322.md)
+  - Feature: Many survey respondents felt that sitting down to play together makes an unspoken agreement to participate, and reported annoyance at disengaged players.
+  - Effect: Joining the table may be felt as a commitment to the others, so that drifting off comes across as breaking it.
+  - Source: <https://journals.uu.se/IJRP/article/download/676/1006/4524> ([all uses](../sources.md#source-67f8cfeeab75))
+- [CHL-0334 Feeling appreciated when thanked for a specific kindness](../levers/CHL-0334.md)
+  - Feature: In an end-of-session round called Stars and Wishes, everyone names highlights, often thanking the game master for preparation or praising another player’s moment of role-play.
+  - Effect: Hearing exactly which contribution someone enjoyed may leave a player feeling appreciated as they leave the table.
+  - Source: <https://burnafterrunningrpg.com/2022/01/07/stars-and-wishes-because-feedback-is-hard/> ([all uses](../sources.md#source-23af10bae656))
+- [CHL-0344 Getting absorbed in a story as it unfolds](../levers/CHL-0344.md)
+  - Feature: One player said he forgets his ongoing worries during a session because nothing exists outside the room and off that table.
+  - Effect: Following the unfolding adventure for hours may draw attention and feeling so far into the story that everyday concerns recede.
+  - Source: <https://journals.uu.se/IJRP/article/download/321/564/1542> ([all uses](../sources.md#source-095659e66a9e))
+- [CHL-0349 Judging events by a character’s standards](../levers/CHL-0349.md)
+  - Feature: One player described making hard choices in character that they would never make in real life but that their character would.
+  - Effect: Deciding by the character’s values may turn those values into the player’s working standard for a while.
+  - Source: <https://journals.uu.se/IJRP/article/download/649/1007/4525> ([all uses](../sources.md#source-6e9e773cb690))
+- [CHL-0351 Sharing a character’s emotion](../levers/CHL-0351.md)
+  - Feature: A respondent said the Dungeon Master’s characters invoke emotions in the group through their words and actions, enough for players to grow attached to them.
+  - Effect: When such a character grieves or rejoices, attached players may come to share the feeling.
+  - Source: <https://journals.uu.se/IJRP/article/download/676/1006/4524> ([all uses](../sources.md#source-67f8cfeeab75))
+- [CHL-0352 Using one object as another in play](../levers/CHL-0352.md)
+  - Feature: The Dungeon Master may lay out a map and use tokens or miniature figures to represent each creature in a scene.
+  - Effect: Letting a token stand for a monster may give everyone a common object to pretend with.
+  - Source: <https://www.dndbeyond.com/sources/dnd/basic-rules-2014/introduction> ([all uses](../sources.md#source-9b80fe6a685c))
+- [CHL-0354 Acting in an assumed role](../levers/CHL-0354.md)
+  - Feature: Each player creates an adventurer and decides what that character does. Many players and Dungeon Masters adopt different voices for their characters.
+  - Effect: Having an adventurer to speak and decide for may lead a player to act the part rather than only describe it.
+  - Source: <https://www.dndbeyond.com/sources/dnd/basic-rules-2014/introduction> ([all uses](../sources.md#source-9b80fe6a685c))
+- [CHL-0355 Answering a partner within a shared fiction](../levers/CHL-0355.md)
+  - Feature: Play goes back and forth. The Dungeon Master describes the scene, the players say what their adventurers do and the Dungeon Master narrates the result.
+  - Effect: Each reply can accept and extend someone else’s invention, which may give players the experience of building a fiction together.
+  - Source: <https://www.dndbeyond.com/sources/dnd/basic-rules-2014/introduction> ([all uses](../sources.md#source-9b80fe6a685c))
+- [CHL-0356 Stepping out of character to settle the fiction](../levers/CHL-0356.md)
+  - Feature: One interviewee always uses safety tools, preferably red, yellow and green cards that show how comfortable people are with a scene. When someone shifts to yellow, the group checks quickly or starts to move away.
+  - Effect: The card lets players step out of character for a moment to agree what the fiction may contain and then step back in.
+  - Source: <https://journals.uu.se/IJRP/article/download/649/1007/4525> ([all uses](../sources.md#source-6e9e773cb690))
+- [CHL-0358 Working out how an event feels to someone else](../levers/CHL-0358.md)
+  - Feature: An autistic player said that playing a character helps you put yourself in another person’s perspective and see how a scenario feels through another lens.
+  - Effect: Voicing someone unlike oneself may prompt the player to work out how an event feels to that person.
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11816462/> ([all uses](../sources.md#source-f45f46136259))
+- [CHL-0362 Wanting to improve after witnessing excellence](../levers/CHL-0362.md)
+  - Feature: Asked about meaningful characters, one player said that watching their character find her voice and speak up for what is right made them feel they might do that someday too.
+  - Effect: A character’s admirable conduct, even when the player authors it, may stir a wish to develop the same quality.
+  - Source: <https://journals.uu.se/IJRP/article/download/649/1007/4525> ([all uses](../sources.md#source-6e9e773cb690))
+- [CHL-0366 Seeing ways to cope with a feared future](../levers/CHL-0366.md)
+  - Feature: One player rehearsed getting out of fictional situations that mirrored emotionally abusive ones they were living through, in a low-stakes setting with some emotional distance.
+  - Effect: Acting out a way to cope may make a feared situation easier to picture handling later.
+  - Source: <https://journals.uu.se/IJRP/article/download/649/1007/4525> ([all uses](../sources.md#source-6e9e773cb690))
+- [CHL-0371 Seeing oneself as the author of a turning point](../levers/CHL-0371.md)
+  - Feature: One player tested standing up for herself by playing a character who proposes alternatives. She says she has become a lot more confident in herself.
+  - Effect: She may come to see the change in herself as something she set in motion through play.
+  - Source: <https://journals.uu.se/IJRP/article/download/321/564/1542> ([all uses](../sources.md#source-095659e66a9e))
+- [CHL-0373 Seeing good emerge from a painful episode](../levers/CHL-0373.md)
+  - Feature: One player ties characters to personal experience of depression and loss and tries to make each one into a redemption story.
+  - Effect: Playing a painful theme through to a good outcome may offer a pattern for finding something valuable in one’s own past.
+  - Source: <https://journals.uu.se/IJRP/article/download/321/564/1542> ([all uses](../sources.md#source-095659e66a9e))
+- [CHL-0378 Finding it easier to start talking through a shared task](../levers/CHL-0378.md)
+  - Feature: An autistic player interviewed after six online sessions said a shared goal and a specific scenario make it much easier to work out what to say than when meeting new people elsewhere.
+  - Effect: The problem in front of the group may supply a topic and a reason to speak, easing conversation between people who have just met.
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11816462/> ([all uses](../sources.md#source-f45f46136259))
+- [CHL-0379 Feeling included at the table](../levers/CHL-0379.md)
+  - Feature: Some Dungeon Masters weave each character’s backstory into events. One respondent left a group after months in which the Dungeon Master had forgotten their character’s race.
+  - Effect: Having a contribution taken up in the shared story may make a player feel included, and having it forgotten may do the reverse.
+  - Source: <https://journals.uu.se/IJRP/article/download/676/1006/4524> ([all uses](../sources.md#source-67f8cfeeab75))
+- [CHL-0380 Becoming friends beyond the game](../levers/CHL-0380.md)
+  - Feature: Interviewed players described friendships that extended beyond gaming or were long lasting. One called their party friends for life who checked on her when she was at her worst.
+  - Effect: Meeting week after week may give a group enough shared time and mutual care to become friends away from the table.
+  - Source: <https://journals.uu.se/IJRP/article/download/321/564/1542> ([all uses](../sources.md#source-095659e66a9e))
+- [CHL-0381 Sensing a break between episodes](../levers/CHL-0381.md)
+  - Feature: Dungeon Masters are advised not to end a session in the middle of an encounter, unless they are ending on a deliberate cliffhanger.
+  - Effect: Stopping once an encounter has finished places the end of play at a change of goal, which may help players sense a complete episode.
+  - Source: <https://roll20.net/compendium/dnd5e/Rules:How%20to%20Run%20a%20Session> ([all uses](../sources.md#source-cdb0bf9617d9))
+- [CHL-0382 Feeling that the story is complete](../levers/CHL-0382.md)
+  - Feature: A two-year campaign ended with an epilogue of two to three hours that covered the fates of several allies, the city’s government and what each character did next. The Dungeon Master also answered the players’ leftover questions.
+  - Effect: Closing the remaining questions may make the story feel complete. The player reported satisfactory closure that most books, shows and films had not given.
+  - Source: <https://alchemitchell.wordpress.com/2022/03/15/my-first-time-finishing-a-campaign-as-a-player/> ([all uses](../sources.md#source-17ddaad6c12b))
+- [CHL-0383 Having unfinished business intrude after play](../levers/CHL-0383.md)
+  - Feature: A session can end on a cliffhanger that pauses the story just as something monumental or surprising happens.
+  - Effect: For a player committed to the outcome, the interrupted goal may keep coming to mind until the next session.
+  - Source: <https://roll20.net/compendium/dnd5e/Rules:How%20to%20Run%20a%20Session> ([all uses](../sources.md#source-cdb0bf9617d9))
+- [CHL-0384 Putting a pending goal aside with a plan](../levers/CHL-0384.md)
+  - Feature: A game master commenting on the post asks players at the end of every session where they want to go next so that they can plan for it.
+  - Effect: Settling the next step may let players put an unfinished quest out of mind until they meet again.
+  - Source: <https://burnafterrunningrpg.com/2022/01/07/stars-and-wishes-because-feedback-is-hard/> ([all uses](../sources.md#source-23af10bae656))
+- [CHL-0388 Recovering a different detail from a companion’s cue](../levers/CHL-0388.md)
+  - Feature: Dungeon Masters are advised to allow a few minutes at the end of play for everyone to discuss the session and say which parts they liked.
+  - Effect: One player’s favourite moment may bring back a different detail for someone else while the events are still fresh.
+  - Source: <https://roll20.net/compendium/dnd5e/Rules:How%20to%20Run%20a%20Session> ([all uses](../sources.md#source-cdb0bf9617d9))
+- [CHL-0391 Remembering more later after hearing a recap](../levers/CHL-0391.md)
+  - Feature: Each session after the first is meant to open with a recap of what happened last time.
+  - Effect: Hearing the events again after days away gives another exposure, which may help each player remember them later.
+  - Source: <https://roll20.net/compendium/dnd5e/Rules:How%20to%20Run%20a%20Session> ([all uses](../sources.md#source-cdb0bf9617d9))
+- [CHL-0393 Forgetting related details a storyteller skips](../levers/CHL-0393.md)
+  - Feature: A Dungeon Master may invite players to give the opening recap, which shows what they think is important. The Dungeon Master can add important details they miss.
+  - Effect: Details related to the retold events but left out may fade for the listeners unless someone restores them.
+  - Source: <https://roll20.net/compendium/dnd5e/Rules:How%20to%20Run%20a%20Session> ([all uses](../sources.md#source-cdb0bf9617d9))
+- [CHL-0394 Coming to remember the same events](../levers/CHL-0394.md)
+  - Feature: Each session after the first is meant to start with a recap, which also informs players who missed the previous session.
+  - Effect: Hearing the same account together may bring the players’ later memories of the campaign closer to one another.
+  - Source: <https://roll20.net/compendium/dnd5e/Rules:How%20to%20Run%20a%20Session> ([all uses](../sources.md#source-cdb0bf9617d9))
+- [CHL-0396 Enjoying a happy moment again in memory](../levers/CHL-0396.md)
+  - Feature: Nearly a week after the final session, one player had barely thought about anything else and called finishing the campaign truly satisfying.
+  - Effect: Going back over the campaign in memory may bring some of its pleasure back.
+  - Source: <https://alchemitchell.wordpress.com/2022/03/15/my-first-time-finishing-a-campaign-as-a-player/> ([all uses](../sources.md#source-17ddaad6c12b))
+- [CHL-0399 Feeling connected to absent companions through nostalgia](../levers/CHL-0399.md)
+  - Feature: Old friends who had played together around 1980 met again decades later and spent much of the day going over old campaigns and recalling people none of them had seen in decades.
+  - Effect: Reminiscing about fond campaigns may bring back a sense of connection to companions who are no longer around.
+  - Source: <https://www.blackgate.com/2017/10/10/the-past-remembered/> ([all uses](../sources.md#source-cac5b2c1a661))
+- [CHL-0552 Wanting to know what already happened in a story](../levers/CHL-0552.md)
+  - Feature: Over a two-year campaign, one player’s character was driven to find out what caused a past catastrophe that destroyed his homeland and gave him his powers.
+  - Effect: Showing the ruin first and holding back what caused it may keep the player curious about the past event during and between sessions.
+  - Source: <https://alchemitchell.wordpress.com/2022/03/15/my-first-time-finishing-a-campaign-as-a-player/> ([all uses](../sources.md#source-17ddaad6c12b))
+- [CHL-0554 Seeing earlier scenes differently after a reveal](../levers/CHL-0554.md)
+  - Feature: Quests that had seemed unconnected for about five levels turned out to be parts of one villain’s plan. He was also responsible for important parts of every character’s backstory.
+  - Effect: Learning that one person stood behind them may lead players to look back on earlier quests and on their own backstories in a new light.
+  - Source: <https://alchemitchell.wordpress.com/2022/03/15/my-first-time-finishing-a-campaign-as-a-player/> ([all uses](../sources.md#source-17ddaad6c12b))
+- [CHL-0563 Looking forward to a treat that is on its way](../levers/CHL-0563.md)
+  - Feature: A young adult player said that having one session a week that they really enjoy gives them something to look forward to.
+  - Effect: A fixed date for the next session may lift mood in the days before it.
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC13295500/> ([all uses](../sources.md#source-4c573a4ffe53))
+- [CHL-0568 Feeling that a customised avatar is one's own self](../levers/CHL-0568.md)
+  - Feature: Each player makes up a character. One young adult said that her characters are like herself with the dials toggled.
+  - Effect: Choosing who the character is may lead a player to feel that it is partly their own self.
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC13295500/> ([all uses](../sources.md#source-4c573a4ffe53))
+- [CHL-0570 Feeling enlivened by making something new](../levers/CHL-0570.md)
+  - Feature: All the players interviewed in one study called Dungeons & Dragons a creative outlet, and one spoke of explosions of creativity.
+  - Effect: Making up a character, a story or a world may leave a player feeling enlivened.
+  - Source: <https://journals.uu.se/IJRP/article/download/321/564/1542> ([all uses](../sources.md#source-095659e66a9e))
+- [CHL-0575 Getting away from one's own troubles for a while](../levers/CHL-0575.md)
+  - Feature: Over half of the young adults interviewed in one study spoke of wanting to escape the stresses of early adulthood. One said that in play they were somewhere else and someone else.
+  - Effect: Spending a few hours as another person in another place may give a player a rest from their own troubles.
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC13295500/> ([all uses](../sources.md#source-4c573a4ffe53))
+
+Generated by `python3 catalog/index.py`; edit the JSONL files, not this page.

@@ -5,7 +5,7 @@ required fields. Keep the map independent of personal histories and play logs.
 
 ## Describe one response at a time
 
-Search [names and aliases](catalog/levers.jsonl) across families first.
+Search [names and aliases](catalog/index.md) across families first.
 If two names describe the same process, add the other name to `aliases`.
 If a design can vary two cues independently and the evidence supports
 distinct routes to a response, describe each route separately. Aim for
@@ -51,6 +51,7 @@ supports different parts of the entry in different ways.
 | Field | How to read the evidence |
 | --- | --- |
 | `aliases` | “Synchrony-induced bonding” names the same response. Exertion can vary separately, so it has its own link to CHL-0003. |
+| `family` | The index lists the lever under “Closeness and belonging” because that is the response. Synchrony is only the cue. |
 | `feature`, `effect` and `source` | The methods document identical movement cards and a verbal cue to switch, with a comparison group given different cards. That is the observed feature. The effect is inferred: matching gestures on cue makes coordination visible, which may help dancers feel closer. |
 | `mechanism` | Dancers doing the same moves reported a larger increase in bonding with fellow dancers. The study found no comparable benefit for absent classmates. |
 | `cause` and `status` | Tarr and colleagues suggest that moving together helps groups bond. They doubt that dancers feel merged with every partner in a large group. Mehr and colleagues propose that coordinated displays advertise coalition strength, in which case closeness could be incidental. Both accounts propose a function. Neither establishes the evolutionary origin, so the status is `hypothesised`. |
@@ -83,4 +84,5 @@ Run `python3 catalog/check.py` from the repository root at every increment.
 Report the counts of levers, works and links (`edges`). The deterministic
 check validates structure and references offline. Review the sources by
 hand for claim support and check every selection for coverage. Run
-`./build` for the complete suite.
+`python3 catalog/index.py` and `python3 manual/index.py`, commit the pages
+they regenerate, then run `./build` for the complete suite.

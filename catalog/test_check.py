@@ -9,7 +9,7 @@ from check import SURVEYS, check
 
 class CatalogTest(unittest.TestCase):
     def setUp(self):
-        self.lever = dict(id="CHL-0001", name="First", aliases=["One"],
+        self.lever = dict(id="CHL-0001", name="First", aliases=["One"], family="rhythm",
                           mechanism="Effect", cause="Unresolved", status="unknown",
                           application="Example", sources=["https://example.org"])
         self.work = dict(id="work-test", name="Test", kind="game")
@@ -65,7 +65,7 @@ class CatalogTest(unittest.TestCase):
     def test_invalid_fields(self):
         for row, key, value in [
             (self.lever, "mechanism", " "), (self.lever, "cause", None),
-            (self.lever, "status", "likely"),
+            (self.lever, "status", "likely"), (self.lever, "family", "noise"),
             (self.lever, "aliases", ["One", "one"]),
             (self.edge, "feature", ""), (self.edge, "effect", " "),
             (self.edge, "source", "invalid"), (self.redirect, "target", "CHL-0002"),
@@ -313,7 +313,7 @@ class CatalogTest(unittest.TestCase):
         root = Path(__file__).parent
         current = {json.loads(line)["id"] for table in ("levers", "works")
                    for line in (root / (table + ".jsonl")).read_text(encoding="utf-8").splitlines()}
-        for guide in [*root.glob("*.md"), root.parent / "CONTRIBUTING.md",
+        for guide in [*(set(root.glob("*.md")) - {root / "index.md"}), root.parent / "CONTRIBUTING.md",
                       root.parent / "manual/README.md"]:
             cited = re.findall(r"\bCHL-[0-9]+|(?<=`)work-[a-z0-9-]+(?=`)",
                                guide.read_text(encoding="utf-8"))

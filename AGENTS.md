@@ -1,3 +1,6 @@
+To list or query the map of human responses, see the
+[catalog's README](catalog/README.md#list-and-query-the-map-with-software).
+
 # Development
 
 Run `./build` from the project root. Keep every test active. Add a failing

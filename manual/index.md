@@ -4,7 +4,7 @@ Each principle comes with a check to apply to a level or a game. Its evidence is
 `study` (a measured study or experiment), `postmortems` (consistent reports
 across several shipped games or teams) or `account` (one designer's or team's
 account). Levers are the human responses it works through; look up a `CHL-` ID
-in the [lever catalog](../catalog/levers.jsonl). For an example game and when
+in the [lever index](../catalog/index.md). For an example game and when
 following the principle goes wrong, look up its ID in
 [principles.jsonl](principles.jsonl).
 

@@ -2,6 +2,8 @@
 set -eu
 python3 -B catalog/test_check.py
 python3 catalog/check.py
+python3 -B catalog/test_index.py
+python3 -B catalog/index.py
 python3 -B manual/test_check.py
 python3 manual/check.py
 python3 -B manual/test_index.py
@@ -20,7 +22,8 @@ for mode in --quit '--script tests.gd'; do
 done
 grep -q '256 unseen successor tags recovered' "$XDG_DATA_HOME/output"
 grep -q 'Return, replay, retry and resubmission distinguished' "$XDG_DATA_HOME/output"
-git show HEAD:manual/index.md | cmp - manual/index.md || {
-    echo 'manual/index.md is out of date: commit the regenerated file' >&2
+stale=$(git status --porcelain --untracked-files=all -- manual/index.md catalog/index.md catalog/sources.md catalog/levers catalog/works)
+if [ -n "$stale" ]; then
+    printf 'Commit the regenerated index:\n%s\n' "$stale" >&2
     exit 1
-}
+fi

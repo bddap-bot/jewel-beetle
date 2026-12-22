@@ -75,6 +75,35 @@ def lever_id(key):
     return key
 
 
+# Families in the index's reading order.
+FAMILIES = {
+    "rhythm": "Rhythm and timing",
+    "pitch": "Pitch, melody and harmony",
+    "sound": "Sound quality, loudness and space",
+    "music": "Feelings from music",
+    "seeing": "Attention and seeing",
+    "body": "Touch, movement and presence",
+    "appetite": "Appetite, comfort and altered states",
+    "learning": "Curiosity, learning and skill",
+    "effort": "Agency, effort and progress",
+    "reward": "Reward, choice and chance",
+    "danger": "Danger, suspense and relief",
+    "disgust": "Disgust and unease",
+    "aggression": "Aggression, revenge and punishment",
+    "sex": "Sexual attraction, desire and motives",
+    "attachment": "Love, care and loss",
+    "belonging": "Closeness and belonging",
+    "fairness": "Trust, giving and fairness",
+    "status": "Status, rivalry and admiration",
+    "influence": "Embarrassment and social influence",
+    "story": "Stories, characters and imagination",
+    "meaning": "Memory, meaning and the sacred",
+    "wonder": "Beauty, nature and wonder",
+    "play": "Humor and play",
+}
+KINDS = {"game": "Games", "media": "Other media", "activity": "Activities"}
+
+
 def owners(row, metric):
     number = r"(0|[1-9][0-9]{0,2}(?:,[0-9]{3})*)"
     bounds = re.fullmatch(number + r" \.\. " + number, row["values"].get("owners") or "")
@@ -229,12 +258,13 @@ def check(root):
     def lever(row):
         add_unique(levers, lever_id(row["id"]))
         require(row["status"] in ("known", "hypothesised", "unknown"), "invalid cause status")
+        require(row["family"] in FAMILIES, "invalid family")
         require(row["sources"], "missing evidence")
 
     def work(row):
         require(re.fullmatch(r"work-[a-z0-9-]+", row["id"]), "invalid work ID")
         require(row["id"] not in works, f"duplicate {row['id']}")
-        require(row["kind"] in ("game", "media", "activity"), "invalid work kind")
+        require(row["kind"] in KINDS, "invalid work kind")
         works[row["id"]] = row["kind"]
 
     def redirect(row):
@@ -268,7 +298,7 @@ def check(root):
                 except ValueError as error:
                     raise ValueError(f"{path.name}:{number}: {error}") from error
 
-    validate("levers", "id name aliases mechanism status cause application sources", lever)
+    validate("levers", "id name aliases family mechanism status cause application sources", lever)
     require(levers, "empty lever catalog")
     validate("works", "id name kind", work)
     validate("redirects", "id target", redirect)

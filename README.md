@@ -81,7 +81,9 @@ independent reference comparison, exhaustive par search and transfer tests.
 The catalog checks require Python 3.
 Run `python3 icons.py` with `rsvg-convert` on PATH to rebuild the PNGs from `logo.svg`.
 
-See the [Common Human Levers catalog](catalog/) for design examples and sources.
+The [Common Human Levers index](catalog/index.md) maps the human responses a
+design can evoke to games, other media and activities, with sources. Software
+can [list and query it](catalog/README.md#list-and-query-the-map-with-software).
 The [game design manual](manual/index.md) lists design principles by chapter,
 each with a check to apply to a level or a game.
 See [LICENSE](LICENSE) for the MIT license.

@@ -3,15 +3,68 @@
 A lever is a specific human response a design can evoke. A drum loop is a
 stimulus. Wanting to move when accents disrupt a steady pulse is a lever.
 
-From the repository root, run `cat catalog/levers.jsonl` for all records.
-For a compact index, run `jq -r '[.id,.name] | @tsv' catalog/levers.jsonl`.
-Run `python3 catalog/check.py` to check the graph offline, or `./build` for
-the complete suite.
-
-See the [contributor guide](../CONTRIBUTING.md) for evidence rules, sampling
+Browse the map from [index.md](index.md), which lists the levers by family and
+the works by kind. Each lever, work and [source](sources.md) links to the others
+it is connected to. See the [contributor guide](../CONTRIBUTING.md) for evidence rules, sampling
 and an annotated group dance example. [After the dice are packed away](tabletop-session.md)
 traces how a long cooperative tabletop session can keep rewarding players
 after it ends.
+
+## List and query the map with software
+
+The JSONL files are the whole map. The pages are generated from them.
+Lever IDs run from CHL-0001 without a gap. Each is either a current lever in
+[levers.jsonl](levers.jsonl) or retired in [redirects.jsonl](redirects.jsonl), which
+names the lever it was merged into. Works have their own IDs. A link is identified by its
+work and lever, and a source by its URL.
+
+Without a clone, read any file here under
+`https://raw.githubusercontent.com/bddap-bot/jewel-beetle/main/catalog/`:
+
+| Path | Content |
+| --- | --- |
+| `levers.jsonl` | Every current lever |
+| `redirects.jsonl` | Every retired lever ID |
+| `works.jsonl` | Every work |
+| `edges.jsonl` | Every link between a work and a lever |
+| `samples.jsonl` | The rankings the works were selected from |
+| `levers/<lever ID>.md` | One lever with its sources and examples, or for a retired ID the lever it was merged into |
+| `works/<work ID>.md` | One work with the rankings that selected it and its levers |
+
+With a clone, search from the repository root with [jq](https://jqlang.org/):
+
+```sh
+# every current lever: ID, family and name
+jq -r '[.id, .family, .name] | @tsv' catalog/levers.jsonl
+
+# every ID ever assigned, with the current lever it stands for
+jq -r '[.id, .target // .id] | @tsv' catalog/levers.jsonl catalog/redirects.jsonl | sort
+
+# every work: ID, kind and name
+jq -r '[.id, .kind, .name] | @tsv' catalog/works.jsonl
+
+# every source
+jq -r '.source // .sources[]' catalog/levers.jsonl catalog/edges.jsonl | sort -u
+
+# the lever with exactly this name or alias, ignoring case
+jq -r --arg name "beat induction" 'select(any(.name, .aliases[]; ascii_downcase == ($name | ascii_downcase))) | .id' catalog/levers.jsonl
+
+# the works linked to a lever, and the levers linked to a work
+jq 'select(.lever == "CHL-0228")' catalog/edges.jsonl
+jq 'select(.work == "work-portal-2")' catalog/edges.jsonl
+
+# the levers and works that cite a source
+jq -r --arg url "https://en.wikipedia.org/wiki/Portal_2" 'select(.source == $url or any(.sources[]?; . == $url)) | .id // "\(.work) \(.lever)"' catalog/levers.jsonl catalog/edges.jsonl
+```
+
+`edges.jsonl` uses only current IDs, so look a retired ID up in `redirects.jsonl` first.
+
+Run `python3 catalog/check.py` to check the map offline. After changing a JSONL
+file, run `python3 catalog/index.py` and `python3 manual/index.py`, and commit the
+regenerated pages with the change. `catalog/index.py` deletes any other page in `levers/`
+and `works/`. It fails if a link on the pages is broken, or if one entry links to another
+that does not link back. `./build` runs the complete suite, and fails while the committed
+pages differ.
 
 ## Schema
 
@@ -21,7 +74,7 @@ Unicode normalization, case folding and whitespace normalization.
 
 | File | Fields and meaning |
 | --- | --- |
-| levers.jsonl | `id`, `name`, `aliases` (array of alternate names sharing the name namespace), `mechanism` (cue, response and limits), `cause`, `status`, `application` (a design proposal), `sources` (nonempty array of URLs). |
+| levers.jsonl | `id`, `name`, `aliases` (array of alternate names sharing the name namespace), `family` (the one family it is listed under, a key of `FAMILIES` in [check.py](check.py)), `mechanism` (cue, response and limits), `cause`, `status` (how well its evolutionary origin is established: known, hypothesised or unknown), `application` (a design proposal), `sources` (nonempty array of URLs). |
 | works.jsonl | `id` (work- followed by a lowercase slug), `name`, `kind` (game, media or activity). Distinguish namesakes by year or format. |
 | edges.jsonl | `work` and `lever` (unique pair of current IDs), `feature` (what the source shows the work does), `effect` (how that feature could evoke the response, an inference unless the source measured it), `source` (URL documenting the feature). |
 | redirects.jsonl | `id` (retired lever), `target` (current lever). |
