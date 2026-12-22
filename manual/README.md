@@ -13,9 +13,14 @@ its ID in lowercase, as in `index.md#gdp-0173`. After changing a principle, a
 source or the catalog, run `python3 manual/index.py` and commit the regenerated
 index with the change; `./build` fails while the committed one differs.
 
-Search from the repository root with [jq](https://jqlang.org/):
+Search from the repository root with [jq](https://jqlang.org/). For a design
+problem, read through all the names first: a word search misses a principle
+that says the same thing in other words.
 
 ```sh
+# every principle by ID, chapter and name
+jq -r '"\(.id) \(.chapter) \(.name)"' manual/principles.jsonl
+
 # a chapter's principles by ID and name (chapter keys are under Schema)
 jq -r 'select(.chapter == "feel") | "\(.id) \(.name)"' manual/principles.jsonl
 
