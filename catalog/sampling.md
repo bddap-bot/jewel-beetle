@@ -82,6 +82,12 @@ both source IDs. Leave ambiguous matches separate with a note for review.
 
 ## Human activities
 
+Two surveys supply separate rounds. The day reconstruction covers mainly
+everyday obligations. The phone survey adds arts, hobbies, gardening, music,
+spectator sport and games.
+
+### Day reconstruction survey
+
 Rank the **Activities** rows of [Mean affect by situation (2004), Table 1, p. 1777](https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3)
 within the following four groups. Row numbers count from one under Activities,
 stopping before Interaction partners. Keep combined survey responses intact.
@@ -101,6 +107,41 @@ rows per group. These are reconstructed workdays of 909 employed women.
 Participation includes obligations, and affect rates the experience during
 an episode. Neither measures voluntary preference in the general population.
 
+### Phone survey of momentary happiness
+
+Rank the numbered rows of [Back to Edgeworth? (2025), Table 1, p. 43](https://cep.lse.ac.uk/pubs/download/dp1932.pdf#page=44)
+within the following five groups. The Mappiness app asked people in the UK
+at random moments how happy they felt and to tick everything they were
+doing. Leave out the residual rows 41 (something else) and 42 (other). Keep
+combined survey responses intact.
+
+| Group | Rows and activities |
+| --- | --- |
+| Work, chores and care | 1 waiting, 2 commuting/travelling, 3 working/studying, 4 meeting/seminar/class, 5 cooking, 6 housework/chores/DIY, 7 shopping/errands, 8 admin/finances, 9 childcare/playing with children, 11 care or help for adults |
+| Rest, food and body | 12 sleeping/resting/relaxing, 13 sick in bed, 14 meditating/religious activities, 15 washing/dressing/grooming, 17 intimacy, 18 eating/snacking, 19 tea or coffee, 20 alcohol, 21 smoking |
+| Media, reading and chatting | 16 talking/chatting/socialising, 22 texting/email/social media, 23 browsing the Internet, 24 TV/film, 25 music, 26 speech or podcast, 27 reading |
+| Sport, outdoors and animals | 10 pet care/playing with pets, 30 match/sporting event, 31 walking/hiking, 32 sports/running/exercise, 33 gardening/allotment, 34 birdwatching/nature watching, 36 hunting/fishing |
+| Arts, hobbies and games | 28 theatre/dance/concert, 29 exhibition/museum/library, 35 computer or phone games, 37 other games/puzzles, 38 gambling/betting, 39 hobbies/arts/crafts, 40 singing/performing |
+
+The groups were drawn from the activity names alone, without the results.
+Each has at least seven rows, one more than two lists of three can select,
+so every group leaves something out.
+
+Use **Response Share** for popularity and the **Happy (0-100) coefficient**
+for rating. The share is the percentage of answered prompts at which people
+ticked the activity. It favours long and frequent activities over those many
+people do now and then. The coefficient estimates how much happier the same
+person feels during the activity, holding constant their other activities,
+company, place, weather and time. Sort each printed column descending,
+breaking ties by ascending row number. Copy the coefficients without their
+significance stars. Record every row in the group.
+
+Reuse an activity's catalog work when a row's label names that activity,
+even beside others (cooking and preparing food is preparing food). Give any
+other selected row its own work.
+
+### Supplement
+
 If cooperative tabletop role-play is absent from the union, add it once as
 a **supplement** with a public rules source, date and rationale (shared play
 and rewards after the session). Describe it under the round below, with no
@@ -111,8 +152,8 @@ role-play.
 
 1. Use signed-out, freely readable pages with no key or payment. For each
    category make two records, even when both fail. Full rounds have 36 Steam,
-   24 media and 8 activity records; a round may cover one section, such
-   as the 8 film records. Save the round, UTC retrieval timestamp, category,
+   24 media and either 8 (day reconstruction) or 10 (phone survey) activity
+   records; a round may cover one section, such as the 8 film records. Save the round, UTC retrieval timestamp, category,
    metric, N, exact public URLs including pagination, active sort, filters,
    locale, tie rule and source warnings. Keep the survey publication year
    separate from the retrieval date.
