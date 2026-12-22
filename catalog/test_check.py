@@ -309,6 +309,16 @@ class CatalogTest(unittest.TestCase):
                   for section in guide.split("| Group | Rows and activities |")[1:]]
         self.assertEqual(tables, [survey["groups"] for survey in SURVEYS.values()])
 
+    def test_tabletop_trace_covers_links(self):
+        root = Path(__file__).parent
+        trace = (root / "tabletop-session.md").read_text(encoding="utf-8")
+        work = "work-cooperative-tabletop-role-play"
+        self.assertEqual(set(re.findall(r"work-[a-z0-9-]+", trace)), {work})
+        edges = map(json.loads, (root / "edges.jsonl").read_text(encoding="utf-8").splitlines())
+        self.assertEqual(set(re.findall(r"CHL-[0-9]{4,}", trace)),
+                         {edge["lever"] for edge in edges
+                          if edge["work"] == work})
+
     def test_unlinked_works(self):
         self.tables["works"].append(dict(self.work, id="work-unsampled", name="Unsampled"))
         self.assertTrue(self.run_check().endswith("edges=1 redirects=1 samples=2 selected=1 unlinked=1"))

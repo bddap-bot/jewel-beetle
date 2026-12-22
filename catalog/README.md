@@ -9,7 +9,9 @@ Run `python3 catalog/check.py` to check the graph offline, or `./build` for
 the complete suite.
 
 See the [contributor guide](../CONTRIBUTING.md) for evidence rules, sampling
-and an annotated group dance example.
+and an annotated group dance example. [After the dice are packed away](tabletop-session.md)
+traces how a long cooperative tabletop session can keep rewarding players
+after it ends.
 
 ## Schema
 

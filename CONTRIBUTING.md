@@ -75,7 +75,8 @@ explain how that feature could evoke the response; it is an inference unless
 the source measured the response. The evidence for the response itself
 belongs in the lever. Combine features for the same work and lever in one
 link. The checker's `unlinked` count gives the number of works still
-lacking a link.
+lacking a link. Links of `work-cooperative-tabletop-role-play` also go on
+[its page](catalog/tabletop-session.md), which a test holds to the same levers.
 
 ## Check each change
 
