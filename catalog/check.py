@@ -90,6 +90,7 @@ def owners(row, metric):
 
 def survey(row, metric):
     column, limit = {"popularity": ("proportion", 1), "rating": ("positive_affect", 6)}[metric]
+    require(re.fullmatch(r"drm-2004:([1-9]|1[0-6])", row["id"]), f"no survey row {row['id']}")
     value, number = row["values"].get(column) or "", int(row["id"].split(":")[1])
     require(re.fullmatch(r"[0-9]\.[0-9]{2}", value) and float(value) <= limit,
             f"invalid {column} for {row['id']}")

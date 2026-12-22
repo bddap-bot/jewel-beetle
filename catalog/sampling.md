@@ -223,10 +223,10 @@ catalog work of that source's kind.
   [Dungeons & Dragons Basic Rules introduction](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/introduction),
   read signed out on 22 December 2026. It describes shared play: the players’
   characters must cooperate to succeed, an adventure has a beginning, middle
-  and end and can take dozens of sessions, and many groups meet every week or
-  so for months or years. The sample includes it to examine rewards that may
-  outlast a session, such as closure, friendship and shared memories. That
-  such rewards follow is our hypothesis, not a claim made by the rules.
+  and end and can take dozens of sessions, and many players meet friends every
+  week or so for months or years. The sample includes it to examine rewards
+  such as closure, friendship and shared memories. That these outlast a
+  session is our hypothesis; the rules do not claim it.
 
 List each selection in a round, one line per work, list and rank (here
 `steam-1`; the media sample is `media-1` and `media-2`, and the ranked

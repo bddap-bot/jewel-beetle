@@ -209,15 +209,18 @@ class CatalogTest(unittest.TestCase):
                 self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=1"))
         for metric, values in [
             ("popularity", [(3, "0.90"), (2, "1.00")]), ("popularity", [(3, "0.90"), (2, "0.90")]),
+            ("popularity", [(3, "1.00"), (10, "0.90"), (2, "0.90")]), ("popularity", [(17, "1.00"), (2, "0.90")]),
             ("popularity", [(2, "0.90"), (3, "0.90")]), ("popularity", [(3, "1.01"), (2, "0.80")]),
             ("rating", [(3, "6.01"), (2, "5.00")]), ("popularity", [(3, "0.901"), (2, "0.80")]),
-            ("rating", [(3, "10.90"), (2, "5.00")]), ("popularity", [(3, "0080"), (2, "0.70")]),
+            ("rating", [(3, "10.90"), (2, "5.00")]), ("popularity", [(3, "0001"), (2, "0.80")]),
             ("popularity", [(3, ".90"), (2, "0.80")]), ("popularity", [(3, None), (2, "0.80")]),
         ]:
             self.survey(metric, values)
             with self.subTest(metric=metric, values=values), self.assertRaises(ValueError):
                 self.run_check()
         for change in [lambda rows: rows[0].update(position=4),
+                       lambda rows: [row.update(id=f"steam:{row['position']}", work=row["work"] and "work-test")
+                                     for row in rows],
                        lambda rows: rows[0].update(values=dict(positive_affect="1.00")),
                        lambda rows: self.tables["works"][-1].update(kind="media")]:
             self.survey("popularity", [(3, "1.00"), (2, "0.90")])
