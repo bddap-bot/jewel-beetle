@@ -34,7 +34,12 @@ def references(value, key, known):
     return seen
 
 
-def check(root, levers_path):
+def naming(name):
+    return re.compile(rf"(?<!\w){re.escape(catalog.normalized(name))}(?!\w)")
+
+
+def check(root, catalog_root):
+    works, games, evoked, linked = set(), {}, {}, set()
     levers, sources, titles, urls, ranks = set(), set(), set(), set(), []
     principles, names, cited, used = set(), set(), set(), set()
     per_chapter, per_evidence = dict.fromkeys(CHAPTERS, 0), dict.fromkeys(EVIDENCE, 0)
@@ -42,6 +47,17 @@ def check(root, levers_path):
     def lever(row):
         catalog.require(isinstance(row, dict), "expected object")
         levers.add(catalog.lever_id(catalog.text(row.get("id"), "id")))
+
+    def work(row):
+        catalog.fields(row, "id name kind")
+        catalog.add_unique(works, catalog.text(row["id"], "id"))
+        if row["kind"] == "game":
+            games[row["id"]] = naming(catalog.text(row["name"], "name"))
+
+    def edge(row):
+        catalog.require(isinstance(row, dict), "expected object")
+        evoked.setdefault(catalog.text(row.get("work"), "work"), set()).add(
+            catalog.text(row.get("lever"), "lever"))
 
     def source(row):
         catalog.fields(row, "id title type author year url access authority quality rank")
@@ -59,7 +75,7 @@ def check(root, levers_path):
         ranks.append(catalog.count(row["rank"], "rank"))
 
     def principle(row):
-        catalog.fields(row, "id name statement sources levers example fails chapter evidence")
+        catalog.fields(row, "id name statement sources levers works example fails chapter evidence")
         for key in ("id", "name", "statement", "example", "fails"):
             catalog.text(row[key], key)
         catalog.require(re.fullmatch(r"GDP-(?!0000$)[0-9]{4}", row["id"]), "invalid principle ID")
@@ -67,20 +83,33 @@ def check(root, levers_path):
         catalog.add_unique(names, catalog.normalized(row["name"]))
         catalog.require(row["sources"], "principle without sources")
         cited.update(references(row["sources"], "source", sources))
-        used.update(references(row["levers"], "lever", levers))
+        named = references(row["levers"], "lever", levers)
+        used.update(named)
+        listed = references(row["works"], "work", works)
+        linked.update(listed)
+        for item in row["works"]:
+            catalog.require(named & evoked.get(item, set()),
+                            f"{item} has no edge to any lever of {row['id']}")
+        example = catalog.normalized(row["example"])
+        for item, name in games.items():
+            catalog.require(item in listed or not name.search(example),
+                            f"example of {row['id']} names {item}, missing from works")
         catalog.require(row["chapter"] in CHAPTERS, f"invalid chapter {row['chapter']!r}")
         catalog.require(row["evidence"] in EVIDENCE, f"invalid evidence {row['evidence']!r}")
         per_chapter[row["chapter"]] += 1
         per_evidence[row["evidence"]] += 1
 
-    validate(levers_path, lever)
+    validate(catalog_root / "levers.jsonl", lever)
+    validate(catalog_root / "works.jsonl", work)
+    validate(catalog_root / "edges.jsonl", edge)
     validate(root / "sources.jsonl", source)
     catalog.require(ranks == list(range(1, len(ranks) + 1)),
                     "sources must be listed by rank 1, 2, 3, ...")
     validate(root / "principles.jsonl", principle)
     catalog.require(principles, "no principles")
     return "\n".join([
-        f"sources={len(sources)} principles={len(principles)} cited={len(cited)} levers={len(used)}",
+        f"sources={len(sources)} principles={len(principles)} cited={len(cited)} "
+        f"levers={len(used)} works={len(linked)}",
         "chapter " + " ".join(f"{key}={value}" for key, value in per_chapter.items()),
         "evidence " + " ".join(f"{key}={value}" for key, value in per_evidence.items()),
     ])
@@ -89,6 +118,6 @@ def check(root, levers_path):
 if __name__ == "__main__":
     here = Path(__file__).parent
     try:
-        print(check(here, here.parent / "catalog" / "levers.jsonl"))
+        print(check(here, here.parent / "catalog"))
     except (ValueError, OSError) as error:
         raise SystemExit(f"Manual error: {error}")

@@ -3,13 +3,15 @@
 A map of where tested game-design knowledge lives, and principles distilled
 from it. Each principle names the levers it works through: entries in the
 [lever catalog](../catalog/README.md), each a specific human response a
-design can evoke, identified by a `CHL-NNNN` ID.
+design can evoke, identified by a `CHL-NNNN` ID. It also names the works in
+the catalog that evoke those levers, by their `work-` IDs.
 
 From the repository root, list the sources in rank order with
 `jq -c '{rank,id,title}' manual/sources.jsonl` and the principles with
 `jq -c '{id,name}' manual/principles.jsonl`. Run `python3 manual/check.py`
-to check both files offline and print the principle counts per chapter and
-per evidence grade, or `./build` for the complete suite.
+to check both files and their links to the catalog offline and print the
+principle counts per chapter and per evidence grade, or `./build` for the
+complete suite.
 
 ## Schema
 
@@ -19,7 +21,7 @@ nonblank.
 | File | Fields and meaning |
 | --- | --- |
 | sources.jsonl | `id` (src- followed by a lowercase slug), `title` (unique), `type` (book, talk, postmortem, essay, blog, paper, framework, patterns, video, course, thesis, community, commentary or wiki), `author`, `year` (integer, first publication; for a blog or channel the year it began), `url` (unique), `access`, `authority` (what it is authoritative on), `quality` (how tested and transferable its knowledge is, and its weaknesses), `rank` (integer). |
-| principles.jsonl | `id` (GDP-NNNN), `name` (unique), `statement`, `sources` (nonempty array of source IDs), `levers` (array of lever IDs present in the catalog, empty where none fits; a merged lever's retired ID fails the check until the principle names the survivor), `example` (a concrete game showing the principle), `fails` (when following it goes wrong), `chapter`, `evidence`. |
+| principles.jsonl | `id` (GDP-NNNN), `name` (unique), `statement`, `sources` (nonempty array of source IDs), `levers` (array of lever IDs present in the catalog, empty where none fits; a merged lever's retired ID fails the check until the principle names the survivor), `works` (array of work IDs in the catalog, empty where none fits; each has an edge in `catalog/edges.jsonl` to at least one of the principle's levers), `example` (a concrete game showing the principle), `fails` (when following it goes wrong), `chapter`, `evidence`. |
 
 `chapter` places a principle in one chapter, in reading order:
 `difficulty-learning`, `motivation`, `teaching`, `decisions-systems`, `feel`,
@@ -30,6 +32,12 @@ nonblank.
 measured study or experiment), `postmortems` (consistent reports across
 several shipped games or teams) or `account` (one designer's or team's
 account).
+
+When an `example` contains the full `name` of a game in
+`catalog/works.jsonl` as whole words, ignoring case, `works` must list that
+game; look for games named another way by hand. If the game has no edge to a
+lever the principle works through, choose another example rather than a
+lever that does not fit.
 
 `access` is `free` (read or watch at no cost), `talk-video` (a recorded
 talk, free to watch), `paper` (an academic paper at its publisher, which may

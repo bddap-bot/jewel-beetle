@@ -14,22 +14,32 @@ class ManualTest(unittest.TestCase):
         self.other = dict(self.source, id="src-other", title="Other", url="https://example.org/b",
                           type="talk", access="talk-video", rank=2)
         self.principle = dict(id="GDP-0001", name="First", statement="Do it",
-                              sources=["src-test-book"], levers=["CHL-0001"],
+                              sources=["src-test-book"], levers=["CHL-0001"], works=["work-chess"],
                               example="Some game", fails="When not",
                               chapter="feel", evidence="study")
         self.levers = [dict(id="CHL-0001"), dict(id="CHL-0002")]
+        self.works = [dict(id="work-chess", name="Chess", kind="game"),
+                      dict(id="work-half-life-2", name="Half-Life 2", kind="game"),
+                      dict(id="work-working", name="Working", kind="activity")]
+        self.edges = [dict(work="work-chess", lever="CHL-0001"),
+                      dict(work="work-half-life-2", lever="CHL-0002"),
+                      dict(work="work-working", lever="CHL-0001")]
         self.tables = dict(sources=[self.source, self.other], principles=[self.principle])
+
+    def write_tables(self, root):
+        for table, rows in [*self.tables.items(), ("levers", self.levers),
+                            ("works", self.works), ("edges", self.edges)]:
+            (root / (table + ".jsonl")).write_text(
+                "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
 
     def run_check(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
-            for table, rows in [*self.tables.items(), ("levers", self.levers)]:
-                (root / (table + ".jsonl")).write_text(
-                    "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
-            return check(root, root / "levers.jsonl")
+            self.write_tables(root)
+            return check(root, root)
 
-    def summary(self, levers=1):
-        return (f"sources=2 principles=1 cited=1 levers={levers}\n"
+    def summary(self, levers=1, works=1):
+        return (f"sources=2 principles=1 cited=1 levers={levers} works={works}\n"
                 "chapter difficulty-learning=0 motivation=0 teaching=0 decisions-systems=0 "
                 "feel=1 exploration-puzzles=0 level-design=0 narrative-fiction=0 "
                 "social-multiplayer=0 process=0\n"
@@ -77,7 +87,8 @@ class ManualTest(unittest.TestCase):
                     rows.pop()
 
     def test_dangling_references(self):
-        for key, value in [("sources", ["src-missing"]), ("levers", ["CHL-0003"])]:
+        for key, value in [("sources", ["src-missing"]), ("levers", ["CHL-0003"]),
+                           ("works", ["work-missing"])]:
             with self.subTest(key=key), self.assertRaisesRegex(
                     ValueError, rf"principles\.jsonl:1: dangling"):
                 original = self.principle[key]
@@ -99,7 +110,8 @@ class ManualTest(unittest.TestCase):
             (self.principle, "sources", ["src-test-book", "src-test-book"]),
             (self.principle, "levers", ["CHL-0001", "CHL-0001"]),
             (self.principle, "levers", ["chl-0001"]), (self.principle, "fails", ""),
-            (self.principle, "example", None),
+            (self.principle, "example", None), (self.principle, "works", "work-chess"),
+            (self.principle, "works", ["work-chess", "work-chess"]),
         ]:
             with self.subTest(key=key, value=value), self.assertRaises(ValueError):
                 original = row[key]
@@ -146,17 +158,16 @@ class ManualTest(unittest.TestCase):
     def test_malformed_lines_name_their_file(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
-            for table, rows in [*self.tables.items(), ("levers", self.levers)]:
-                (root / (table + ".jsonl")).write_text(
-                    "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+            self.write_tables(root)
             for name, line in [("sources", '{"id": 1, "id": 2}'), ("principles", "{"),
-                               ("levers", '{"name": "No ID"}')]:
+                               ("levers", '{"name": "No ID"}'), ("works", '{"id": "work-go"}'),
+                               ("edges", '{"work": "work-chess"}')]:
                 path = root / (name + ".jsonl")
                 original = path.read_text(encoding="utf-8")
                 path.write_text(original + line + "\n", encoding="utf-8")
                 with self.subTest(name=name), self.assertRaisesRegex(ValueError, rf"^{name}\.jsonl:[0-9]+: "):
                     try:
-                        check(root, root / "levers.jsonl")
+                        check(root, root)
                     finally:
                         path.write_text(original, encoding="utf-8")
 
@@ -170,8 +181,65 @@ class ManualTest(unittest.TestCase):
                     del row["extra"]
 
     def test_empty_lever_list_allowed(self):
-        self.principle["levers"] = []
-        self.assertEqual(self.run_check(), self.summary(levers=0))
+        self.principle.update(levers=[], works=[])
+        self.assertEqual(self.run_check(), self.summary(levers=0, works=0))
+
+    def test_listed_work_needs_an_edge_to_a_lever(self):
+        self.works.append(dict(id="work-go", name="Go", kind="game"))
+        for levers, works, unlinked in [
+            (["CHL-0002"], ["work-chess"], "work-chess"), ([], ["work-chess"], "work-chess"),
+            (["CHL-0001"], ["work-chess", "work-half-life-2"], "work-half-life-2"),
+            (["CHL-0001"], ["work-half-life-2", "work-chess"], "work-half-life-2"),
+            (["CHL-0001"], ["work-go"], "work-go"),
+        ]:
+            self.principle.update(levers=levers, works=works)
+            with self.subTest(levers=levers, works=works), self.assertRaisesRegex(
+                    ValueError, rf"principles\.jsonl:1: {unlinked} has no edge to any lever of GDP-0001"):
+                self.run_check()
+        self.principle.update(levers=["CHL-0001", "CHL-0002"], works=["work-chess", "work-half-life-2"])
+        self.assertEqual(self.run_check(), self.summary(levers=2, works=2))
+
+    def test_any_edge_of_a_work_can_link_it(self):
+        self.edges.append(dict(work="work-chess", lever="CHL-0002"))
+        for lever in ("CHL-0001", "CHL-0002"):
+            self.principle["levers"] = [lever]
+            with self.subTest(lever=lever):
+                self.assertEqual(self.run_check(), self.summary())
+
+    def test_each_principle_lists_its_own_works(self):
+        self.tables["principles"] += [
+            dict(self.principle, id="GDP-0002", name="Second"),
+            dict(self.principle, id="GDP-0003", name="Third", levers=["CHL-0002"],
+                 works=["work-half-life-2"]),
+            dict(self.principle, id="GDP-0004", name="Fourth", works=[])]
+        self.assertIn(" levers=2 works=2\n", self.run_check())
+        self.tables["principles"][-1]["example"] = "Chess"
+        with self.assertRaisesRegex(ValueError, "jsonl:4: example of GDP-0004 names work-chess"):
+            self.run_check()
+
+    def test_punctuated_name_matches_literally(self):
+        self.works.append(dict(id="work-mr-go", name="Mr. Go!", kind="game"))
+        self.principle.update(works=[], example="In MrX Go! you win")
+        self.assertEqual(self.run_check(), self.summary(works=0))
+        self.principle["example"] = "In Mr. Go! you win"
+        with self.assertRaisesRegex(ValueError, "names work-mr-go"):
+            self.run_check()
+
+    def test_game_named_in_example_must_be_listed(self):
+        for example in ("Half-Life 2 alternates", "Moments in HALF-LIFE  2: Episode One", "(half-life 2)"):
+            self.principle.update(example=example, levers=["CHL-0001", "CHL-0002"], works=["work-chess"])
+            with self.subTest(example=example), self.assertRaisesRegex(
+                    ValueError, r"example of GDP-0001 names work-half-life-2, missing from works"):
+                self.run_check()
+            self.principle["works"] = ["work-chess", "work-half-life-2"]
+            self.assertEqual(self.run_check(), self.summary(levers=2, works=2))
+
+    def test_other_names_in_example_need_no_link(self):
+        self.principle.update(works=[], statement="Not Chess", fails="In Chess")
+        for example in ("Half-Life starts slowly", "Half-Life 20", "XHalf-Life 2", "Working together"):
+            self.principle["example"] = example
+            with self.subTest(example=example):
+                self.assertEqual(self.run_check(), self.summary(works=0))
 
 
 if __name__ == "__main__":
