@@ -82,9 +82,11 @@ both source IDs. Leave ambiguous matches separate with a note for review.
 
 ## Human activities
 
-Two surveys supply separate rounds. The day reconstruction covers mainly
-everyday obligations. The phone survey adds arts, hobbies, gardening, music,
-spectator sport and games.
+Two surveys supply separate rounds. In the first, people reconstructed the
+previous day episode by episode, under 16 broad activities. In the second, a
+smartphone app asked people at random moments what they were doing, from a
+list of 40 that includes arts, hobbies, gardening, music, spectator sport
+and games.
 
 ### Day reconstruction survey
 
@@ -107,13 +109,13 @@ rows per group. These are reconstructed workdays of 909 employed women.
 Participation includes obligations, and affect rates the experience during
 an episode. Neither measures voluntary preference in the general population.
 
-### Phone survey of momentary happiness
+### Smartphone app survey
 
-Rank the numbered rows of [Back to Edgeworth? (2025), Table 1, p. 43](https://cep.lse.ac.uk/pubs/download/dp1932.pdf#page=44)
+Rank the numbered rows of [Back to Edgeworth? (discussion paper 1932, revised November 2025), Table 1, p. 43](https://cep.lse.ac.uk/pubs/download/dp1932.pdf#page=44)
 within the following five groups. The Mappiness app asked people in the UK
-at random moments how happy they felt and to tick everything they were
-doing. Leave out the residual rows 41 (something else) and 42 (other). Keep
-combined survey responses intact.
+how happy they felt and to tick everything they were doing. The answers date
+from 2010 to 2016. Leave out the residual rows 41 (something else) and
+42 (other). Keep combined survey responses intact.
 
 | Group | Rows and activities |
 | --- | --- |
@@ -123,22 +125,23 @@ combined survey responses intact.
 | Sport, outdoors and animals | 10 pet care/playing with pets, 30 match/sporting event, 31 walking/hiking, 32 sports/running/exercise, 33 gardening/allotment, 34 birdwatching/nature watching, 36 hunting/fishing |
 | Arts, hobbies and games | 28 theatre/dance/concert, 29 exhibition/museum/library, 35 computer or phone games, 37 other games/puzzles, 38 gambling/betting, 39 hobbies/arts/crafts, 40 singing/performing |
 
-The groups were drawn from the activity names alone, without the results.
-Each has at least seven rows, one more than two lists of three can select,
-so every group leaves something out.
+The groups follow the activity names, not the results. Each has at least
+seven rows, while two top-three lists select at most six.
 
 Use **Response Share** for popularity and the **Happy (0-100) coefficient**
 for rating. The share is the percentage of answered prompts at which people
 ticked the activity. It favours long and frequent activities over those many
-people do now and then. The coefficient estimates how much happier the same
-person feels during the activity, holding constant their other activities,
-company, place, weather and time. Sort each printed column descending,
-breaking ties by ascending row number. Copy the coefficients without their
-significance stars. Record every row in the group.
+people do now and then. The coefficient estimates the difference in happiness,
+on a 0–100 scale, between moments when the same person is and is not doing
+the activity. A negative value means less happy. It holds constant their
+other activities, company, place, weather and time. Sort each printed column
+descending, breaking ties by ascending row number. Copy the coefficients
+without their significance stars. Record every row in the group.
 
-Reuse an activity's catalog work when a row's label names that activity,
-even beside others (cooking and preparing food is preparing food). Give any
-other selected row its own work.
+Reuse a catalog work when a row's label names the same activity in other
+words or adds a minor variant (cooking and preparing food is preparing food).
+Give a selected row its own work when its label adds something experienced
+differently, such as competitive sport beside exercise or film beside TV.
 
 ### Supplement
 
@@ -152,9 +155,9 @@ role-play.
 
 1. Use signed-out, freely readable pages with no key or payment. For each
    category make two records, even when both fail. Full rounds have 36 Steam,
-   24 media and either 8 (day reconstruction) or 10 (phone survey) activity
-   records; a round may cover one section, such as the 8 film records. Save the round, UTC retrieval timestamp, category,
-   metric, N, exact public URLs including pagination, active sort, filters,
+   24 media and 8 (day reconstruction) or 10 (app survey) activity records;
+   a round may cover one section, such as the 8 film records. Save the
+   round, UTC retrieval timestamp, category, metric, N, exact public URLs including pagination, active sort, filters,
    locale, tie rule and source warnings. Keep the survey publication year
    separate from the retrieval date.
 2. For source-ordered charts start at the first result, skip ads and retain
@@ -269,11 +272,11 @@ catalog work of that source's kind.
   such as closure, friendship and shared memories. That these outlast a
   session is our hypothesis; the rules do not claim it.
 
-* **activities-2** (retrieved 22 December 2026): all 10 phone survey lists
+* **activities-2** (retrieved 22 December 2026): all 10 app survey lists
   complete, 30 selections covering 26 of the 40 named activities. Of these,
-  13 are new to the catalog, including gardening, listening to music,
-  singing or performing, hobbies, arts and crafts, and games. The other 13
-  reuse the works of activities-1. The activity sample is the union of both
+  15 are new to the catalog, including gardening, listening to music,
+  singing or performing, hobbies/arts/crafts, sport and games. The other 11
+  reuse works from activities-1. The activity sample is the union of both
   rounds and the supplement. Coverage gaps:
   * Watching a match ranks fourth by popularity in Sport, outdoors and
     animals, and reading fourth by rating in Media, reading and chatting, so
@@ -281,10 +284,12 @@ catalog work of that source's kind.
   * Media, reading and chatting contributes only three works, because the
     same three top both lists: watching TV or film, socialising and music.
   * Other games or puzzles and singing or performing both show 0.40%. Row
-    number alone puts the first third by popularity; the second is selected
-    by rating.
+    number breaks the tie, so games or puzzles takes third place by
+    popularity. Singing or performing is selected by rating.
   * Labels combine activities. Hobbies, arts and crafts is one row, and so
-    is theatre, dance and concert. Sleeping counts with resting and relaxing.
+    is theatre, dance and concert. Sleeping/resting/relaxing maps to the
+    catalog's relaxing, not napping. Working includes studying, and housework
+    includes DIY.
   * The people who answered are app users in the UK who volunteered from
     2010 to 2016, 33 years old on average, and answered while awake. The
     coefficients describe happiness at the time, not a lasting benefit.

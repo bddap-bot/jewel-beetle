@@ -206,9 +206,9 @@ class CatalogTest(unittest.TestCase):
     def test_survey_order(self):
         drm, app = "drm-2004", "mappiness-2025"
         for source, metric, values in [
-            (drm, "popularity", [(3, "1.00"), (2, "0.90"), (10, "0.90")]),
-            (drm, "rating", [(3, "6.00"), (2, "5.25")]),
-            (app, "popularity", [(42, "10.00%"), (3, "9.00%"), (10, "9.00%")]),
+            (drm, "popularity", [(3, "1.00"), (2, "0.90"), (16, "0.90")]),
+            (drm, "rating", [(3, "6.00"), (2, "0.25")]),
+            (app, "popularity", [(40, "10.00%"), (3, "9.00%"), (10, "9.00%")]),
             (app, "rating", [(3, "12.66"), (2, "0.30"), (1, "-1.61"), (4, "-18.36")]),
         ]:
             self.survey(source, metric, values)
@@ -221,11 +221,14 @@ class CatalogTest(unittest.TestCase):
             (drm, "rating", [(3, "6.01"), (2, "5.00")]), (drm, "popularity", [(3, "0.901"), (2, "0.80")]),
             (drm, "rating", [(3, "10.90"), (2, "5.00")]), (drm, "popularity", [(3, "0001"), (2, "0.80")]),
             (drm, "popularity", [(3, ".90"), (2, "0.80")]), (drm, "popularity", [(3, None), (2, "0.80")]),
-            (app, "popularity", [(3, "9.00%"), (2, "10.00%")]), (app, "popularity", [(43, "2.00%"), (2, "1.00%")]),
+            (drm, "rating", [(3, "5.001"), (2, "5.00")]), (drm, "rating", [(3, "5x00"), (2, "5.00")]),
+            (app, "popularity", [(3, "9.00%"), (2, "10.00%")]), (app, "popularity", [(41, "2.00%"), (2, "1.00%")]),
             (app, "popularity", [(3, "2.00"), (2, "1.00")]), (app, "popularity", [(3, "100.01%"), (2, "1.00%")]),
             (app, "popularity", [(3, "2.00%"), (2, "-1.00%")]), (app, "popularity", [(3, "02.00%"), (2, "1.00%")]),
+            (app, "popularity", [(3, "2.001%"), (2, "1.00%")]), (app, "popularity", [(3, "2x00%"), (2, "1.00%")]),
             (app, "rating", [(3, "-2.00"), (2, "-1.00")]), (app, "rating", [(3, "2.00***"), (2, "1.00")]),
-            (app, "rating", [(3, "100.01"), (2, "1.00")]), (app, "rating", [(3, "1.00"), (2, "-100.01")]),
+            (app, "rating", [(3, "100.01"), (2, "1.00")]), (app, "rating", [(3, "02.00"), (2, "1.00")]),
+            (app, "rating", [(3, "2.001"), (2, "1.00")]), (app, "rating", [(3, "2x00"), (2, "1.00")]),
         ]:
             self.survey(source, metric, values)
             with self.subTest(source=source, metric=metric, values=values), self.assertRaises(ValueError):

@@ -138,6 +138,7 @@
 {"id":"work-socializing","name":"Socializing","kind":"activity"}
 {"id":"work-sousou-no-frieren-tv-2023","name":"Sousou no Frieren (TV, 2023)","kind":"media"}
 {"id":"work-spider-man-brand-new-day-2026-film","name":"Spider-Man: Brand New Day (2026 film)","kind":"media"}
+{"id":"work-sports-running-exercise","name":"Playing sport, running or exercising","kind":"activity"}
 {"id":"work-spy-x-family-manga-2019","name":"Spy x Family (Manga, 2019)","kind":"media"}
 {"id":"work-steins-gate-tv-2011","name":"Steins;Gate (TV, 2011)","kind":"media"}
 {"id":"work-team-fortress-2","name":"Team Fortress 2","kind":"game"}
@@ -166,6 +167,7 @@
 {"id":"work-war-thunder","name":"War Thunder","kind":"game"}
 {"id":"work-warframe","name":"Warframe","kind":"game"}
 {"id":"work-watching-tv","name":"Watching TV","kind":"activity"}
+{"id":"work-watching-tv-film","name":"Watching TV or film","kind":"activity"}
 {"id":"work-we-have-the-facts-and-we-re-shouting-yes-2026-film","name":"We have the facts and we're shouting yes. (2026 film)","kind":"media"}
 {"id":"work-working","name":"Working","kind":"activity"}
 {"id":"work-yamantaka-2026-film","name":"YAMANTAKA (2026 film)","kind":"media"}

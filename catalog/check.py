@@ -88,26 +88,27 @@ def owners(row, metric):
     return (-low, -high, int(row["id"].split(":")[1])), low
 
 
-# Table rows, then each metric's column, printed form and range.
+# Ranked rows, then each metric's column and printed form.
 SURVEYS = {
-    "drm-2004": (16, {"popularity": ("proportion", r"[0-9]\.[0-9]{2}", 0, 1),
-                      "rating": ("positive_affect", r"[0-9]\.[0-9]{2}", 0, 6)}),
-    "mappiness-2025": (42, {
-        "popularity": ("response_share", r"(?:0|[1-9][0-9]{0,2})\.[0-9]{2}%", 0, 100),
-        "rating": ("happiness_coefficient", r"-?(?:0|[1-9][0-9]{0,2})\.[0-9]{2}", -100, 100)}),
+    "drm-2004": (16, {"popularity": ("proportion", r"0\.[0-9]{2}|1\.00"),
+                      "rating": ("positive_affect", r"[0-5]\.[0-9]{2}|6\.00")}),
+    "mappiness-2025": (40, {
+        "popularity": ("response_share", r"(?:0|[1-9][0-9]?)\.[0-9]{2}%"),
+        "rating": ("happiness_coefficient", r"-?(?:0|[1-9][0-9]?)\.[0-9]{2}")}),
 }
 
 
 def survey(row, metric):
-    prefix, _, number = row["id"].partition(":")
-    size, columns = SURVEYS.get(prefix, (0, {}))
-    require(int(number) <= size, f"no survey row {row['id']}")
-    column, form, low, high = columns[metric]
+    prefix, _, key = row["id"].partition(":")
+    require(prefix in SURVEYS, f"no survey for {row['id']}")
+    size, columns = SURVEYS[prefix]
+    number = int(key)
+    require(number <= size, f"no survey row {row['id']}")
+    column, form = columns[metric]
     value = row["values"].get(column) or ""
-    require(re.fullmatch(form, value) and low <= float(value.rstrip("%")) <= high,
-            f"invalid {column} for {row['id']}")
-    require(row["position"] == int(number), f"position differs from row number for {row['id']}")
-    return (-float(value.rstrip("%")), int(number)), value
+    require(re.fullmatch(form, value), f"invalid {column} for {row['id']}")
+    require(row["position"] == number, f"position differs from row number for {row['id']}")
+    return (-float(value.rstrip("%")), number), value
 
 
 # Each order maps a row to its sort key and the primary value whose ties at
