@@ -88,14 +88,26 @@ def owners(row, metric):
     return (-low, -high, int(row["id"].split(":")[1])), low
 
 
+# Table rows, then each metric's column, printed form and range.
+SURVEYS = {
+    "drm-2004": (16, {"popularity": ("proportion", r"[0-9]\.[0-9]{2}", 0, 1),
+                      "rating": ("positive_affect", r"[0-9]\.[0-9]{2}", 0, 6)}),
+    "mappiness-2025": (42, {
+        "popularity": ("response_share", r"(?:0|[1-9][0-9]{0,2})\.[0-9]{2}%", 0, 100),
+        "rating": ("happiness_coefficient", r"-?(?:0|[1-9][0-9]{0,2})\.[0-9]{2}", -100, 100)}),
+}
+
+
 def survey(row, metric):
-    column, limit = {"popularity": ("proportion", 1), "rating": ("positive_affect", 6)}[metric]
-    require(re.fullmatch(r"drm-2004:([1-9]|1[0-6])", row["id"]), f"no survey row {row['id']}")
-    value, number = row["values"].get(column) or "", int(row["id"].split(":")[1])
-    require(re.fullmatch(r"[0-9]\.[0-9]{2}", value) and float(value) <= limit,
+    prefix, _, number = row["id"].partition(":")
+    size, columns = SURVEYS.get(prefix, (0, {}))
+    require(int(number) <= size, f"no survey row {row['id']}")
+    column, form, low, high = columns[metric]
+    value = row["values"].get(column) or ""
+    require(re.fullmatch(form, value) and low <= float(value.rstrip("%")) <= high,
             f"invalid {column} for {row['id']}")
-    require(row["position"] == number, f"position differs from row number for {row['id']}")
-    return (-float(value), number), value
+    require(row["position"] == int(number), f"position differs from row number for {row['id']}")
+    return (-float(value.rstrip("%")), int(number)), value
 
 
 # Each order maps a row to its sort key and the primary value whose ties at
@@ -103,7 +115,7 @@ def survey(row, metric):
 ORDERS = {"source": lambda row, metric: ((row["position"],), row["position"]),
           "owners": owners, "survey": survey}
 SOURCES = {"steam": "game", "tmdb": "media", "mal-anime": "media", "mal-manga": "media",
-           "drm-2004": "activity"}
+           **dict.fromkeys(SURVEYS, "activity")}
 STATUSES = ("complete", "short", "partial", "unavailable")
 
 

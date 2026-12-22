@@ -269,9 +269,29 @@ catalog work of that source's kind.
   such as closure, friendship and shared memories. That these outlast a
   session is our hypothesis; the rules do not claim it.
 
+* **activities-2** (retrieved 22 December 2026): all 10 phone survey lists
+  complete, 30 selections covering 26 of the 40 named activities. Of these,
+  13 are new to the catalog, including gardening, listening to music,
+  singing or performing, hobbies, arts and crafts, and games. The other 13
+  reuse the works of activities-1. The activity sample is the union of both
+  rounds and the supplement. Coverage gaps:
+  * Watching a match ranks fourth by popularity in Sport, outdoors and
+    animals, and reading fourth by rating in Media, reading and chatting, so
+    neither is selected. Podcasts, gambling, hunting and fishing also miss out.
+  * Media, reading and chatting contributes only three works, because the
+    same three top both lists: watching TV or film, socialising and music.
+  * Other games or puzzles and singing or performing both show 0.40%. Row
+    number alone puts the first third by popularity; the second is selected
+    by rating.
+  * Labels combine activities. Hobbies, arts and crafts is one row, and so
+    is theatre, dance and concert. Sleeping counts with resting and relaxing.
+  * The people who answered are app users in the UK who volunteered from
+    2010 to 2016, 33 years old on average, and answered while awake. The
+    coefficients describe happiness at the time, not a lasting benefit.
+
 List each selection in a round, one line per work, list and rank (here
 `steam-1`; the media sample is `media-1` and `media-2`, and the ranked
-activities are `activities-1`; supplements are not listed):
+activities are `activities-1` and `activities-2`; supplements are not listed):
 
 ```sh
 jq -r 'select(.round == "steam-1") | .n as $n | .category as $c | .metric as $m

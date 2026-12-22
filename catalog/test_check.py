@@ -191,39 +191,51 @@ class CatalogTest(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertTrue(self.run_check().endswith("samples=2 selected=2 unlinked=1"))
 
-    def survey(self, metric, values):
+    def survey(self, source, metric, values):
         self.setUp()
         self.tables["works"].append(dict(self.work, id="work-act", name="Act", kind="activity"))
-        column = dict(popularity="proportion", rating="positive_affect")[metric]
-        rows = [dict(self.popularity["rows"][0], id=f"drm-2004:{number}", position=number,
+        column = {"drm-2004": dict(popularity="proportion", rating="positive_affect"),
+                  "mappiness-2025": dict(popularity="response_share",
+                                         rating="happiness_coefficient")}[source][metric]
+        rows = [dict(self.popularity["rows"][0], id=f"{source}:{number}", position=number,
                      values={column: value}, rank=rank, work="work-act" if rank == 1 else None)
                 for rank, (number, value) in enumerate(values, 1)]
         self.popularity.update(metric=metric, order="survey", n=1, candidates=4, rows=rows)
         self.rating.update(metric="rating" if metric == "popularity" else "popularity", n=1)
 
     def test_survey_order(self):
-        for metric, values in [("popularity", [(3, "1.00"), (2, "0.90"), (10, "0.90")]),
-                               ("rating", [(3, "6.00"), (2, "5.25")])]:
-            self.survey(metric, values)
-            with self.subTest(metric=metric):
-                self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=1"))
-        for metric, values in [
-            ("popularity", [(3, "0.90"), (2, "1.00")]), ("popularity", [(3, "0.90"), (2, "0.90")]),
-            ("popularity", [(3, "1.00"), (10, "0.90"), (2, "0.90")]), ("popularity", [(17, "1.00"), (2, "0.90")]),
-            ("popularity", [(2, "0.90"), (3, "0.90")]), ("popularity", [(3, "1.01"), (2, "0.80")]),
-            ("rating", [(3, "6.01"), (2, "5.00")]), ("popularity", [(3, "0.901"), (2, "0.80")]),
-            ("rating", [(3, "10.90"), (2, "5.00")]), ("popularity", [(3, "0001"), (2, "0.80")]),
-            ("popularity", [(3, ".90"), (2, "0.80")]), ("popularity", [(3, None), (2, "0.80")]),
+        drm, app = "drm-2004", "mappiness-2025"
+        for source, metric, values in [
+            (drm, "popularity", [(3, "1.00"), (2, "0.90"), (10, "0.90")]),
+            (drm, "rating", [(3, "6.00"), (2, "5.25")]),
+            (app, "popularity", [(42, "10.00%"), (3, "9.00%"), (10, "9.00%")]),
+            (app, "rating", [(3, "12.66"), (2, "0.30"), (1, "-1.61"), (4, "-18.36")]),
         ]:
-            self.survey(metric, values)
-            with self.subTest(metric=metric, values=values), self.assertRaises(ValueError):
+            self.survey(source, metric, values)
+            with self.subTest(source=source, metric=metric):
+                self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=1"))
+        for source, metric, values in [
+            (drm, "popularity", [(3, "0.90"), (2, "1.00")]), (drm, "popularity", [(3, "0.90"), (2, "0.90")]),
+            (drm, "popularity", [(3, "1.00"), (10, "0.90"), (2, "0.90")]), (drm, "popularity", [(17, "1.00"), (2, "0.90")]),
+            (drm, "popularity", [(2, "0.90"), (3, "0.90")]), (drm, "popularity", [(3, "1.01"), (2, "0.80")]),
+            (drm, "rating", [(3, "6.01"), (2, "5.00")]), (drm, "popularity", [(3, "0.901"), (2, "0.80")]),
+            (drm, "rating", [(3, "10.90"), (2, "5.00")]), (drm, "popularity", [(3, "0001"), (2, "0.80")]),
+            (drm, "popularity", [(3, ".90"), (2, "0.80")]), (drm, "popularity", [(3, None), (2, "0.80")]),
+            (app, "popularity", [(3, "9.00%"), (2, "10.00%")]), (app, "popularity", [(43, "2.00%"), (2, "1.00%")]),
+            (app, "popularity", [(3, "2.00"), (2, "1.00")]), (app, "popularity", [(3, "100.01%"), (2, "1.00%")]),
+            (app, "popularity", [(3, "2.00%"), (2, "-1.00%")]), (app, "popularity", [(3, "02.00%"), (2, "1.00%")]),
+            (app, "rating", [(3, "-2.00"), (2, "-1.00")]), (app, "rating", [(3, "2.00***"), (2, "1.00")]),
+            (app, "rating", [(3, "100.01"), (2, "1.00")]), (app, "rating", [(3, "1.00"), (2, "-100.01")]),
+        ]:
+            self.survey(source, metric, values)
+            with self.subTest(source=source, metric=metric, values=values), self.assertRaises(ValueError):
                 self.run_check()
         for change in [lambda rows: rows[0].update(position=4),
                        lambda rows: [row.update(id=f"steam:{row['position']}", work=row["work"] and "work-test")
                                      for row in rows],
                        lambda rows: rows[0].update(values=dict(positive_affect="1.00")),
                        lambda rows: self.tables["works"][-1].update(kind="media")]:
-            self.survey("popularity", [(3, "1.00"), (2, "0.90")])
+            self.survey(drm, "popularity", [(3, "1.00"), (2, "0.90")])
             change(self.popularity["rows"])
             with self.subTest(change=change), self.assertRaises(ValueError):
                 self.run_check()

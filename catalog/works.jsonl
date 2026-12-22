@@ -21,6 +21,7 @@
 {"id":"work-code-geass-hangyaku-no-lelouch-tv-2006","name":"Code Geass: Hangyaku no Lelouch (TV, 2006)","kind":"media"}
 {"id":"work-commuting","name":"Commuting","kind":"activity"}
 {"id":"work-computer-email-internet","name":"Using a computer, email or the Internet","kind":"activity"}
+{"id":"work-computer-phone-games","name":"Playing computer or phone games","kind":"activity"}
 {"id":"work-cooperative-tabletop-role-play","name":"Cooperative tabletop role-play","kind":"activity"}
 {"id":"work-counter-strike-2","name":"Counter-Strike 2","kind":"game"}
 {"id":"work-cowboy-bebop-tv-1998","name":"Cowboy Bebop (TV, 1998)","kind":"media"}
@@ -34,6 +35,8 @@
 {"id":"work-dorohedoro-season-2-ona-2026","name":"Dorohedoro Season 2 (ONA, 2026)","kind":"media"}
 {"id":"work-dota-2","name":"Dota 2","kind":"game"}
 {"id":"work-dressmaker","name":"Dressmaker","kind":"game"}
+{"id":"work-drinking-alcohol","name":"Drinking alcohol","kind":"activity"}
+{"id":"work-drinking-tea-or-coffee","name":"Drinking tea or coffee","kind":"activity"}
 {"id":"work-dune-part-three-2026-film","name":"Dune: Part Three (2026 film)","kind":"media"}
 {"id":"work-eating","name":"Eating","kind":"activity"}
 {"id":"work-efootball","name":"eFootball","kind":"game"}
@@ -42,9 +45,11 @@
 {"id":"work-endacopia","name":"Endacopia","kind":"game"}
 {"id":"work-everlasting-summer","name":"Everlasting Summer","kind":"game"}
 {"id":"work-exercising","name":"Exercising","kind":"activity"}
+{"id":"work-exhibition-museum-library","name":"Visiting an exhibition, museum or library","kind":"activity"}
 {"id":"work-fata-morgana-no-yakata-anata-no-genten-ni-itaru-monogatari-light-novel-2014","name":"Fata Morgana no Yakata: Anata no Genten ni Itaru Monogatari (Light Novel, 2014)","kind":"media"}
 {"id":"work-fullmetal-alchemist-brotherhood-tv-2009","name":"Fullmetal Alchemist: Brotherhood (TV, 2009)","kind":"media"}
 {"id":"work-gantz-manga-2000","name":"Gantz (Manga, 2000)","kind":"media"}
+{"id":"work-gardening","name":"Gardening","kind":"activity"}
 {"id":"work-garry-s-mod","name":"Garry's Mod","kind":"game"}
 {"id":"work-geometry-dash","name":"Geometry Dash","kind":"game"}
 {"id":"work-gintama-the-final-movie-2021","name":"Gintama: The Final (Movie, 2021)","kind":"media"}
@@ -55,6 +60,7 @@
 {"id":"work-half-life-2","name":"Half-Life 2","kind":"game"}
 {"id":"work-half-life-alyx","name":"Half-Life: Alyx","kind":"game"}
 {"id":"work-hidden-in-plain-sight","name":"Hidden in Plain Sight","kind":"game"}
+{"id":"work-hobbies-arts-crafts","name":"Hobbies, arts and crafts","kind":"activity"}
 {"id":"work-hogwarts-legacy","name":"Hogwarts Legacy","kind":"game"}
 {"id":"work-hollow-knight","name":"Hollow Knight","kind":"game"}
 {"id":"work-home-alone-1990-film","name":"Home Alone (1990 film)","kind":"media"}
@@ -75,6 +81,7 @@
 {"id":"work-la-sicaria-del-gobierno-2026-film","name":"La Sicaria Del Gobierno (2026 film)","kind":"media"}
 {"id":"work-le-parc-du-jurassique-2026-film","name":"Le Parc du Jurassique (2026 film)","kind":"media"}
 {"id":"work-left-4-dead-2","name":"Left 4 Dead 2","kind":"game"}
+{"id":"work-listening-to-music","name":"Listening to music","kind":"activity"}
 {"id":"work-lost-ark","name":"Lost Ark","kind":"game"}
 {"id":"work-marvel-rivals","name":"Marvel Rivals","kind":"game"}
 {"id":"work-mob-psycho-100-tv-2016","name":"Mob Psycho 100 (TV, 2016)","kind":"media"}
@@ -82,6 +89,7 @@
 {"id":"work-monster-manga-1994","name":"Monster (Manga, 1994)","kind":"media"}
 {"id":"work-moss-ii-vr","name":"Moss II VR","kind":"game"}
 {"id":"work-napping","name":"Napping","kind":"activity"}
+{"id":"work-nature-watching","name":"Birdwatching or nature watching","kind":"activity"}
 {"id":"work-neon-genesis-evangelion-the-end-of-evangelion-1997-film","name":"Neon Genesis Evangelion: The End of Evangelion (1997 film)","kind":"media"}
 {"id":"work-no-game-no-life-tv-2014","name":"No Game No Life (TV, 2014)","kind":"media"}
 {"id":"work-normal-golf-game","name":"Normal Golf Game","kind":"game"}
@@ -90,6 +98,7 @@
 {"id":"work-one-punch-man-manga-2012","name":"One Punch-Man (Manga, 2012)","kind":"media"}
 {"id":"work-one-punch-man-tv-2015","name":"One Punch Man (TV, 2015)","kind":"media"}
 {"id":"work-ooo","name":"Öoo","kind":"game"}
+{"id":"work-other-games-puzzles","name":"Playing other games or puzzles","kind":"activity"}
 {"id":"work-oyasumi-punpun-manga-2007","name":"Oyasumi Punpun (Manga, 2007)","kind":"media"}
 {"id":"work-palworld","name":"Palworld","kind":"game"}
 {"id":"work-papa-s-freezeria-deluxe","name":"Papa's Freezeria Deluxe","kind":"game"}
@@ -97,6 +106,7 @@
 {"id":"work-path-of-exile","name":"Path of Exile","kind":"game"}
 {"id":"work-patrick-s-parabox","name":"Patrick's Parabox","kind":"game"}
 {"id":"work-perfect-blue-movie-1998","name":"Perfect Blue (Movie, 1998)","kind":"media"}
+{"id":"work-pet-care","name":"Caring for and playing with pets","kind":"activity"}
 {"id":"work-phasmophobia","name":"Phasmophobia","kind":"game"}
 {"id":"work-phone-conversation","name":"Talking on the phone","kind":"activity"}
 {"id":"work-pixcord-doomsday-2026-film","name":"Pixcord: Doomsday (2026 film)","kind":"media"}
@@ -121,6 +131,7 @@
 {"id":"work-shingeki-no-kyojin-season-2-tv-2017","name":"Shingeki no Kyojin Season 2 (TV, 2017)","kind":"media"}
 {"id":"work-shingeki-no-kyojin-tv-2013","name":"Shingeki no Kyojin (TV, 2013)","kind":"media"}
 {"id":"work-shopping","name":"Shopping","kind":"activity"}
+{"id":"work-singing-performing","name":"Singing or performing","kind":"activity"}
 {"id":"work-sinovi-ivansday-2026-film","name":"Sinovi: Ivansday (2026 film)","kind":"media"}
 {"id":"work-smushi-come-home","name":"Smushi Come Home","kind":"game"}
 {"id":"work-snail-simulator","name":"Snail Simulator","kind":"game"}
@@ -138,6 +149,7 @@
 {"id":"work-the-walking-dead","name":"The Walking Dead","kind":"game"}
 {"id":"work-the-werecleaner","name":"The WereCleaner","kind":"game"}
 {"id":"work-the-zone-fpv-drone-simulator","name":"The Zone - FPV Drone Simulator","kind":"game"}
+{"id":"work-theatre-dance-concert","name":"Attending theatre, dance or a concert","kind":"activity"}
 {"id":"work-toem-a-photo-adventure","name":"TOEM: A Photo Adventure","kind":"game"}
 {"id":"work-tokyo-ghoul-a-tv-2015","name":"Tokyo Ghoul √A (TV, 2015)","kind":"media"}
 {"id":"work-tokyo-ghoul-manga-2011","name":"Tokyo Ghoul (Manga, 2011)","kind":"media"}
@@ -150,6 +162,7 @@
 {"id":"work-unturned","name":"Unturned","kind":"game"}
 {"id":"work-vinland-saga-manga-2005","name":"Vinland Saga (Manga, 2005)","kind":"media"}
 {"id":"work-vtol-vr","name":"VTOL VR","kind":"game"}
+{"id":"work-walking-hiking","name":"Walking or hiking","kind":"activity"}
 {"id":"work-war-thunder","name":"War Thunder","kind":"game"}
 {"id":"work-warframe","name":"Warframe","kind":"game"}
 {"id":"work-watching-tv","name":"Watching TV","kind":"activity"}
