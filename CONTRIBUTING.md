@@ -68,14 +68,14 @@ rankings were unavailable and why. Keep every rank and selection reason
 even when the same work qualifies under several categories or metrics.
 Use one work ID across those selections.
 
-For every selected game, media work or activity, add a link for each
-supported lever. In `source`, cite evidence for the specific feature.
+For every game, media work or activity in `works.jsonl`, add a link for
+each supported lever. In `source`, cite evidence for the specific feature.
 In `feature`, describe what the source shows the work does. In `effect`,
 explain how that feature could evoke the response; it is an inference unless
 the source measured the response. The evidence for the response itself
 belongs in the lever. Combine features for the same work and lever in one
-link. The checker's `unlinked` count gives the number of selected works still lacking a
-link.
+link. The checker's `unlinked` count gives the number of works still
+lacking a link.
 
 ## Check each change
 

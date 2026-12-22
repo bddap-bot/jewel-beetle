@@ -191,11 +191,45 @@ class CatalogTest(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertTrue(self.run_check().endswith("samples=2 selected=2 unlinked=1"))
 
-    def test_unlinked_selection(self):
+    def survey(self, metric, values):
+        self.setUp()
+        self.tables["works"].append(dict(self.work, id="work-act", name="Act", kind="activity"))
+        column = dict(popularity="proportion", rating="positive_affect")[metric]
+        rows = [dict(self.popularity["rows"][0], id=f"drm-2004:{number}", position=number,
+                     values={column: value}, rank=rank, work="work-act" if rank == 1 else None)
+                for rank, (number, value) in enumerate(values, 1)]
+        self.popularity.update(metric=metric, order="survey", n=1, candidates=4, rows=rows)
+        self.rating.update(metric="rating" if metric == "popularity" else "popularity", n=1)
+
+    def test_survey_order(self):
+        for metric, values in [("popularity", [(3, "1.00"), (2, "0.90"), (10, "0.90")]),
+                               ("rating", [(3, "6.00"), (2, "5.25")])]:
+            self.survey(metric, values)
+            with self.subTest(metric=metric):
+                self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=1"))
+        for metric, values in [
+            ("popularity", [(3, "0.90"), (2, "1.00")]), ("popularity", [(3, "0.90"), (2, "0.90")]),
+            ("popularity", [(2, "0.90"), (3, "0.90")]), ("popularity", [(3, "1.01"), (2, "0.80")]),
+            ("rating", [(3, "6.01"), (2, "5.00")]), ("popularity", [(3, "0.901"), (2, "0.80")]),
+            ("rating", [(3, "10.90"), (2, "5.00")]), ("popularity", [(3, "0080"), (2, "0.70")]),
+            ("popularity", [(3, ".90"), (2, "0.80")]), ("popularity", [(3, None), (2, "0.80")]),
+        ]:
+            self.survey(metric, values)
+            with self.subTest(metric=metric, values=values), self.assertRaises(ValueError):
+                self.run_check()
+        for change in [lambda rows: rows[0].update(position=4),
+                       lambda rows: rows[0].update(values=dict(positive_affect="1.00")),
+                       lambda rows: self.tables["works"][-1].update(kind="media")]:
+            self.survey("popularity", [(3, "1.00"), (2, "0.90")])
+            change(self.popularity["rows"])
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.run_check()
+
+    def test_unlinked_works(self):
         self.tables["works"].append(dict(self.work, id="work-unsampled", name="Unsampled"))
-        self.assertTrue(self.run_check().endswith("selected=1 unlinked=0"))
-        self.tables["edges"][0]["work"] = "work-unsampled"
         self.assertTrue(self.run_check().endswith("edges=1 redirects=1 samples=2 selected=1 unlinked=1"))
+        self.tables["edges"].append(dict(self.edge, work="work-unsampled"))
+        self.assertTrue(self.run_check().endswith("selected=1 unlinked=0"))
 
     def test_missing_evidence(self):
         del self.lever["uncited"]

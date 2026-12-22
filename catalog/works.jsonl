@@ -16,8 +16,12 @@
 {"id":"work-berserk-manga-1989","name":"Berserk (Manga, 1989)","kind":"media"}
 {"id":"work-bongo-cat","name":"Bongo Cat","kind":"game"}
 {"id":"work-brawlhalla","name":"Brawlhalla","kind":"game"}
+{"id":"work-caring-for-children","name":"Taking care of one’s children","kind":"activity"}
 {"id":"work-clayface-2026-film","name":"Clayface (2026 film)","kind":"media"}
 {"id":"work-code-geass-hangyaku-no-lelouch-tv-2006","name":"Code Geass: Hangyaku no Lelouch (TV, 2006)","kind":"media"}
+{"id":"work-commuting","name":"Commuting","kind":"activity"}
+{"id":"work-computer-email-internet","name":"Using a computer, email or the Internet","kind":"activity"}
+{"id":"work-cooperative-tabletop-role-play","name":"Cooperative tabletop role-play","kind":"activity"}
 {"id":"work-counter-strike-2","name":"Counter-Strike 2","kind":"game"}
 {"id":"work-cowboy-bebop-tv-1998","name":"Cowboy Bebop (TV, 1998)","kind":"media"}
 {"id":"work-creature-kitchen","name":"Creature Kitchen","kind":"game"}
@@ -31,11 +35,13 @@
 {"id":"work-dota-2","name":"Dota 2","kind":"game"}
 {"id":"work-dressmaker","name":"Dressmaker","kind":"game"}
 {"id":"work-dune-part-three-2026-film","name":"Dune: Part Three (2026 film)","kind":"media"}
+{"id":"work-eating","name":"Eating","kind":"activity"}
 {"id":"work-efootball","name":"eFootball","kind":"game"}
 {"id":"work-el-ejemplo-2026-film","name":"El Ejemplo (2026 film)","kind":"media"}
 {"id":"work-el-gran-sheif-2026-film","name":"El Gran Sheif (2026 film)","kind":"media"}
 {"id":"work-endacopia","name":"Endacopia","kind":"game"}
 {"id":"work-everlasting-summer","name":"Everlasting Summer","kind":"game"}
+{"id":"work-exercising","name":"Exercising","kind":"activity"}
 {"id":"work-fata-morgana-no-yakata-anata-no-genten-ni-itaru-monogatari-light-novel-2014","name":"Fata Morgana no Yakata: Anata no Genten ni Itaru Monogatari (Light Novel, 2014)","kind":"media"}
 {"id":"work-fullmetal-alchemist-brotherhood-tv-2009","name":"Fullmetal Alchemist: Brotherhood (TV, 2009)","kind":"media"}
 {"id":"work-gantz-manga-2000","name":"Gantz (Manga, 2000)","kind":"media"}
@@ -53,10 +59,12 @@
 {"id":"work-hollow-knight","name":"Hollow Knight","kind":"game"}
 {"id":"work-home-alone-1990-film","name":"Home Alone (1990 film)","kind":"media"}
 {"id":"work-horses-of-hoofprint-bay","name":"Horses of Hoofprint Bay","kind":"game"}
+{"id":"work-housework","name":"Doing housework","kind":"activity"}
 {"id":"work-i-play-rocky-2026-film","name":"I Play Rocky (2026 film)","kind":"media"}
 {"id":"work-ikea-monkeys-short-film-2026-film","name":"IKEA Monkeys - Short Film (2026 film)","kind":"media"}
 {"id":"work-inherit-2026-film","name":"Inherit (2026 film)","kind":"media"}
 {"id":"work-interstellar-2014-film","name":"Interstellar (2014 film)","kind":"media"}
+{"id":"work-intimate-relations","name":"Intimate relations","kind":"activity"}
 {"id":"work-kabuto-park","name":"Kabuto Park","kind":"game"}
 {"id":"work-kaguya-sama-wa-kokurasetai-tensai-tachi-no-renai-zunousen-manga-2015","name":"Kaguya-sama wa Kokurasetai: Tensai-tachi no Renai Zunousen (Manga, 2015)","kind":"media"}
 {"id":"work-kenpuu-denki-berserk-tv-1997","name":"Kenpuu Denki Berserk (TV, 1997)","kind":"media"}
@@ -73,6 +81,7 @@
 {"id":"work-monogatari-series-second-season-light-novel-2010","name":"Monogatari Series: Second Season (Light Novel, 2010)","kind":"media"}
 {"id":"work-monster-manga-1994","name":"Monster (Manga, 1994)","kind":"media"}
 {"id":"work-moss-ii-vr","name":"Moss II VR","kind":"game"}
+{"id":"work-napping","name":"Napping","kind":"activity"}
 {"id":"work-neon-genesis-evangelion-the-end-of-evangelion-1997-film","name":"Neon Genesis Evangelion: The End of Evangelion (1997 film)","kind":"media"}
 {"id":"work-no-game-no-life-tv-2014","name":"No Game No Life (TV, 2014)","kind":"media"}
 {"id":"work-normal-golf-game","name":"Normal Golf Game","kind":"game"}
@@ -89,17 +98,21 @@
 {"id":"work-patrick-s-parabox","name":"Patrick's Parabox","kind":"game"}
 {"id":"work-perfect-blue-movie-1998","name":"Perfect Blue (Movie, 1998)","kind":"media"}
 {"id":"work-phasmophobia","name":"Phasmophobia","kind":"game"}
+{"id":"work-phone-conversation","name":"Talking on the phone","kind":"activity"}
 {"id":"work-pixcord-doomsday-2026-film","name":"Pixcord: Doomsday (2026 film)","kind":"media"}
 {"id":"work-platypus-reclayed","name":"Platypus Reclayed","kind":"game"}
 {"id":"work-please-touch-the-artwork-2","name":"Please, Touch The Artwork 2","kind":"game"}
 {"id":"work-poco","name":"Poco","kind":"game"}
 {"id":"work-portal-2","name":"Portal 2","kind":"game"}
+{"id":"work-prayer-worship-meditation","name":"Praying, worshipping or meditating","kind":"activity"}
+{"id":"work-preparing-food","name":"Preparing food","kind":"activity"}
 {"id":"work-project-hail-mary-2026-film","name":"Project Hail Mary (2026 film)","kind":"media"}
 {"id":"work-project-kat-paper-lily-prologue","name":"Project Kat - Paper Lily Prologue","kind":"game"}
 {"id":"work-psycho-1960-film","name":"Psycho (1960 film)","kind":"media"}
 {"id":"work-pubg-battlegrounds","name":"PUBG: BATTLEGROUNDS","kind":"game"}
 {"id":"work-raceroom-racing-experience","name":"RaceRoom Racing Experience","kind":"game"}
 {"id":"work-recep-ivedik-8-part-1-on-tab-2026-film","name":"Recep Ivedik 8 - Part 1: On Tab (2026 film)","kind":"media"}
+{"id":"work-relaxing","name":"Relaxing","kind":"activity"}
 {"id":"work-resident-evil-2026-film","name":"Resident Evil (2026 film)","kind":"media"}
 {"id":"work-rhythm-doctor","name":"Rhythm Doctor","kind":"game"}
 {"id":"work-rust","name":"Rust","kind":"game"}
@@ -107,9 +120,11 @@
 {"id":"work-shingeki-no-kyojin-manga-2009","name":"Shingeki no Kyojin (Manga, 2009)","kind":"media"}
 {"id":"work-shingeki-no-kyojin-season-2-tv-2017","name":"Shingeki no Kyojin Season 2 (TV, 2017)","kind":"media"}
 {"id":"work-shingeki-no-kyojin-tv-2013","name":"Shingeki no Kyojin (TV, 2013)","kind":"media"}
+{"id":"work-shopping","name":"Shopping","kind":"activity"}
 {"id":"work-sinovi-ivansday-2026-film","name":"Sinovi: Ivansday (2026 film)","kind":"media"}
 {"id":"work-smushi-come-home","name":"Smushi Come Home","kind":"game"}
 {"id":"work-snail-simulator","name":"Snail Simulator","kind":"game"}
+{"id":"work-socializing","name":"Socializing","kind":"activity"}
 {"id":"work-sousou-no-frieren-tv-2023","name":"Sousou no Frieren (TV, 2023)","kind":"media"}
 {"id":"work-spider-man-brand-new-day-2026-film","name":"Spider-Man: Brand New Day (2026 film)","kind":"media"}
 {"id":"work-spy-x-family-manga-2019","name":"Spy x Family (Manga, 2019)","kind":"media"}
@@ -137,6 +152,8 @@
 {"id":"work-vtol-vr","name":"VTOL VR","kind":"game"}
 {"id":"work-war-thunder","name":"War Thunder","kind":"game"}
 {"id":"work-warframe","name":"Warframe","kind":"game"}
+{"id":"work-watching-tv","name":"Watching TV","kind":"activity"}
 {"id":"work-we-have-the-facts-and-we-re-shouting-yes-2026-film","name":"We have the facts and we're shouting yes. (2026 film)","kind":"media"}
+{"id":"work-working","name":"Working","kind":"activity"}
 {"id":"work-yamantaka-2026-film","name":"YAMANTAKA (2026 film)","kind":"media"}
 {"id":"work-zew-shaan-2026-film","name":"Zew-Shaan (2026 film)","kind":"media"}

@@ -79,7 +79,7 @@ def lever_id(key):
     return key
 
 
-def owners(row):
+def owners(row, metric):
     number = r"(0|[1-9][0-9]{0,2}(?:,[0-9]{3})*)"
     bounds = re.fullmatch(number + r" \.\. " + number, row["values"].get("owners") or "")
     require(bounds, f"unreplayable owners for {row['id']}")
@@ -88,10 +88,21 @@ def owners(row):
     return (-low, -high, int(row["id"].split(":")[1])), low
 
 
+def survey(row, metric):
+    column, limit = {"popularity": ("proportion", 1), "rating": ("positive_affect", 6)}[metric]
+    value, number = row["values"].get(column) or "", int(row["id"].split(":")[1])
+    require(re.fullmatch(r"[0-9]\.[0-9]{2}", value) and float(value) <= limit,
+            f"invalid {column} for {row['id']}")
+    require(row["position"] == number, f"position differs from row number for {row['id']}")
+    return (-float(value), number), value
+
+
 # Each order maps a row to its sort key and the primary value whose ties at
 # the cutoff must all be kept; source order ties are broken by the source.
-ORDERS = {"source": lambda row: ((row["position"],), row["position"]), "owners": owners}
-SOURCES = {"steam": "game", "tmdb": "media", "mal-anime": "media", "mal-manga": "media"}
+ORDERS = {"source": lambda row, metric: ((row["position"],), row["position"]),
+          "owners": owners, "survey": survey}
+SOURCES = {"steam": "game", "tmdb": "media", "mal-anime": "media", "mal-manga": "media",
+           "drm-2004": "activity"}
 STATUSES = ("complete", "short", "partial", "unavailable")
 
 
@@ -159,7 +170,7 @@ def sample(record, works, mapped, lists):
     ranked.sort(key=lambda row: row["rank"])
     require([row["rank"] for row in ranked] == list(range(1, len(ranked) + 1)),
             "ranks are not consecutive from 1")
-    keys = [ORDERS[record["order"]](row) for row in ranked]
+    keys = [ORDERS[record["order"]](row, record["metric"]) for row in ranked]
     require(keys == sorted(keys), "ranks contradict the order")
 
     verified, status = min(len(ranked), n), record["status"]
@@ -232,7 +243,7 @@ def check(root):
     selected = set(mapped.values())
     return (f"levers={len(levers)} works={len(works)} edges={len(edges)} redirects={len(retired)} "
             f"samples={len(lists)} selected={len(selected)} "
-            f"unlinked={len(selected - {work for work, _ in edges})}")
+            f"unlinked={len(works.keys() - {work for work, _ in edges})}")
 
 
 if __name__ == "__main__":

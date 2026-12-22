@@ -103,8 +103,9 @@ an episode. Neither measures voluntary preference in the general population.
 
 If cooperative tabletop role-play is absent from the union, add it once as
 a **supplement** with a public rules source, date and rationale (shared play
-and rewards after the session). Leave category ranks and scores null. A
-generic socializing row does not establish role-play.
+and rewards after the session). Describe it under the round below, with no
+category, rank or score. A generic socializing row does not establish
+role-play.
 
 ## Record and replay a round
 
@@ -202,8 +203,34 @@ catalog work of that source's kind.
     answered with 403 Forbidden, also to a headless browser, so it was
     skipped as walled.
 
+* **activities-1** (retrieved 22 December 2026): all 8 activity lists
+  complete, 24 selections covering all 16 activities in the survey table.
+  Coverage gaps:
+  * Each group has only four rows, and a different one ranks fourth on each
+    metric, so the union contains all 16. The ranks order activities within
+    a group but do not narrow the sample.
+  * The table has no rows for reading, music, arts, crafts, gardening,
+    watching sport, games or gambling. Several rows combine activities, such
+    as prayer, worship and meditation.
+  * It describes 909 employed women on a day they had worked, drawn from a
+    convenience sample of 1,018 in a study published in 2004. Working
+    therefore scores 1.00 for participation. Days off, other groups and
+    smartphone use are not represented.
+
+  **Supplement**: cooperative tabletop role-play
+  (`work-cooperative-tabletop-role-play`) is absent from the table, so it
+  joins the sample without a category, rank or score. Source: the free
+  [Dungeons & Dragons Basic Rules introduction](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/introduction),
+  read signed out on 22 December 2026. It describes shared play: the players’
+  characters must cooperate to succeed, an adventure has a beginning, middle
+  and end and can take dozens of sessions, and many groups meet every week or
+  so for months or years. The sample includes it to examine rewards that may
+  outlast a session, such as closure, friendship and shared memories. That
+  such rewards follow is our hypothesis, not a claim made by the rules.
+
 List each selection in a round, one line per work, list and rank (here
-`steam-1`; the media sample is `media-1` and `media-2`):
+`steam-1`; the media sample is `media-1` and `media-2`, and the ranked
+activities are `activities-1`; supplements are not listed):
 
 ```sh
 jq -r 'select(.round == "steam-1") | .n as $n | .category as $c | .metric as $m
