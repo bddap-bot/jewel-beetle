@@ -6,16 +6,35 @@ from it. Each principle names the levers it works through: entries in the
 design can evoke, identified by a `CHL-NNNN` ID. It also names the works in
 the catalog that evoke those levers, by their `work-` IDs.
 
-Read the principles by chapter in [index.md](index.md), each with its sources,
-evidence grade, levers, works and check. After changing a principle, a source
-or the catalog, run `python3 manual/index.py` and commit the regenerated
+Read the principles in [index.md](index.md): its contents list every
+principle's name by chapter, each linking to its entry with the statement,
+sources, evidence grade, levers, works and check. To link to one principle, use
+its ID in lowercase, as in `index.md#gdp-0173`. After changing a principle, a
+source or the catalog, run `python3 manual/index.py` and commit the regenerated
 index with the change; `./build` fails while the committed one differs.
 
-From the repository root, list the sources in rank order with
-`jq -c '{rank,id,title}' manual/sources.jsonl`. Run `python3 manual/check.py`
-to check the files and their links to the catalog offline and print the
-principle counts per chapter and per evidence grade, or `./build` for the
-complete suite.
+Search from the repository root with [jq](https://jqlang.org/):
+
+```sh
+# a chapter's principles by ID and name (chapter keys are under Schema)
+jq -r 'select(.chapter == "feel") | "\(.id) \(.name)"' manual/principles.jsonl
+
+# principles with a word, or part of one, in any field
+jq -r 'select(any(.. | strings; test("hoard"; "i"))) | "\(.id) \(.name)"' manual/principles.jsonl
+
+# principles that work through a lever (IDs are in catalog/levers.jsonl)
+jq -r 'select(any(.levers[]; . == "CHL-0121")) | "\(.id) \(.name)"' manual/principles.jsonl
+
+# one principle in full (a merged one's ID is in manual/redirects.jsonl)
+jq 'select(.id == "GDP-0173")' manual/principles.jsonl
+
+# the sources in rank order
+jq -c '{rank,id,title}' manual/sources.jsonl
+```
+
+Run `python3 manual/check.py` to check the files and their links to the catalog
+offline and print the principle counts per chapter and per evidence grade, or
+`./build` for the complete suite.
 
 ## Schema
 
@@ -34,7 +53,8 @@ lower ID, keep what only the other said, and record the retired ID in
 new principle the next integer above every current and retired ID; the
 checker reports a skipped or unrecorded one. Only `example`
 and `fails` may mention a principle's ID, and it must be a current one: the
-index shows the other fields, and each ID appears there once.
+index shows the other fields, and allows each `GDP-` ID only in its entry's
+heading.
 
 `check` turns the principle into a test of one level or game, or of the team
 making it. `question` is worded so that yes means the principle is met,

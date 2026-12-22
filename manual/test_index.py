@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from index import render
+from index import render, verify
 
 
 def principle(number, chapter, **fields):
@@ -36,7 +36,7 @@ class IndexTest(unittest.TestCase):
         self.assertIn(r"""
 ## Feel
 
-### GDP-0001 A\_b \`c\`
+### <a id="gdp-0001"></a>GDP-0001 A\_b \`c\`
 
 Use \[x\] \<now> \\ \~y\~
 
@@ -58,17 +58,34 @@ Use \[x\] \<now> \\ \~y\~
         text = self.render(principle(1, "process"), principle(2, "motivation"),
                            principle(3, "difficulty-learning"), principle(4, "motivation"))
         self.assertEqual([line for line in text.splitlines() if line.startswith("##")], [
-            "## Difficulty and learning", "### GDP-0003 Name 3",
-            "## Motivation", "### GDP-0002 Name 2", "### GDP-0004 Name 4",
+            "## Difficulty and learning", "### <a id=\"gdp-0003\"></a>GDP-0003 Name 3",
+            "## Motivation", "### <a id=\"gdp-0002\"></a>GDP-0002 Name 2",
+            "### <a id=\"gdp-0004\"></a>GDP-0004 Name 4",
             "## Teaching", "## Decisions and systems", "## Feel", "## Exploration and puzzles",
             "## Level design", "## Narrative and fiction", "## Social and multiplayer",
-            "## Process", "### GDP-0001 Name 1"])
+            "## Process", "### <a id=\"gdp-0001\"></a>GDP-0001 Name 1"])
         self.assertIn("- [Difficulty and learning](#difficulty-and-learning) (1)\n"
-                      "- [Motivation](#motivation) (2)\n- [Teaching](#teaching) (0)\n", text)
+                      "  - [Name 3](#gdp-0003)\n- [Motivation](#motivation) (2)\n"
+                      "  - [Name 2](#gdp-0002)\n  - [Name 4](#gdp-0004)\n- [Teaching](#teaching) (0)\n", text)
 
     def test_each_id_appears_once(self):
         with self.assertRaisesRegex(ValueError, "exactly once"):
             self.render(principle(1, "feel"), principle(2, "feel", statement="See GDP-0001"))
+
+    def test_contents_and_entries_match(self):
+        principles = principle(1, "feel", name="Use [x]"), principle(2, "feel")
+        text = self.render(*principles)
+        link = "  - [Use \\[x\\]](#gdp-0001)\n"
+        unmatched = "link to every entry once, in order"
+        for old, new, error in (
+                (link, "", unmatched),
+                (link, link * 2, unmatched),
+                (link, link + "  - [Gone](#gdp-0003)\n", unmatched),
+                ('<a id="gdp-0001"></a>', "", "one entry with its anchor")):
+            with self.subTest(error=error, new=new):
+                self.assertEqual(text.count(old), 1)
+                with self.assertRaisesRegex(ValueError, error):
+                    verify(text.replace(old, new), principles)
 
 
 if __name__ == "__main__":
