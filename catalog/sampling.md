@@ -75,12 +75,16 @@ including specials in anime and novels in manga.
   same. Keep section, entry ID and displayed counts and scores including
   rounding suffixes. Membership can include plans to read or watch.
 
+Use source order for both sites. Keep separately listed seasons and adaptations
+distinct. If the same film appears on both sites, match original title,
+release year and director against the entry pages. Cite the match and retain
+both source IDs. Leave ambiguous matches separate with a note for review.
+
 ### Music, books, television and podcasts
 
-Seventeen further categories cover what the table
-above leaves out. Each genre is a separate category. Ratings by a handful of
-people say little, so each rating source either weights its average by the
-number of ratings or has a minimum here.
+Seventeen further categories cover what the table above leaves out. Each
+genre is a separate category. A handful of ratings says little, so every
+rating list here sets a minimum number.
 
 | Section | Genres |
 | --- | --- |
@@ -89,12 +93,16 @@ number of ratings or has a minimum here.
 | Live-action television | Comedy, Drama, Science fiction (all scripted), Reality |
 | Podcasts | Comedy, Fiction, History, True Crime |
 
-* **Music** — Filter BestEverAlbums' [overall chart](https://www.besteveralbums.com/overall.php?o=&f=Genre&fv=Rock&orderby=InfoNumRatings&sortdir=desc)
-  by genre, replacing `Rock`. For popularity sort by **Num. Ratings**
-  (`orderby=InfoNumRatings`), and for rating by **Avg. Rating**
-  (`orderby=InfoBayesianAvgRating`), highest first. Record both printed
-  values. Use source order. The site's members choose the albums, so
-  popularity means how many of them rated an album, not sales or plays.
+* **Music** — No open chart with genre pages, listening figures and ratings
+  was found, so calculate both lists. The pool is ListenBrainz's
+  [1,000 most played albums of all time](https://api.listenbrainz.org/1/stats/sitewide/release-groups?range=all_time&count=1000)
+  (it calls an album a release group). Look each one up in MusicBrainz, for example
+  [OK Computer](https://musicbrainz.org/ws/2/release-group/b1392450-e666-3926-a536-22c65f834433?inc=genres+ratings&fmt=json).
+  An album belongs to every category whose exact genre name (pop, rock,
+  hip hop, electronic, jazz) has at least five votes there. For popularity
+  sort by listens descending. For rating keep albums with at least ten
+  ratings and sort by the average out of five descending, then number of
+  ratings descending. Break remaining ties by ascending MusicBrainz ID.
 * **Books** — Query Open Library's public [search service](https://openlibrary.org/search.json?q=subject_key:fantasy&sort=readinglog&fields=key,title,author_name,subject,ratings_average,ratings_count,readinglog_count)
   with `subject_key:` and the genre in lower case. For popularity use
   `sort=readinglog`, the number of people who put the book on a reading log,
@@ -120,11 +128,6 @@ number of ratings or has a minimum here.
   by appreciation. It cannot find a loved show outside the chart.
 
 Exclusions keep their source position and the reason.
-
-Use source order for both sites of the first table. Keep separately listed seasons and adaptations
-distinct. If the same film appears on both sites, match original title,
-release year and director against the entry pages. Cite the match and retain
-both source IDs. Leave ambiguous matches separate with a note for review.
 
 ## Human activities
 
