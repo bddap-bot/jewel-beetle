@@ -11,7 +11,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 
 ## Levers (6)
 
-- [CHL-0103 Wanting an answer just beyond reach](../levers/CHL-0103.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: Puzzles are designed both to make the player think and to guide them toward each new idea.
   - Effect: Guidance may leave players partly confident of a solution before finding it, and feeling close to an answer without having it may keep curiosity near its peak at moderate confidence.
   - Source: <https://store.steampowered.com/app/1260520/> ([all uses](../sources.md#source-ddfb4f477a3f))

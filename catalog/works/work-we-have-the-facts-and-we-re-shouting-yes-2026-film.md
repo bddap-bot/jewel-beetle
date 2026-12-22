@@ -11,7 +11,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 
 ## Levers (2)
 
-- [CHL-0104 Curiosity about an important unknown](../levers/CHL-0104.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: The overview lists four threads (a biology graduate's devastating loss, a pharmacological company's new product, something lurking in Earth's atmosphere, and humans turning to AI and the occult for answers); its tagline reads "I think I've been speaking to God through ChatGPT."
   - Effect: Leaving the nature of the atmospheric presence and its link to the other threads unstated may raise curiosity about an unknown the film marks as important.
   - Source: <https://www.themoviedb.org/movie/1887529> ([all uses](../sources.md#source-4c4a2e1d7ccb))

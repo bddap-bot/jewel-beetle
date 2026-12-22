@@ -36,7 +36,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
   - Feature: Survey respondents were asked why they listen to sad music. The reasons they chose included reminiscing about past events, places and people, and feeling closer to loved ones.
   - Effect: Choosing music tied to people from the past may bring a nostalgic sense of connection with those who are absent.
   - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC4907454/> ([all uses](../sources.md#source-f1d4f5d56927))
-- [CHL-0520 Having a snatch of a tune replay uninvited](../levers/CHL-0520.md)
+- [CHL-0520 Having a snatch of a tune or a line replay uninvited](../levers/CHL-0520.md)
   - Feature: Songs people know can replay in their heads, often on a loop and outside conscious control. In a week-long study, 30 people prompted at random times sang whatever music was in their heads.
   - Effect: A familiar tune may keep returning in snatches long after the listening has stopped.
   - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11411011/> ([all uses](../sources.md#source-29e56e7ba4f3))

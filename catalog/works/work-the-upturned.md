@@ -11,7 +11,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 
 ## Levers (7)
 
-- [CHL-0104 Curiosity about an important unknown](../levers/CHL-0104.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: The story with the inn's founder unravels a cosmic horror in which nothing is what it seems and every soul is in danger.
   - Effect: A looming unknown with high stakes may sustain curiosity about what is really happening.
   - Source: <https://store.steampowered.com/app/1717770/> ([all uses](../sources.md#source-115da9966946))

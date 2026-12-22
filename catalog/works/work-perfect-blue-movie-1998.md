@@ -43,7 +43,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
   - Feature: Mima discovers that Rumi's bedroom is a replica of her own, revealing Rumi as the author of the "Mima's Room" website, the doppelganger who directed the stalker, and the killer.
   - Effect: Learning who was behind the website, the murders and the double may lead viewers to reread earlier scenes with Rumi in mind.
   - Source: <https://en.wikipedia.org/wiki/Perfect_Blue> ([all uses](../sources.md#source-655ffd158709))
-- [CHL-0607 Doubting which parts of a story are real](../levers/CHL-0607.md)
+- [CHL-0607 Doubting which account to believe](../levers/CHL-0607.md)
   - Feature: The film blurs fantasy and reality. Mima struggles to tell her life from her acting work, sees an apparition of her former self and vaguely recalls a killing.
   - Effect: Scenes that may be life, performance or hallucination could leave viewers unsure what has really happened.
   - Source: <https://en.wikipedia.org/wiki/Perfect_Blue> ([all uses](../sources.md#source-655ffd158709))

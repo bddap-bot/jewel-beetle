@@ -11,7 +11,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 
 ## Levers (11)
 
-- [CHL-0104 Curiosity about an important unknown](../levers/CHL-0104.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: Reiko Tamura, a parasite driven to understand her kind's biology, origin and purpose, becomes pregnant as an experiment and studies the human baby she bears; the parasites are described as creatures of unknown origin.
   - Effect: Making the parasites' origin and purpose an open question that even a parasite pursues may sustain curiosity about an unknown the story treats as important.
   - Source: <https://en.wikipedia.org/wiki/List_of_Parasyte_characters> ([all uses](../sources.md#source-e3b91342f417))
@@ -47,7 +47,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
   - Feature: Through their experiences with humans, Migi and the parasite Reiko Tamura take on human traits such as love and sacrifice.
   - Effect: Seeing predators come to act with love and sacrifice may feel uplifting and prompt a wish to act with similar care.
   - Source: <https://en.wikipedia.org/wiki/Parasyte> ([all uses](../sources.md#source-5031929b91a4))
-- [CHL-0500 Feeling uneasy at a nearly human face](../levers/CHL-0500.md)
+- [CHL-0500 Feeling uneasy at a nearly human face or voice](../levers/CHL-0500.md)
   - Feature: Parasites replace people's brains and take over their bodies, and the reviewer notes their awful transformations; Shinichi's right hand becomes a talking, shape-shifting creature.
   - Effect: Human forms combined with parts that do not belong may feel eerie.
   - Source: <https://www.animenewsnetwork.com/review/parasyte-the-maxim/blu-ray-collection-1/.100387> ([all uses](../sources.md#source-2aa89fa33467))

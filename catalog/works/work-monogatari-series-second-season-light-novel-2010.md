@@ -11,7 +11,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 
 ## Levers (12)
 
-- [CHL-0104 Curiosity about an important unknown](../levers/CHL-0104.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: In Koimonogatari the con man searches Nadeko's home, notes that her parents never opened her closet, and later uses what she hid there to persuade her to give up her godhood; meanwhile Oshino remains missing.
   - Effect: A withheld secret that matters to resolving the threat on Koyomi's life may sustain curiosity about what the closet holds.
   - Source: <https://en.wikipedia.org/wiki/List_of_Monogatari_episodes> ([all uses](../sources.md#source-b77a531c6ea9))

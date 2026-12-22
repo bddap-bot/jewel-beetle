@@ -11,7 +11,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 
 ## Levers (10)
 
-- [CHL-0104 Curiosity about an important unknown](../levers/CHL-0104.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: The film draws on imagery and terms from Judaism, Christianity and the Kabbalah, which Anno incorporated to create atmosphere and suggest a deeper meaning, and critics compare its cryptic nature to 2001: A Space Odyssey.
   - Effect: Presenting the end of the world through unexplained symbols may raise curiosity about what the Human Instrumentality Project means.
   - Source: <https://en.wikipedia.org/wiki/The_End_of_Evangelion> ([all uses](../sources.md#source-89fa1ef2d042))

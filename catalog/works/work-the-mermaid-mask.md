@@ -11,7 +11,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 
 ## Levers (8)
 
-- [CHL-0103 Wanting an answer just beyond reach](../levers/CHL-0103.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: Three sets of optional hints, such as which room to explore or which clue to raise with someone, can each be switched on or off.
   - Effect: Partial hints can bring a solution close without giving it away, which may keep curiosity near its peak at moderate confidence.
   - Source: <https://punishedbacklog.com/the-mermaid-mask-review/> ([all uses](../sources.md#source-2c42c25b67b8))

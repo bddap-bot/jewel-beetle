@@ -35,17 +35,17 @@ class CatalogTest(unittest.TestCase):
         self.tables["works"].append(dict(self.work, **changes))
         self.tables["edges"].append(dict(self.edge, work=changes["id"]))
 
-    def run_check(self, awaiting=()):
+    def run_check(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
             for table, rows in self.tables.items():
                 (root / (table + ".jsonl")).write_text(
                     "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
-            return check(root, awaiting)
+            return check(root)
 
     def test_counts(self):
         self.assertEqual(self.run_check(),
-                         "levers=1 works=1 edges=1 redirects=1 samples=2 selected=1 unlinked=0")
+                         "levers=1 works=1 edges=1 redirects=1 samples=2 selected=1")
 
     def test_duplicates(self):
         for table, rows in self.tables.items():
@@ -155,20 +155,20 @@ class CatalogTest(unittest.TestCase):
                     dict(rows[2], rank=2, work="work-test"), dict(rows[3], rank=3),
                     dict(rows[4], rank=4)]
         self.rated(None, 1)
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
         self.rated(1, None, 2, 3)
         self.rating["rows"][-1]["work"] = None
         self.rating.update(status="complete", missing=None)
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
         self.rated(1, 2)
         self.rating.update(status="complete", missing=None, candidates=2)
         self.rating["rows"][1]["values"]["positive"] = None
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
         self.popularity.update(rows=self.popularity["rows"][:3], candidates=3)
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
         self.popularity.update(status="short", missing="Small pool", candidates=1,
                                rows=self.popularity["rows"][:1])
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
 
     def media(self, source):
         self.add_work(id="work-film", name="Film", kind="media")
@@ -181,7 +181,7 @@ class CatalogTest(unittest.TestCase):
             self.media(source)
             self.rating["rows"][0]["values"].update(ratings="50")
             with self.subTest(source=source):
-                self.assertTrue(self.run_check().endswith("samples=2 selected=2 unlinked=0"))
+                self.assertTrue(self.run_check().endswith("samples=2 selected=2"))
         for source in ("openlibrary", "tvmaze", "apple-podcasts"):
             self.setUp()
             self.media(source)
@@ -189,7 +189,7 @@ class CatalogTest(unittest.TestCase):
             self.popularity.update(metric="rating", order="source", status="unavailable",
                                    candidates=None, missing="Access wall", rows=[])
             with self.subTest(source=source, metric="popularity"):
-                self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
+                self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
         for source in ("openlibrary", "tvmaze"):
             self.setUp()
             self.media(source)
@@ -245,7 +245,7 @@ class CatalogTest(unittest.TestCase):
         ]:
             change()
             with self.subTest(rows=self.popularity["rows"]):
-                self.assertRegex(self.run_check(), "samples=2 selected=1 unlinked=0$")
+                self.assertRegex(self.run_check(), "samples=2 selected=1$")
         for message, change in [
             ("ranks contradict", lambda: listens("999", "1000")),
             ("ranks contradict", lambda: listens("5", "5", keys=albums[1::-1])),
@@ -277,25 +277,6 @@ class CatalogTest(unittest.TestCase):
             with self.subTest(message=message, rows=self.popularity["rows"]), \
                     self.assertRaisesRegex(ValueError, message):
                 self.run_check()
-
-    def test_awaiting_links(self):
-        self.media("tmdb")
-        self.tables["edges"].pop()
-        self.assertTrue(self.run_check({"r"}).endswith("selected=2 unlinked=1"))
-        with self.assertRaisesRegex(ValueError, r"works without links: \['work-film'\]"):
-            self.run_check()
-        self.tables["works"].append(dict(self.work, id="work-stray", name="Stray"))
-        with self.assertRaisesRegex(ValueError, r"works without links: \['work-stray'\]"):
-            self.run_check({"r"})
-        self.tables["works"].pop()
-        self.tables["samples"] += [dict(record, round="earlier") for record in self.tables["samples"]]
-        with self.assertRaisesRegex(ValueError, r"works without links: \['work-film'\]"):
-            self.run_check({"r"})
-        self.setUp()
-        for awaiting in ("r", "absent"):
-            with self.subTest(awaiting=awaiting), \
-                    self.assertRaisesRegex(ValueError, f"{awaiting} no longer awaits links"):
-                self.run_check({awaiting})
 
     def survey(self, source, metric, values):
         self.setUp()

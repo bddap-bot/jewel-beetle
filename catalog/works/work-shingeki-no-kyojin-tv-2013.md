@@ -11,7 +11,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 
 ## Levers (10)
 
-- [CHL-0104 Curiosity about an important unknown](../levers/CHL-0104.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: The series investigates the Titans' origins and history, with its backstory unfolding gradually; during the defense of Trost, Eren discovers that he can transform into a Titan.
   - Effect: Because the hidden truths decide whether humanity survives, withholding them may sustain strong curiosity even when viewers cannot guess the answer.
   - Source: <https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)> ([all uses](../sources.md#source-d982c4f8f674))

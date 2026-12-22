@@ -72,7 +72,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
   - Feature: People watch and enjoy sad films. A paper on sad music cites a study that linked viewers’ enjoyment of them to feeling moved.
   - Effect: Sadness on screen may please by moving the viewer.
   - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC5359245/> ([all uses](../sources.md#source-6de63e51279f))
-- [CHL-0601 Watching just one more episode](../levers/CHL-0601.md)
+- [CHL-0601 Wanting just one more episode or chapter](../levers/CHL-0601.md)
   - Feature: In an experiment with 76 Netflix users, half had autoplay switched off. Autoplay starts the next item after five seconds unless the viewer acts.
   - Effect: A next episode that starts by itself may carry viewers on. Those without autoplay watched about 21 fewer minutes a day.
   - Source: <https://arxiv.org/html/2412.16040v1> ([all uses](../sources.md#source-78f9823320d5))

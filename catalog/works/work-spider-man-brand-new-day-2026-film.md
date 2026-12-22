@@ -17,7 +17,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
   - Feature: Composer Michael Giacchino removed some notes from his established Spider-Man theme to represent the parts of Parker's life that he has lost.
   - Effect: Listeners who know the full theme may notice or mentally fill in the missing notes, an absence the score uses to signal loss.
   - Source: <https://en.wikipedia.org/wiki/Spider-Man:_Brand_New_Day> ([all uses](../sources.md#source-05c61f9f0020))
-- [CHL-0104 Curiosity about an important unknown](../levers/CHL-0104.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: The antagonist is an unidentified telepath who body-hops from person to person and attacks Department of Damage Control facilities while searching for something called "V-Max".
   - Effect: An unidentified villain with an unexplained target may raise curiosity about who the attacker is and what "V-Max" means, both of which drive the plot.
   - Source: <https://en.wikipedia.org/wiki/Spider-Man:_Brand_New_Day> ([all uses](../sources.md#source-05c61f9f0020))

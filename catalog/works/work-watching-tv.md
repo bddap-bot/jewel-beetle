@@ -64,7 +64,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
   - Feature: People follow true crime, on television and elsewhere. In a study with samples of 307 to 571 people, those with more morbid curiosity consumed more of it.
   - Effect: A detailed account of a real killing may draw viewers who want to look into something grim from a safe distance.
   - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC13353251/> ([all uses](../sources.md#source-ac694b2927cd))
-- [CHL-0601 Watching just one more episode](../levers/CHL-0601.md)
+- [CHL-0601 Wanting just one more episode or chapter](../levers/CHL-0601.md)
   - Feature: In focus groups with 25 binge-watchers in Taiwan, one participant described a strong urge to watch the next episode on finishing one, but less for shows picked casually.
   - Effect: The end of an episode may prompt some viewers of a favourite series to carry on longer than they planned.
   - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC9724272/> ([all uses](../sources.md#source-e6e5254375e3))

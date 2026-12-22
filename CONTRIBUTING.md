@@ -74,9 +74,7 @@ In `feature`, describe what the source shows the work does. In `effect`,
 explain how that feature could evoke the response; it is an inference unless
 the source measured the response. The evidence for the response itself
 belongs in the lever. Combine features for the same work and lever in one
-link. The catalog check fails while any work has no links, except works from a
-sampling round listed under `AWAITING_LINKS` in
-[check.py](catalog/check.py). Remove the round from that list once its works are linked. Links of
+link. The catalog check fails while any work has no links. Links of
 `work-cooperative-tabletop-role-play` also go on
 [its page](catalog/tabletop-session.md), which a test holds to the same levers.
 

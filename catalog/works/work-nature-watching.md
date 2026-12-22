@@ -11,7 +11,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 
 ## Levers (12)
 
-- [CHL-0103 Wanting an answer just beyond reach](../levers/CHL-0103.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: A bird identification guide advises first placing an unknown bird in a family or group, which leaves the observer halfway to naming the species.
   - Effect: Knowing the family but not the species may leave the name feeling just out of reach and sharpen the wish to find it.
   - Source: <https://www.audubon.org/magazine/how-identify-birds-8-clues-kenn-kaufman> ([all uses](../sources.md#source-9da6b79e4aee))

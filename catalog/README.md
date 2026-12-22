@@ -87,5 +87,4 @@ point all redirects directly at the survivor.
 
 The check fails if a link, sample or redirect names a missing record, if an
 ID appears twice, if a lever number is skipped without a redirect, if a lever or
-link has no source, or if any work has no links. It reports as
-`unlinked` the works of a [recorded round still to be decomposed](../CONTRIBUTING.md#select-and-link-examples).
+link has no source, or if any work has no links.

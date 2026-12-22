@@ -11,11 +11,11 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 
 ## Levers (2)
 
-- [CHL-0104 Curiosity about an important unknown](../levers/CHL-0104.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: Three strangers wander separate paths through a mysterious jungle, trapped in an endless cycle, until a mysterious young boy appears and reality begins to blur in a psychological-horror nightmare.
   - Effect: The unexplained loop and the boy's unknown role pose a central mystery that may sustain curiosity about what is really happening.
   - Source: <https://www.themoviedb.org/movie/1884434> ([all uses](../sources.md#source-00c41bc1453e))
-- [CHL-0607 Doubting which parts of a story are real](../levers/CHL-0607.md)
+- [CHL-0607 Doubting which account to believe](../levers/CHL-0607.md)
   - Feature: Three strangers are trapped in an endless cycle in a jungle, and reality begins to blur after they meet a mysterious boy.
   - Effect: Blurred reality inside a repeating cycle may make viewers doubt which events are really taking place.
   - Source: <https://www.themoviedb.org/movie/1884434-zew-shaan> ([all uses](../sources.md#source-ee7c605aeb7f))

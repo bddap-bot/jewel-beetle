@@ -924,7 +924,7 @@ Show the obstacle first and supply the means to overcome it later, so the player
 
 - Sources: [What Video Games Have to Teach Us About Learning and Literacy](<https://us.macmillan.com/books/9781403984531/whatvideogameshavetoteachusaboutlearningandliteracy>); [Boss Keys](<https://www.youtube.com/playlist?list=PLc38fcMFcV_ul4D6OChdWhsNsYY3NA5B2>)
 - Evidence: account
-- Levers: CHL-0104 Curiosity about an important unknown; CHL-0383 Having unfinished business intrude after play
+- Levers: CHL-0103 Wanting to know the answer; CHL-0383 Having unfinished business intrude after play
 - Works: none
 - Check: Do players run into the obstacle a new tool overcomes before they are given the tool?
   - Pass: On receiving the tool, testers name a place or problem they want to use it on, and head there without being told.
@@ -1780,7 +1780,7 @@ Real names, places and ideas inside a game send curious players to look them up,
 
 - Sources: [Extra Credits](<https://www.youtube.com/@ExtraCredits>)
 - Evidence: account
-- Levers: CHL-0104 Curiosity about an important unknown; CHL-0612 Enjoying learning something for its own sake
+- Levers: CHL-0103 Wanting to know the answer; CHL-0612 Enjoying learning something for its own sake
 - Works: none
 - Check: Does a teaching game use the subject's real names, places and ideas, and point to where players can read more about them?
   - Pass: A curious player can take a name from the game, look it up outside and find the real thing, and some testers do so or say that they mean to.
@@ -3070,7 +3070,7 @@ Progress can be gated by what the player understands rather than items or stats,
 
 - Sources: [Outer Wilds: A Game of Curiosity-Driven Space Exploration](<https://sbekumod.github.io/Assets/OWtesi.pdf>); [Curiosity-driven exploration in Outer Wilds (MEGA+MIGS 2019)](<https://www.youtube.com/watch?v=LUsEPztTrq8>); [Sparking Curiosity-Driven Exploration Through Narrative in 'Outer Wilds'](<https://www.youtube.com/watch?v=QaGu9tGCNbI>); [The Making of Outer Wilds - Documentary](<https://www.youtube.com/watch?v=LbY0mBXKKT0>)
 - Evidence: account
-- Levers: CHL-0103 Wanting an answer just beyond reach; CHL-0104 Curiosity about an important unknown; CHL-0117 Pleasure when an explanation clicks
+- Levers: CHL-0103 Wanting to know the answer; CHL-0117 Pleasure when an explanation clicks
 - Works: none
 - Check: Where understanding is meant to be the progression, could a player who already knew what the game teaches go straight through its gates with no added item or stat?
   - Pass: On a fresh save, someone who has finished the game passes a gate that stopped them the first time, using only what they learned, and new players name something they want to find out next.
@@ -3082,7 +3082,7 @@ Curiosity grows when players can see that something is there and roughly what it
 
 - Sources: [Outer Wilds: A Game of Curiosity-Driven Space Exploration](<https://sbekumod.github.io/Assets/OWtesi.pdf>); [What Makes Things Fun to Learn? Heuristics for Designing Instructional Computer Games](<https://doi.org/10.1145/800088.802839>); [Why We Play Games: Four Keys to More Emotion Without Story](<https://killscreen.com/content/files/xeodesign_whyweplaygames.pdf>)
 - Evidence: account
-- Levers: CHL-0103 Wanting an answer just beyond reach; CHL-0510 Wanting to see around the bend; CHL-0596 Roaming open terrain to see what is there
+- Levers: CHL-0103 Wanting to know the answer; CHL-0510 Wanting to see around the bend; CHL-0596 Roaming open terrain to see what is there
 - Works: Hollow Knight
 - Check: Can players see that something undiscovered is there, and roughly what sort of thing it is, before they learn the answer?
   - Pass: Asked what they have not yet found, testers point to a gap, a silhouette or an unfinished edge and offer a guess about it, without being able to say for certain.
@@ -3214,7 +3214,7 @@ People enjoy not knowing for as long as they believe they can find out, so let a
 
 - Sources: [DiGRA Digital Library](<https://dl.digra.org/>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: CHL-0103 Wanting an answer just beyond reach; CHL-0138 Expecting to succeed on the next attempt; CHL-0196 Speeding up near a reward threshold
+- Levers: CHL-0103 Wanting to know the answer; CHL-0138 Expecting to succeed on the next attempt; CHL-0196 Speeding up near a reward threshold
 - Works: none
 - Check: Does a failed or incomplete attempt still show the solver something new or mark part of the way as done?
   - Pass: Between attempts, testers who have not solved the puzzle can say what they have ruled out or settled, and their next try differs because of it.
@@ -3418,7 +3418,7 @@ Let a character, picture or exhibit mention somewhere remarkable and leave it th
 
 - Sources: [Outer Wilds: A Game of Curiosity-Driven Space Exploration](<https://sbekumod.github.io/Assets/OWtesi.pdf>)
 - Evidence: account
-- Levers: CHL-0103 Wanting an answer just beyond reach
+- Levers: CHL-0103 Wanting to know the answer
 - Works: none
 - Check: Does the game mention remarkable places, through a character, picture or exhibit, without telling the player to go there?
   - Pass: Some testers set out for a place they have only heard of or seen pictured, and explain the trip as their own wish to see it, with no task recorded for it.

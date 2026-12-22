@@ -11,7 +11,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 
 ## Levers (5)
 
-- [CHL-0104 Curiosity about an important unknown](../levers/CHL-0104.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: A mysterious golden letter with unknown contents is sent to a select few people, introduced with a line warning that the reader is not prepared for the truth.
   - Effect: An unknown framed as important and unsettling may evoke curiosity even when little can be guessed.
   - Source: <https://store.steampowered.com/app/1698960/> ([all uses](../sources.md#source-441dc9e4928a))

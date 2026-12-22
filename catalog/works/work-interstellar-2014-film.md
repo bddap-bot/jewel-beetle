@@ -21,7 +21,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
   - Feature: Hans Zimmer's score features the 1926 Harrison & Harrison organ of the Temple Church in London, and reviewers describe its "brassy, Strauss-ian crescendos" and reverberating pipe-organ chords "rattling our teeth".
   - Effect: Long swelling organ and orchestral crescendos may be heard as louder than equally loud passages that fade away.
   - Source: <https://en.wikipedia.org/wiki/Interstellar_(soundtrack)> ([all uses](../sources.md#source-0ae28370bdc4))
-- [CHL-0104 Curiosity about an important unknown](../levers/CHL-0104.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: Dust patterns in Murph's bedroom, which she attributes to a ghost, turn out to be a gravitational anomaly, and a wormhole near Saturn has apparently been placed by an unknown intelligence on which humanity's survival depends.
   - Effect: Leaving the source of the anomaly and the wormhole unexplained while the fate of the species rides on them may sustain curiosity about an unknown that matters within the story.
   - Source: <https://en.wikipedia.org/wiki/Interstellar_(film)> ([all uses](../sources.md#source-0841c79e3a6b))

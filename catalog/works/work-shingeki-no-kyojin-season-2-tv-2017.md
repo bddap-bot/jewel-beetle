@@ -11,7 +11,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 
 ## Levers (12)
 
-- [CHL-0104 Curiosity about an important unknown](../levers/CHL-0104.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: A Titan is found sealed inside Wall Sina and a cult pastor refuses to explain it, Titans appear inside Wall Rose although no breach is found, and a talking, apelike Beast Titan captures a soldier and studies his gear.
   - Effect: Unexplained facts bearing on whether humanity's walls protect anyone may raise curiosity about an important unknown.
   - Source: <https://en.wikipedia.org/wiki/Attack_on_Titan_season_2> ([all uses](../sources.md#source-5f2e695910cc))

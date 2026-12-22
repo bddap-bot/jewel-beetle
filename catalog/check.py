@@ -211,8 +211,6 @@ SOURCES = {
     "apple-podcasts": ("media", "source", "stars"),
     **dict.fromkeys(SURVEYS, ("activity", "survey", "survey"))}
 MUSICBRAINZ_ID = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
-# Rounds recorded before their works were decomposed. Remove a round once its works have links.
-AWAITING_LINKS = {"media-3"}
 STATUSES = ("complete", "short", "partial", "unavailable")
 
 
@@ -304,10 +302,10 @@ def sample(record, works, mapped, lists):
                 "short list with unread candidates")
 
 
-def check(root, awaiting=AWAITING_LINKS):
+def check(root):
     levers, works, retired, edges = set(), {}, set(), set()
     names = {"levers": set(), "works": set()}
-    lists, mapped, rounds, surveyed, selected = set(), {}, {}, {}, {}
+    lists, mapped, rounds, surveyed = set(), {}, {}, {}
 
     def lever(row):
         add_unique(levers, lever_id(row["id"]))
@@ -335,8 +333,6 @@ def check(root, awaiting=AWAITING_LINKS):
         sample(record, works, mapped, lists)
         require(rounds.setdefault(record["round"], record["n"]) == record["n"],
                 "N differs within a round")
-        selected.setdefault(record["round"], set()).update(
-            row["work"] for row in record["rows"] if row["work"])
         if record["order"] == "survey":
             source = SURVEY_OF[record["category"]]
             surveyed.setdefault((record["round"], source), set()).add(record["category"])
@@ -362,14 +358,9 @@ def check(root, awaiting=AWAITING_LINKS):
     for expected, number in enumerate(sorted(numbers), 1):
         require(number == expected, f"CHL-{expected:04} is neither current nor redirected")
     validate("edges", "work lever feature effect source", edge)
+    unlinked = sorted(works.keys() - {work for work, _ in edges})
+    require(not unlinked, f"works without links: {unlinked}")
     validate("samples", "", ranking)
-    unlinked = works.keys() - {work for work, _ in edges}
-    for round_ in awaiting:
-        require(selected.get(round_, set()) & unlinked, f"{round_} no longer awaits links")
-    decomposed = set().union(*(ids for round_, ids in selected.items() if round_ not in awaiting))
-    exempt = set().union(*(selected[round_] for round_ in awaiting)) - decomposed
-    missing = sorted(unlinked - exempt)
-    require(not missing, f"works without links: {missing}")
     for round_, category, _ in lists:
         require({(round_, category, metric) for metric in ("popularity", "rating")} <= lists,
                 f"{round_} {category} lacks a metric")
@@ -377,7 +368,7 @@ def check(root, awaiting=AWAITING_LINKS):
         missing = SURVEYS[source]["groups"].keys() - categories
         require(not missing, f"{round_} lacks groups {sorted(missing)}")
     return (f"levers={len(levers)} works={len(works)} edges={len(edges)} redirects={len(retired)} "
-            f"samples={len(lists)} selected={len(set(mapped.values()))} unlinked={len(unlinked)}")
+            f"samples={len(lists)} selected={len(set(mapped.values()))}")
 
 
 if __name__ == "__main__":

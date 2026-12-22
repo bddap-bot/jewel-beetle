@@ -11,7 +11,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 
 ## Levers (10)
 
-- [CHL-0104 Curiosity about an important unknown](../levers/CHL-0104.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: Kaneki joins Aogiri Tree, the militant ghoul organization that abducted and tortured him, and his friends are left to question his true motive and loyalty.
   - Effect: Withholding why the protagonist has sided with his captors may invite curiosity about an unknown central to the season.
   - Source: <https://myanimelist.net/anime/27899/Tokyo_Ghoul_%E2%88%9AA> ([all uses](../sources.md#source-7ef3cdc1b5c7))

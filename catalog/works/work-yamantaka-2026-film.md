@@ -11,7 +11,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 
 ## Levers (3)
 
-- [CHL-0104 Curiosity about an important unknown](../levers/CHL-0104.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: A mysterious woman dressed in black arrives at an isolated village house where a girl lives with her grandmother, and her true nature remains unknown; the film's tagline is "Even death knows fear".
   - Effect: Leaving the identity of a lethal presence unexplained may arouse curiosity about something the story makes important.
   - Source: <https://www.themoviedb.org/movie/1886833> ([all uses](../sources.md#source-00d1a1642e62))

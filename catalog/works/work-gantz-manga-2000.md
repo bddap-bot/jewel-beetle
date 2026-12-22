@@ -11,7 +11,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 
 ## Levers (7)
 
-- [CHL-0104 Curiosity about an important unknown](../levers/CHL-0104.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: A hidden "catastrophe countdown" on the black sphere points to a global threat, and although an advanced alien species is eventually revealed to have provided Gantz to humanity, their motives remain a mystery.
   - Effect: Withholding why the game exists while the countdown points to a global threat may sustain curiosity about an important unknown.
   - Source: <https://en.wikipedia.org/wiki/Gantz> ([all uses](../sources.md#source-aaae62744620))

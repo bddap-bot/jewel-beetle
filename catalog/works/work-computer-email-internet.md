@@ -12,7 +12,7 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 
 ## Levers (14)
 
-- [CHL-0103 Wanting an answer just beyond reach](../levers/CHL-0103.md)
+- [CHL-0103 Wanting to know the answer](../levers/CHL-0103.md)
   - Feature: Clickbait headlines give readers enough information to raise a question and hold back the answer until they click.
   - Effect: A headline that leaves only one piece missing may make the answer feel close and worth a click.
   - Source: <https://en.wikipedia.org/wiki/Clickbait> ([all uses](../sources.md#source-03aceafd92cb))
