@@ -9,7 +9,7 @@ the catalog that evoke those levers, by their `work-` IDs.
 From the repository root, list the sources in rank order with
 `jq -c '{rank,id,title}' manual/sources.jsonl` and the principles with
 `jq -c '{id,name}' manual/principles.jsonl`. Run `python3 manual/check.py`
-to check both files and their links to the catalog offline and print the
+to check the files and their links to the catalog offline and print the
 principle counts per chapter and per evidence grade, or `./build` for the
 complete suite.
 
@@ -22,6 +22,14 @@ nonblank.
 | --- | --- |
 | sources.jsonl | `id` (src- followed by a lowercase slug), `title` (unique), `type` (book, talk, postmortem, essay, blog, paper, framework, patterns, video, course, thesis, community, commentary or wiki), `author`, `year` (integer, first publication; for a blog or channel the year it began), `url` (unique), `access`, `authority` (what it is authoritative on), `quality` (how tested and transferable its knowledge is, and its weaknesses), `rank` (integer). |
 | principles.jsonl | `id` (GDP-NNNN), `name` (unique), `statement`, `sources` (nonempty array of source IDs), `levers` (array of lever IDs present in the catalog, empty where none fits; a merged lever's retired ID fails the check until the principle names the survivor), `works` (array of work IDs in the catalog, empty where none fits; each has an edge in `catalog/edges.jsonl` to at least one of the principle's levers), `example` (a concrete game showing the principle), `fails` (when following it goes wrong), `check` (object with exactly `question`, `pass` and `fail`), `chapter`, `evidence`. |
+| redirects.jsonl | `from` (the retired ID of a principle merged into another), `to` (the ID of the principle that now covers it, never itself retired). |
+
+When two principles say the same thing, merge them into the one with the
+lower ID, keep what only the other said, and record the retired ID in
+`redirects.jsonl`, pointing earlier redirects at the survivor too. Give a
+new principle the next integer above every current and retired ID; the
+checker reports a skipped or unrecorded one. Any principle ID mentioned in a
+principle's text must be a current one.
 
 `check` turns the principle into a test of one level or game, or of the team
 making it. `question` is worded so that yes means the principle is met,
@@ -33,7 +41,8 @@ where following the principle goes wrong.
 `chapter` places a principle in one chapter, in reading order:
 `difficulty-learning`, `motivation`, `teaching`, `decisions-systems`, `feel`,
 `exploration-puzzles`, `level-design`, `narrative-fiction`,
-`social-multiplayer` or `process`.
+`social-multiplayer` or `process`. `difficulty-learning` covers learning to play
+the game, `teaching` games meant to teach something outside themselves.
 
 `evidence` grades the strongest support among its sources: `study` (a
 measured study or experiment), `postmortems` (consistent reports across

@@ -25,11 +25,13 @@ class ManualTest(unittest.TestCase):
         self.edges = [dict(work="work-chess", lever="CHL-0001"),
                       dict(work="work-half-life-2", lever="CHL-0002"),
                       dict(work="work-working", lever="CHL-0001")]
+        self.redirects = []
         self.tables = dict(sources=[self.source, self.other], principles=[self.principle])
 
     def write_tables(self, root):
         for table, rows in [*self.tables.items(), ("levers", self.levers),
-                            ("works", self.works), ("edges", self.edges)]:
+                            ("works", self.works), ("edges", self.edges),
+                            ("redirects", self.redirects)]:
             (root / (table + ".jsonl")).write_text(
                 "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
 
@@ -39,8 +41,8 @@ class ManualTest(unittest.TestCase):
             self.write_tables(root)
             return check(root, root)
 
-    def summary(self, levers=1, works=1):
-        return (f"sources=2 principles=1 cited=1 levers={levers} works={works}\n"
+    def summary(self, levers=1, works=1, redirects=0):
+        return (f"sources=2 principles=1 cited=1 levers={levers} works={works} redirects={redirects}\n"
                 "chapter difficulty-learning=0 motivation=0 teaching=0 decisions-systems=0 "
                 "feel=1 exploration-puzzles=0 level-design=0 narrative-fiction=0 "
                 "social-multiplayer=0 process=0\n"
@@ -107,6 +109,7 @@ class ManualTest(unittest.TestCase):
             (self.source, "url", self.other["url"]), (self.source, "title", " other "),
             (self.source, "quality", " "), (self.source, "rank", 2), (self.source, "rank", True),
             (self.principle, "id", "GDP-0000"), (self.principle, "id", "GDP-1"),
+            (self.principle, "id", "GDP-00012"),
             (self.principle, "sources", []), (self.principle, "sources", "src-test-book"),
             (self.principle, "sources", ["src-test-book", "src-test-book"]),
             (self.principle, "levers", ["CHL-0001", "CHL-0001"]),
@@ -151,6 +154,60 @@ class ManualTest(unittest.TestCase):
                     row[key] = original
                     self.principle["sources"] = ["src-test-book"]
 
+    def test_redirects_lead_to_active_principles(self):
+        self.redirects += [{"from": "GDP-0002", "to": "GDP-0001"}, {"from": "GDP-0003", "to": "GDP-0001"}]
+        self.assertEqual(self.run_check(), self.summary(redirects=2))
+        for row, message in [
+            ({"from": "GDP-0004", "to": "GDP-0005"}, "redirect to missing or retired GDP-0005"),
+            ({"from": "GDP-0004", "to": "GDP-0002"}, "redirect to missing or retired GDP-0002"),
+            ({"from": "GDP-0004", "to": "GDP-0004"}, "redirect to missing or retired GDP-0004"),
+            ({"from": "GDP-0001", "to": "GDP-0001"}, "active ID GDP-0001 retired"),
+            ({"from": "GDP-0002", "to": "GDP-0001"}, "duplicate GDP-0002"),
+            ({"from": "GDP-4", "to": "GDP-0001"}, "invalid principle ID GDP-4"),
+            ({"from": 4, "to": "GDP-0001"}, "empty or invalid from"),
+            ({"from": "GDP-0004", "to": None}, "empty or invalid to"),
+            ({"from": "GDP-0004", "to": "GDP-0001", "why": "Same"}, r"check fields \['why'\]"),
+        ]:
+            self.redirects.append(row)
+            with self.subTest(row=row), self.assertRaisesRegex(ValueError, rf"redirects\.jsonl:3: {message}"):
+                self.run_check()
+            self.redirects.pop()
+
+    def test_merge_keeps_the_lower_id(self):
+        self.principle["id"] = "GDP-0002"
+        self.redirects.append({"from": "GDP-0001", "to": "GDP-0002"})
+        with self.assertRaisesRegex(ValueError, r"redirects\.jsonl:1: GDP-0001 must redirect to a lower ID, not GDP-0002$"):
+            self.run_check()
+
+    def test_every_id_is_current_or_retired(self):
+        self.tables["principles"].append(dict(self.principle, id="GDP-0003", name="Third"))
+        with self.assertRaisesRegex(ValueError, r"neither current nor retired: \['GDP-0002'\]"):
+            self.run_check()
+        self.redirects.append({"from": "GDP-0002", "to": "GDP-0001"})
+        self.assertIn(" redirects=1\n", self.run_check())
+        self.redirects.append({"from": "GDP-0006", "to": "GDP-0001"})
+        with self.assertRaisesRegex(ValueError, r"neither current nor retired: \['GDP-0004', 'GDP-0005'\]"):
+            self.run_check()
+        self.redirects.clear()
+        self.tables["principles"] = [dict(self.principle, id="GDP-0002")]
+        with self.assertRaisesRegex(ValueError, r"neither current nor retired: \['GDP-0001'\]"):
+            self.run_check()
+
+    def test_principle_cites_only_active_principles(self):
+        self.redirects.append({"from": "GDP-0002", "to": "GDP-0001"})
+        self.tables["principles"].append(dict(self.principle, id="GDP-0003", name="Third"))
+        self.principle["fails"] = "See GDP-0003"
+        self.assertIn(" principles=2 ", self.run_check())
+        for item in ("GDP-0002", "GDP-0004", "GDP-00031"):
+            for key in ("name", "statement", "example", "fails", "check"):
+                original = self.principle[key]
+                cite = f"As in {item}."
+                self.principle[key] = dict(original, fail=cite) if key == "check" else cite
+                with self.subTest(item=item, key=key), self.assertRaisesRegex(
+                        ValueError, f"GDP-0001 cites missing or retired {item}$"):
+                    self.run_check()
+                self.principle[key] = original
+
     def test_empty_principles(self):
         self.tables["principles"] = []
         with self.assertRaisesRegex(ValueError, "no principles"):
@@ -162,7 +219,8 @@ class ManualTest(unittest.TestCase):
             self.write_tables(root)
             for name, line in [("sources", '{"id": 1, "id": 2}'), ("principles", "{"),
                                ("levers", '{"name": "No ID"}'), ("works", '{"id": "work-go"}'),
-                               ("edges", '{"work": "work-chess"}')]:
+                               ("edges", '{"work": "work-chess"}'),
+                               ("redirects", '{"from": "GDP-0002"}')]:
                 path = root / (name + ".jsonl")
                 original = path.read_text(encoding="utf-8")
                 path.write_text(original + line + "\n", encoding="utf-8")
@@ -235,7 +293,7 @@ class ManualTest(unittest.TestCase):
             dict(self.principle, id="GDP-0003", name="Third", levers=["CHL-0002"],
                  works=["work-half-life-2"]),
             dict(self.principle, id="GDP-0004", name="Fourth", works=[])]
-        self.assertIn(" levers=2 works=2\n", self.run_check())
+        self.assertIn(" levers=2 works=2 redirects=0\n", self.run_check())
         self.tables["principles"][-1]["example"] = "Chess"
         with self.assertRaisesRegex(ValueError, "jsonl:4: example of GDP-0004 names work-chess"):
             self.run_check()

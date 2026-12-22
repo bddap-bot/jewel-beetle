@@ -34,6 +34,11 @@ def references(value, key, known):
     return seen
 
 
+def principle_id(key):
+    catalog.require(re.fullmatch(r"GDP-(?!0000$)[0-9]{4}", key), f"invalid principle ID {key}")
+    return key
+
+
 def naming(name):
     return re.compile(rf"(?<!\w){re.escape(catalog.normalized(name))}(?!\w)")
 
@@ -42,6 +47,7 @@ def check(root, catalog_root):
     works, games, evoked, linked = set(), {}, {}, set()
     levers, sources, titles, urls, ranks = set(), set(), set(), set(), []
     principles, names, cited, used = set(), set(), set(), set()
+    retired, mentions = set(), []
     per_chapter, per_evidence = dict.fromkeys(CHAPTERS, 0), dict.fromkeys(EVIDENCE, 0)
 
     def lever(row):
@@ -79,8 +85,8 @@ def check(root, catalog_root):
                             "evidence")
         for key in ("id", "name", "statement", "example", "fails"):
             catalog.text(row[key], key)
-        catalog.require(re.fullmatch(r"GDP-(?!0000$)[0-9]{4}", row["id"]), "invalid principle ID")
-        catalog.add_unique(principles, row["id"])
+        catalog.add_unique(principles, principle_id(row["id"]))
+        mentions.extend((row["id"], item) for item in re.findall(r"GDP-[0-9]+", json.dumps(row)))
         catalog.add_unique(names, catalog.normalized(row["name"]))
         catalog.require(row["sources"], "principle without sources")
         cited.update(references(row["sources"], "source", sources))
@@ -103,6 +109,14 @@ def check(root, catalog_root):
         per_chapter[row["chapter"]] += 1
         per_evidence[row["evidence"]] += 1
 
+    def redirect(row):
+        catalog.fields(row, "from to")
+        old, new = (principle_id(catalog.text(row[key], key)) for key in ("from", "to"))
+        catalog.add_unique(retired, old)
+        catalog.require(old not in principles, f"active ID {old} retired")
+        catalog.require(new in principles, f"redirect to missing or retired {new}")
+        catalog.require(new < old, f"{old} must redirect to a lower ID, not {new}")
+
     validate(catalog_root / "levers.jsonl", lever)
     validate(catalog_root / "works.jsonl", work)
     validate(catalog_root / "edges.jsonl", edge)
@@ -111,9 +125,15 @@ def check(root, catalog_root):
                     "sources must be listed by rank 1, 2, 3, ...")
     validate(root / "principles.jsonl", principle)
     catalog.require(principles, "no principles")
+    validate(root / "redirects.jsonl", redirect)
+    known = principles | retired
+    gaps = {f"GDP-{number:04}" for number in range(1, int(max(known)[4:]))} - known
+    catalog.require(not gaps, f"neither current nor retired: {sorted(gaps)}")
+    for citing, item in mentions:
+        catalog.require(item in principles, f"{citing} cites missing or retired {item}")
     return "\n".join([
         f"sources={len(sources)} principles={len(principles)} cited={len(cited)} "
-        f"levers={len(used)} works={len(linked)}",
+        f"levers={len(used)} works={len(linked)} redirects={len(retired)}",
         "chapter " + " ".join(f"{key}={value}" for key, value in per_chapter.items()),
         "evidence " + " ".join(f"{key}={value}" for key, value in per_evidence.items()),
     ])
