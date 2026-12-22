@@ -1,9 +1,10 @@
 import json
+import re
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from check import check
+from check import SURVEYS, check
 
 
 class CatalogTest(unittest.TestCase):
@@ -194,54 +195,117 @@ class CatalogTest(unittest.TestCase):
     def survey(self, source, metric, values):
         self.setUp()
         self.tables["works"].append(dict(self.work, id="work-act", name="Act", kind="activity"))
-        column = {"drm-2004": dict(popularity="proportion", rating="positive_affect"),
-                  "mappiness-2025": dict(popularity="response_share",
-                                         rating="happiness_coefficient")}[source][metric]
+        column, floor, category = {
+            ("drm-2004", "popularity"): ("proportion", "0.00", "Rest and reflection"),
+            ("drm-2004", "rating"): ("positive_affect", "0.00", "Rest and reflection"),
+            ("mappiness-2025", "popularity"): ("response_share", "0.00%", "Arts, hobbies and games"),
+            ("mappiness-2025", "rating"): ("happiness_coefficient", "-99.99", "Arts, hobbies and games"),
+        }[source, metric]
+        groups = SURVEYS[source]["groups"]
+        category = "Activities: " + category
+        rest = groups[category] - {number for number, _ in values}
         rows = [dict(self.popularity["rows"][0], id=f"{source}:{number}", position=number,
                      values={column: value}, rank=rank, work="work-act" if rank == 1 else None)
-                for rank, (number, value) in enumerate(values, 1)]
-        self.popularity.update(metric=metric, order="survey", n=1, candidates=4, rows=rows)
-        self.rating.update(metric="rating" if metric == "popularity" else "popularity", n=1)
+                for rank, (number, value) in enumerate(
+                    values + [(number, floor) for number in sorted(rest)], 1)]
+        self.popularity.update(category=category, metric=metric, order="survey", n=1,
+                               candidates=len(groups[category]), rows=rows)
+        self.tables["samples"][:] = [self.popularity] + [
+            dict(self.rating, category=group, metric=other, order="survey", n=1, candidates=len(numbers))
+            for group, numbers in groups.items() for other in ("popularity", "rating")
+            if (group, other) != (category, metric)]
 
     def test_survey_order(self):
         drm, app = "drm-2004", "mappiness-2025"
         for source, metric, values in [
-            (drm, "popularity", [(3, "1.00"), (2, "0.90"), (16, "0.90")]),
-            (drm, "rating", [(3, "6.00"), (2, "0.25")]),
-            (app, "popularity", [(40, "10.00%"), (3, "9.00%"), (10, "9.00%")]),
-            (app, "rating", [(3, "12.66"), (2, "0.30"), (1, "-1.61"), (4, "-18.36")]),
+            (drm, "popularity", [(4, "1.00"), (3, "0.90"), (11, "0.90")]),
+            (drm, "rating", [(4, "6.00"), (3, "0.25")]),
+            (app, "popularity", [(40, "10.00%"), (29, "9.00%"), (35, "9.00%")]),
+            (app, "rating", [(29, "12.66"), (28, "0.30"), (37, "-1.61"), (35, "-18.36")]),
         ]:
             self.survey(source, metric, values)
             with self.subTest(source=source, metric=metric):
-                self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=1"))
-        for source, metric, values in [
-            (drm, "popularity", [(3, "0.90"), (2, "1.00")]), (drm, "popularity", [(3, "0.90"), (2, "0.90")]),
-            (drm, "popularity", [(3, "1.00"), (10, "0.90"), (2, "0.90")]), (drm, "popularity", [(17, "1.00"), (2, "0.90")]),
-            (drm, "popularity", [(2, "0.90"), (3, "0.90")]), (drm, "popularity", [(3, "1.01"), (2, "0.80")]),
-            (drm, "rating", [(3, "6.01"), (2, "5.00")]), (drm, "popularity", [(3, "0.901"), (2, "0.80")]),
-            (drm, "rating", [(3, "10.90"), (2, "5.00")]), (drm, "popularity", [(3, "1_00"), (2, "0.80")]), (drm, "popularity", [(3, "0001"), (2, "0.80")]),
-            (drm, "popularity", [(3, ".90"), (2, "0.80")]), (drm, "popularity", [(3, None), (2, "0.80")]),
-            (drm, "rating", [(3, "5.001"), (2, "5.00")]), (drm, "rating", [(3, "5_00"), (2, "5.00")]),
-            (app, "popularity", [(3, "9.00%"), (2, "10.00%")]), (app, "popularity", [(41, "2.00%"), (2, "1.00%")]),
-            (app, "popularity", [(3, "2.00"), (2, "1.00")]), (app, "popularity", [(3, "100.01%"), (2, "1.00%")]),
-            (app, "popularity", [(3, "2.00%"), (2, "-1.00%")]), (app, "popularity", [(3, "02.00%"), (2, "1.00%")]),
-            (app, "popularity", [(3, "2.001%"), (2, "1.00%")]), (app, "popularity", [(3, "2_00%"), (2, "1.00%")]),
-            (app, "rating", [(3, "-2.00"), (2, "-1.00")]), (app, "rating", [(3, "2.00***"), (2, "1.00")]),
-            (app, "rating", [(3, "100.01"), (2, "1.00")]), (app, "rating", [(3, "02.00"), (2, "1.00")]),
-            (app, "rating", [(3, "2.001"), (2, "1.00")]), (app, "rating", [(3, "2_00"), (2, "1.00")]),
+                self.assertIn("selected=1 unlinked=1", self.run_check())
+        order, form = "contradict", "invalid"
+        for message, source, metric, values in [
+            (order, drm, "popularity", [(4, "0.90"), (3, "1.00")]),
+            (order, drm, "popularity", [(4, "0.90"), (3, "0.90")]),
+            (order, drm, "popularity", [(4, "1.00"), (11, "0.90"), (3, "0.90")]),
+            (order, app, "popularity", [(29, "9.00%"), (28, "10.00%")]),
+            (order, app, "rating", [(29, "-2.00"), (28, "-1.00")]),
+            *[(form, drm, "popularity", [(4, value)])
+              for value in ("1.01", "0.901", "0001", "1_00", ".90", None)],
+            *[(form, drm, "rating", [(4, value)]) for value in ("6.01", "10.90", "5.001", "5_00")],
+            *[(form, app, "popularity", [(29, value)])
+              for value in ("2.00", "100.01%", "-1.00%", "02.00%", "2.001%", "2_00%")],
+            *[(form, app, "rating", [(29, value)])
+              for value in ("2.00***", "100.01", "02.00", "2.001", "2_00")],
         ]:
             self.survey(source, metric, values)
-            with self.subTest(source=source, metric=metric, values=values), self.assertRaises(ValueError):
+            with self.subTest(source=source, metric=metric, values=values), \
+                    self.assertRaisesRegex(ValueError, message):
                 self.run_check()
-        for change in [lambda rows: rows[0].update(position=4),
-                       lambda rows: [row.update(id=f"steam:{row['position']}", work=row["work"] and "work-test")
-                                     for row in rows],
-                       lambda rows: rows[0].update(values=dict(positive_affect="1.00")),
-                       lambda rows: self.tables["works"][-1].update(kind="media")]:
-            self.survey(drm, "popularity", [(3, "1.00"), (2, "0.90")])
+        for message, change in [
+            ("position differs", lambda rows: rows[0].update(position=5)),
+            ("invalid proportion", lambda rows: rows[0].update(values=dict(positive_affect="1.00"))),
+            ("no activity work", lambda rows: self.tables["works"][-1].update(kind="media")),
+        ]:
+            self.survey(drm, "popularity", [(4, "1.00"), (3, "0.90")])
             change(self.popularity["rows"])
-            with self.subTest(change=change), self.assertRaises(ValueError):
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
                 self.run_check()
+
+    def test_survey_groups(self):
+        def drop(**changes):
+            del self.popularity["rows"][1]
+            for rank, row in enumerate(self.popularity["rows"], 1):
+                row["rank"] = rank
+            self.popularity.update(changes)
+
+        def exclude():
+            rows = self.popularity["rows"]
+            rows[1].update(rank=None, excluded="Skipped")
+            for rank, row in enumerate(rows[2:], 2):
+                row["rank"] = rank
+
+        for source, number in [("drm-2004", 4), ("mappiness-2025", 29)]:
+            other = next(iter(SURVEYS[source]["groups"]))
+            for message, change in [
+                ("differ from the group", lambda: drop()),
+                ("differ from the group", lambda: drop(candidates=self.popularity["candidates"] - 1)),
+                ("differ from the group", lambda: exclude()),
+                ("wrong order", lambda: self.popularity.update(order="source")),
+                ("differ from the group", lambda: (
+                    self.popularity["rows"].insert(1, dict(
+                        self.popularity["rows"][1], id=f"{source}:1", position=1)),
+                    [row.update(rank=rank) for rank, row in enumerate(self.popularity["rows"], 1)],
+                    self.popularity.update(candidates=len(self.popularity["rows"])))),
+                ("differ from the group", lambda: self.popularity["rows"][1].update(id=f"{source}:1", position=1)),
+                ("differ from the group", lambda: self.popularity["rows"][1].update(id=f"{source}:41", position=41)),
+                ("wrong candidates", lambda: self.popularity.update(candidates=16)),
+                ("wrong order", lambda: self.tables["samples"][1].update(order="source", candidates=None)),
+                ("wrong candidates", lambda: self.tables["samples"][1].update(candidates=16)),
+                ("wrong order", lambda: self.popularity.update(category="Activities: Other")),
+                ("lacks groups", lambda: self.tables["samples"].extend([
+                    dict(record, round="later") for record in self.tables["samples"]
+                    if record["category"] != other])),
+            ]:
+                self.survey(source, "popularity", [(number, "0.90" if source == "drm-2004" else "9.00%")])
+                change()
+                with self.subTest(source=source, message=message), \
+                        self.assertRaisesRegex(ValueError, message):
+                    self.run_check()
+
+    def test_recorded_rounds_select_three(self):
+        with Path(__file__).with_name("samples.jsonl").open(encoding="utf-8") as stream:
+            self.assertEqual({json.loads(line)["n"] for line in stream}, {3})
+
+    def test_survey_groups_match_guide(self):
+        guide = Path(__file__).with_name("sampling.md").read_text(encoding="utf-8")
+        tables = [{f"Activities: {name}": set(map(int, re.findall(r"(?:^|, )([0-9]+) ", rows)))
+                   for name, rows in re.findall(r"^\| ([^|]+) \| ([0-9][^|]+) \|$", section, re.M)}
+                  for section in guide.split("| Group | Rows and activities |")[1:]]
+        self.assertEqual(tables, [survey["groups"] for survey in SURVEYS.values()])
 
     def test_unlinked_works(self):
         self.tables["works"].append(dict(self.work, id="work-unsampled", name="Unsampled"))

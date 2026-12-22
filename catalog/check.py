@@ -88,27 +88,46 @@ def owners(row, metric):
     return (-low, -high, int(row["id"].split(":")[1])), low
 
 
-# Ranked rows, then each metric's column and printed form.
+# Each survey's groups of table rows as sampling.md defines them, then each
+# metric's column and printed form.
 SURVEYS = {
-    "drm-2004": (16, {"popularity": ("proportion", r"0\.[0-9]{2}|1\.00"),
-                      "rating": ("positive_affect", r"[0-5]\.[0-9]{2}|6\.00")}),
-    "mappiness-2025": (40, {
+    "drm-2004": {
+        "groups": {
+            "Activities: Relationships and care": {1, 2, 10, 12},
+            "Activities: Rest and reflection": {3, 4, 7, 11},
+            "Activities: Food and household": {5, 8, 9, 14},
+            "Activities: Exercise, work and travel": {6, 13, 15, 16}},
+        "popularity": ("proportion", r"0\.[0-9]{2}|1\.00"),
+        "rating": ("positive_affect", r"[0-5]\.[0-9]{2}|6\.00")},
+    "mappiness-2025": {
+        "groups": {
+            "Activities: Work, chores and care": {1, 2, 3, 4, 5, 6, 7, 8, 9, 11},
+            "Activities: Rest, food and body": {12, 13, 14, 15, 17, 18, 19, 20, 21},
+            "Activities: Media, reading and chatting": {16, 22, 23, 24, 25, 26, 27},
+            "Activities: Sport, outdoors and animals": {10, 30, 31, 32, 33, 34, 36},
+            "Activities: Arts, hobbies and games": {28, 29, 35, 37, 38, 39, 40}},
         "popularity": ("response_share", r"(?:0|[1-9][0-9]?)\.[0-9]{2}%"),
-        "rating": ("happiness_coefficient", r"-?(?:0|[1-9][0-9]?)\.[0-9]{2}")}),
+        "rating": ("happiness_coefficient", r"-?(?:0|[1-9][0-9]?)\.[0-9]{2}")},
 }
+SURVEY_OF = {group: source for source, table in SURVEYS.items() for group in table["groups"]}
+
+
+def survey_rows(record):
+    source = SURVEY_OF[record["category"]]
+    group = {f"{source}:{number}" for number in SURVEYS[source]["groups"][record["category"]]}
+    ranked = {row["id"] for row in record["rows"] if row["rank"] is not None}
+    require(not record["rows"] or ranked == group,
+            f"ranked rows differ from the group: {sorted(ranked ^ group)}")
+    require(record["candidates"] == len(group), "wrong candidates for the group")
 
 
 def survey(row, metric):
-    prefix, _, key = row["id"].partition(":")
-    require(prefix in SURVEYS, f"no survey for {row['id']}")
-    size, columns = SURVEYS[prefix]
-    number = int(key)
-    require(number <= size, f"no survey row {row['id']}")
-    column, form = columns[metric]
+    source, _, number = row["id"].partition(":")
+    column, form = SURVEYS[source][metric]
     value = row["values"].get(column) or ""
     require(re.fullmatch(form, value), f"invalid {column} for {row['id']}")
-    require(row["position"] == number, f"position differs from row number for {row['id']}")
-    return (-float(value.rstrip("%")), number), value
+    require(row["position"] == int(number), f"position differs from row number for {row['id']}")
+    return (-float(value.rstrip("%")), int(number)), value
 
 
 # Each order maps a row to its sort key and the primary value whose ties at
@@ -152,6 +171,7 @@ def sample(record, works, mapped, lists):
         prefix, _, key = text(row["id"], "row ID").partition(":")
         require(prefix in SOURCES and re.fullmatch(r"[1-9][0-9]*", key),
                 f"unknown source ID {row['id']}")
+        require((prefix in SURVEYS) == (record["order"] == "survey"), f"wrong order for {row['id']}")
         prefixes.add(prefix)
         require(len(prefixes) == 1, "rows from several sources")
         add_unique(ids, row["id"])
@@ -176,6 +196,10 @@ def sample(record, works, mapped, lists):
         require(mapped.setdefault(row["id"], row["work"]) == row["work"],
                 f"{row['id']} maps to two works")
 
+    require((record["category"] in SURVEY_OF) == (record["order"] == "survey"),
+            f"wrong order for {record['category']}")
+    if record["order"] == "survey":
+        survey_rows(record)
     positions = [row["position"] for row in record["rows"]]
     require(len(set(positions)) == len(positions), "duplicate position")
     if not calculated:
@@ -204,7 +228,7 @@ def sample(record, works, mapped, lists):
 def check(root):
     levers, works, retired, edges = set(), {}, set(), set()
     names = {"levers": set(), "works": set()}
-    lists, mapped, rounds = set(), {}, {}
+    lists, mapped, rounds, surveyed = set(), {}, {}, {}
 
     def lever(row):
         add_unique(levers, lever_id(row["id"]))
@@ -231,6 +255,9 @@ def check(root):
         sample(record, works, mapped, lists)
         require(rounds.setdefault(record["round"], record["n"]) == record["n"],
                 "N differs within a round")
+        if record["order"] == "survey":
+            source = SURVEY_OF[record["category"]]
+            surveyed.setdefault((record["round"], source), set()).add(record["category"])
 
     def validate(table, expected, check_row):
         path = root / (table + ".jsonl")
@@ -254,6 +281,9 @@ def check(root):
     for round_, category, _ in lists:
         require({(round_, category, metric) for metric in ("popularity", "rating")} <= lists,
                 f"{round_} {category} lacks a metric")
+    for (round_, source), categories in surveyed.items():
+        missing = SURVEYS[source]["groups"].keys() - categories
+        require(not missing, f"{round_} lacks groups {sorted(missing)}")
     selected = set(mapped.values())
     return (f"levers={len(levers)} works={len(works)} edges={len(edges)} redirects={len(retired)} "
             f"samples={len(lists)} selected={len(selected)} "

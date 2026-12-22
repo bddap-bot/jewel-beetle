@@ -192,7 +192,8 @@ Rounds live in [samples.jsonl](samples.jsonl). The checker confirms that
 each list's ranks follow its order, that a complete list keeps its runner-up
 and every row tied at the cutoff, that its rows come from one source, that
 its status matches the verified ranks and that every selected row names a
-catalog work of that source's kind.
+catalog work of that source's kind. A survey round must have every group of
+its survey, and each list must rank all of its group's rows or be unavailable.
 
 * **steam-1** (retrieved 21 December 2026): all 36 Steam lists complete,
   108 selections covering 71 games. Coverage gaps: SteamSpy warned that
