@@ -59,7 +59,7 @@ commands that find principles by chapter, word, lever or ID.
   - [Turn progress into a shorter way back](#gdp-0103)
   - [Plan where each idea is taught, practised and checked](#gdp-0145)
   - [Give beginners a rule of thumb, then a better one](#gdp-0181)
-- [Motivation](#motivation) (36)
+- [Motivation](#motivation) (37)
   - [Meet competence, autonomy and relatedness](#gdp-0030)
   - [Anticipation is the hook](#gdp-0035)
   - [Show progress and its pace](#gdp-0036)
@@ -96,7 +96,8 @@ commands that find principles by chapter, word, lever or ID.
   - [Expect what players want to shift with age](#gdp-0127)
   - [Make the core action satisfying before adding rewards](#gdp-0128)
   - [Tell players why a goal matters](#gdp-0129)
-- [Teaching](#teaching) (24)
+  - [Test a return reward before keeping or withdrawing it](#gdp-0488)
+- [Teaching](#teaching) (25)
   - [Make the learning the mechanic](#gdp-0031)
   - [Expect modest learning gains from good design](#gdp-0034)
   - [Check understanding outside the game's own terms](#gdp-0130)
@@ -121,7 +122,8 @@ commands that find principles by chapter, word, lever or ID.
   - [Count the time spent learning the game itself](#gdp-0150)
   - [Leave threads players can follow outside the game](#gdp-0151)
   - [Name the change the game should make in the player](#gdp-0152)
-- [Decisions and systems](#decisions-and-systems) (56)
+  - [Let the lesson decide between accuracy and fun](#gdp-0489)
+- [Decisions and systems](#decisions-and-systems) (57)
   - [Offer interesting decisions](#gdp-0001)
   - [Find and price dominant strategies](#gdp-0002)
   - [Separate loops from arcs](#gdp-0004)
@@ -178,7 +180,8 @@ commands that find principles by chapter, word, lever or ID.
   - [Give every chain reaction a way to stop](#gdp-0474)
   - [Let players trace a surprise to its cause](#gdp-0475)
   - [Let characters want things that clash](#gdp-0476)
-- [Feel](#feel) (46)
+  - [Make a growing lead cost its owner](#gdp-0482)
+- [Feel](#feel) (47)
   - [Respond to input at once and legibly](#gdp-0013)
   - [Amplify consequences with layered feedback](#gdp-0014)
   - [Honour intent over frame-exact input](#gdp-0015)
@@ -225,7 +228,8 @@ commands that find principles by chapter, word, lever or ID.
   - [Help the aim without taking it over](#gdp-0477)
   - [Keep frames evenly spaced](#gdp-0478)
   - [Let the music follow the play](#gdp-0479)
-- [Exploration and puzzles](#exploration-and-puzzles) (43)
+  - [Let the view pass through walls in a tight room](#gdp-0483)
+- [Exploration and puzzles](#exploration-and-puzzles) (44)
   - [Make knowledge the progression](#gdp-0020)
   - [Show the outline of the unknown](#gdp-0021)
   - [Build puzzles around one insight](#gdp-0022)
@@ -269,6 +273,7 @@ commands that find principles by chapter, word, lever or ID.
   - [Make things respond to being handled](#gdp-0269)
   - [Let places change on their own clock](#gdp-0270)
   - [Make clues easy to find and hard to interpret](#gdp-0271)
+  - [Drop a puzzle when its answer is the problem](#gdp-0484)
 - [Level design](#level-design) (52)
   - [Shape an interest curve](#gdp-0008)
   - [Teach through level design](#gdp-0016)
@@ -322,7 +327,7 @@ commands that find principles by chapter, word, lever or ID.
   - [Show one danger in several easy layouts](#gdp-0317)
   - [Check what the space teaches by accident](#gdp-0318)
   - [Set obstacles to a beat](#gdp-0319)
-- [Narrative and fiction](#narrative-and-fiction) (48)
+- [Narrative and fiction](#narrative-and-fiction) (50)
   - [Let rules express the meaning](#gdp-0046)
   - [Give players stories to retell](#gdp-0047)
   - [Design the agency the player inhabits](#gdp-0048)
@@ -371,7 +376,9 @@ commands that find principles by chapter, word, lever or ID.
   - [Offer more than one reason to love a character](#gdp-0361)
   - [Expect attachment to steer play](#gdp-0362)
   - [Let players set the ratio of play to story](#gdp-0363)
-- [Social and multiplayer](#social-and-multiplayer) (67)
+  - [If the action cannot change, change what the story claims](#gdp-0485)
+  - [Write events that leave a player's characters to the player](#gdp-0486)
+- [Social and multiplayer](#social-and-multiplayer) (68)
   - [Keep rivalries attributable and rematches quick](#gdp-0041)
   - [Prevent one player steering a cooperative game](#gdp-0044)
   - [Give people a reason to be together](#gdp-0045)
@@ -439,6 +446,7 @@ commands that find principles by chapter, word, lever or ID.
   - [Show spectators what the players are deciding](#gdp-0423)
   - [Keep a visible rank from making play feel risky](#gdp-0480)
   - [Treat a new account's skill as unknown](#gdp-0481)
+  - [Hold a valued member to the same rules](#gdp-0487)
 - [Process](#process) (59)
   - [Design backward from the intended experience](#gdp-0006)
   - [Use play data to find outliers](#gdp-0027)
@@ -1488,6 +1496,18 @@ A goal with a reason, a consequence for someone or something the player cares ab
   - Pass: Asked why they are doing a task, testers name who or what will be affected by it, and events in the game agree with them.
   - Fail: Asked why they are doing a task, testers say that the game told them to or that it was next on the list.
 
+### <a id="gdp-0488"></a>GDP-0488 Test a return reward before keeping or withdrawing it
+
+More visits do not show that a reward for returning helps. Give it to some players chosen at random and not to others, and compare the total time played by everyone in each group; short extra visits can lower the average session without harming anyone. Withdraw it the same way, from a random part of the players first, because stopping a reward may leave less interest than before it began: that happened in one experiment that paid people to solve puzzles, though researchers dispute how general the effect is.
+
+- Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
+- Evidence: study
+- Levers: none
+- Works: none
+- Check: Does the team know, from comparable groups with and without it, what its reward for returning does to visits and to time played?
+  - Pass: A record shows two random groups over the same weeks, with visits and time played for each, and the decision to keep, change or withdraw the reward follows from it.
+  - Fail: The reward is defended because visits rose after it arrived, or is removed for everyone at once with nothing to compare against.
+
 ## Teaching
 
 ### <a id="gdp-0031"></a>GDP-0031 Make the learning the mechanic
@@ -1777,6 +1797,18 @@ Before designing, state what the player should know or do differently afterwards
 - Check: Before designing began, did the team state what players should know or do differently afterwards and how that would be checked, with a subject expert involved?
   - Pass: A dated statement from before the design names the change and its check, and design decisions can be traced to it and to an expert who worked with the team.
   - Fail: Team members give different answers about what the game is meant to teach, and the aim is written up afterwards to fit whatever was built.
+
+### <a id="gdp-0489"></a>GDP-0489 Let the lesson decide between accuracy and fun
+
+Agree early, with the subject expert, a short list of what players must remember and use after the game. In a clash over anything on it accuracy wins, and the designer must find the fun elsewhere. Anything else can be left out or simplified, unless the expert shows that players would come away believing something false that matters; then it joins the list. Have the expert play each build and judge it by that list.
+
+- Sources: [DiGRA Digital Library](<https://dl.digra.org/>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
+- Evidence: account
+- Levers: none
+- Works: none
+- Check: For each dispute between accuracy and fun, does an agreed list of what players must learn settle who decides?
+  - Pass: The list predates the disputes, each ruling points to it, and the expert who played the latest build finds no error in anything on it.
+  - Fail: Each clash is argued afresh and goes to whoever is more senior or insistent, or players leave believing something false because it was more fun.
 
 ## Decisions and systems
 
@@ -2452,6 +2484,18 @@ Give characters who act for themselves different wants, and put them where one c
   - Pass: Leave the characters together without a script and a quarrel arises that an observer can explain by what each one wanted, and the player finds a reason to step in.
   - Fail: The characters go about their routines side by side without ever getting in each other's way, and players have no story to tell except the scripted scenes.
 
+### <a id="gdp-0482"></a>GDP-0482 Make a growing lead cost its owner
+
+When an early lead decides the game, weaken what the lead feeds back into itself before you help anyone behind. Let the points that win slow the player who holds them, let each further gain add less than the last, or keep what wins the game apart from what makes a player stronger. The rule is the same for everyone, so good play still leads, only by less.
+
+- Sources: [League of Gamemakers](<https://leagueofgamemakers.com/>); [Game Developer - Design](<https://www.gamedeveloper.com/design>); [Designer Notes](<https://www.designer-notes.com/>)
+- Evidence: account
+- Levers: none
+- Works: none
+- Check: Does a lead slow its own growth, by rules that apply to every player alike and give nothing to those behind?
+  - Pass: In recorded matches the gap between first and second grows more slowly as it widens, the early leader still wins more often than not, and strong players say their opening mattered.
+  - Fail: Whoever is ahead early pulls away faster each turn, and the winner can be named long before the end.
+
 ## Feel
 
 ### <a id="gdp-0013"></a>GDP-0013 Respond to input at once and legibly
@@ -3006,6 +3050,18 @@ Tie the score to what is happening, so that it rises as danger grows and settles
   - Pass: Listening to a recording without the picture, a reviewer can tell when danger built and when it passed, and the changes arrive by layers, on a bar line or through a linking phrase.
   - Fail: Tense music plays on over an empty, safe area or calm music over a desperate fight, or one piece cuts off mid-phrase, and testers remark on it or stop heeding the score.
 
+### <a id="gdp-0483"></a>GDP-0483 Let the view pass through walls in a tight room
+
+Where a room is too small for the camera and cannot be made larger, stop squeezing the camera between wall and character. Let it pass into the wall while whatever blocks the view is cut away or turned transparent. Beside a single wall or corner it can instead stay in place and turn slowly towards the open side; sudden or constant turning can itself make players sick.
+
+- Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [GDC Vault (free content)](<https://www.gdcvault.com/free>)
+- Evidence: account
+- Levers: CHL-0488 Feeling sick when seen and felt motion disagree
+- Works: none
+- Check: In rooms too small for the camera, does the view stay steady and show the space in front of the character without being pushed about by the walls?
+  - Pass: Testers cross and fight in the smallest rooms without the view jolting, can say where their enemy is, and report no more sickness than outdoors.
+  - Fail: The camera bounces off walls or presses against the character's back, a wall fills much of the screen, and testers lose the enemy or feel sick indoors.
+
 ## Exploration and puzzles
 
 ### <a id="gdp-0020"></a>GDP-0020 Make knowledge the progression
@@ -3523,6 +3579,18 @@ Searching every corner for the one object that matters is seldom interesting; sh
 - Check: Unless careful looking is the skill being tested, can players easily see what may be examined, so that the difficulty lies in what the evidence means?
   - Pass: Testers soon have the evidence in hand and spend their time discussing what it implies, and those who go wrong do so by misreading a clue they had found.
   - Fail: Testers sweep the screen or search every corner for something to examine, and once the missing object turns up the answer is obvious at once.
+
+### <a id="gdp-0484"></a>GDP-0484 Drop a puzzle when its answer is the problem
+
+When testers get stuck, find out what they lacked, then show them the answer. Repair the puzzle if they were missing a fact or could not see what mattered, and each change gets more of them through. Drop it if the answer still seems poor once explained, if changes no longer teach you what testers misunderstand, or if the team doubts it would be fun even when finished; keep the idea in case it fits elsewhere.
+
+- Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>)
+- Evidence: account
+- Levers: none
+- Works: none
+- Check: For each puzzle that stops testers, has the team found out whether they lacked information or disliked the answer, and dropped those whose answer disappoints?
+  - Pass: Notes for each troubled puzzle say what testers tried, what they thought of the answer and what each change did; those kept have improved from round to round, and the rest are gone.
+  - Fail: The same puzzle is patched with hint after hint while testers who are shown the answer still call it stupid.
 
 ## Level design
 
@@ -4728,6 +4796,30 @@ Where the two alternate, let players save up one and spend it on the other, so t
   - Pass: Some players run through many stretches of play before opening a scene, others watch each scene as soon as they can, and the game lets both carry on.
   - Fail: Each stretch of play is followed at once by a compulsory scene, so testers who came for one part skip or sit impatiently through the other to get back to it.
 
+### <a id="gdp-0485"></a>GDP-0485 If the action cannot change, change what the story claims
+
+When what players do contradicts the hero they are told about, and it is too late to alter the play, rewrite the claim. Stop describing the hero as something the play denies, let the deeds mark the hero and be remarked on by others, or set a tone in which they weigh little. Start with the lines that state the hero's nature, which are cheaper to change than the action.
+
+- Sources: [GDC Vault (free content)](<https://www.gdcvault.com/free>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
+- Evidence: account
+- Levers: none
+- Works: none
+- Check: Does every claim the story makes about its hero survive a count of what the rules make the hero do?
+  - Pass: Testers asked to describe the hero after a fight and after a story scene describe the same person, and nobody laughs at a line about the hero's nature.
+  - Fail: Dialogue calls the hero gentle or reluctant between long stretches of killing that nobody in the story mentions.
+
+### <a id="gdp-0486"></a>GDP-0486 Write events that leave a player's characters to the player
+
+Players give the characters they look after motives and feelings that the game never states, so a written scene that decides those things overrules the person they have made up. Write the situation and what is at stake, cast it by the traits and ties the characters already have, and leave the deeper reasons, and any large or lasting change, to the player.
+
+- Sources: [GDC Vault (free content)](<https://www.gdcvault.com/free>); [Game Developer - Design](<https://www.gamedeveloper.com/design>); [Emily Short's Interactive Storytelling](<https://emshort.blog/>)
+- Evidence: account
+- Levers: none
+- Works: none
+- Check: Do written events leave what a player's own characters feel, want and become to the player?
+  - Pass: Testers retell a written event as something their character did, give reasons the text never stated, and can name the choice behind any lasting change.
+  - Fail: Testers say that their character would never do that, or lose or see one altered by a scene that offered no say.
+
 ## Social and multiplayer
 
 ### <a id="gdp-0041"></a>GDP-0041 Keep rivalries attributable and rematches quick
@@ -5533,6 +5625,18 @@ A new account may belong to a beginner or an expert, so hold the first guess loo
 - Check: Does matchmaking treat a new account's skill as uncertain, starting it where past newcomers performed and letting early results move it far?
   - Pass: Records show newcomers as a group doing about as well in first matches as the system predicted, and an expert's fresh account climbing away from beginners within its early games.
   - Fail: Beginners lose most of their first matches because they start at an average rating, while experts on new accounts go on beating them game after game.
+
+### <a id="gdp-0487"></a>GDP-0487 Hold a valued member to the same rules
+
+The regulars who might leave with a popular offender are easy to see; the newcomers that person drives away are not, so look for them: check how many return after meeting that person, and ask some who left. Warn the offender in private, naming the posted rule and what must change, and remove them if it goes on, however much they contribute. Meanwhile share out the work that only they do, so that the community does not depend on them.
+
+- Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
+- Evidence: account
+- Levers: none
+- Works: none
+- Check: Would the community's most helpful member be warned, and then removed, for conduct that would get a stranger removed?
+  - Pass: The rules are posted, records show warnings and removals falling on long-standing members as on new ones, and more than one person can run each regular event.
+  - Fail: Moderators excuse a member's abuse because of what they contribute, and newcomers who meet that member seldom come back.
 
 ## Process
 
