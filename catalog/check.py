@@ -64,6 +64,10 @@ def parse(line, table, expected):
     return row
 
 
+def normalized(name):
+    return " ".join(unicodedata.normalize("NFKC", name).casefold().split())
+
+
 def add_unique(seen, key):
     require(key not in seen, f"duplicate {key}")
     seen.add(key)
@@ -211,8 +215,7 @@ def check(root):
                     row = parse(line, table, expected)
                     if table in names:
                         for name in [row["name"], *row.get("aliases", [])]:
-                            normalized = unicodedata.normalize("NFKC", name).casefold()
-                            add_unique(names[table], " ".join(normalized.split()))
+                            add_unique(names[table], normalized(name))
                     check_row(row)
                 except ValueError as error:
                     raise ValueError(f"{path.name}:{number}: {error}") from error

@@ -2,6 +2,8 @@
 set -eu
 python3 -B catalog/test_check.py
 python3 catalog/check.py
+python3 -B manual/test_check.py
+python3 manual/check.py
 export XDG_DATA_HOME
 XDG_DATA_HOME=$(mktemp -d)
 trap 'rm -rf "$XDG_DATA_HOME"' EXIT
