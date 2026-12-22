@@ -286,6 +286,8 @@ class CatalogTest(unittest.TestCase):
                 ("wrong order", lambda: self.tables["samples"][1].update(order="source", candidates=None)),
                 ("wrong candidates", lambda: self.tables["samples"][1].update(candidates=16)),
                 ("wrong order", lambda: self.popularity.update(category="Activities: Other")),
+                (f"wrong order for {source}", lambda: self.popularity.update(
+                    category="Other", order="source")),
                 ("lacks groups", lambda: self.tables["samples"].extend([
                     dict(record, round="later") for record in self.tables["samples"]
                     if record["category"] != other])),
