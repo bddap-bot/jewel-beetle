@@ -441,20 +441,22 @@ class CatalogTest(unittest.TestCase):
         root = Path(__file__).parent
         current = {json.loads(line)["id"] for table in ("levers", "works")
                    for line in (root / (table + ".jsonl")).read_text(encoding="utf-8").splitlines()}
+
         def resolves(guide, link):
             name, _, fragment = link.partition("#")
             path = guide.parent / name if name else guide
-            if not path.is_file():
-                return False
-            headings = re.findall(r"^#+ (.+)$", path.read_text(encoding="utf-8"), re.M) if fragment else []
-            return not fragment or fragment in {re.sub(r"[^\w -]", "", heading.lower()).replace(" ", "-")
-                                                for heading in headings}
+            if not fragment:
+                return path.exists()
+            page = re.sub(r"^```.*?^```", "", path.read_text(encoding="utf-8"), flags=re.M | re.S) if path.is_file() else ""
+            headings = {re.sub(r"[^\w -]", "", heading.lower()).replace(" ", "-")
+                        for heading in re.findall(r"^#+ (.+)$", page, re.M)}
+            return fragment in headings | set(re.findall(r'<a id="([^"]+)">', page))
 
-        for guide in [*(set(root.glob("*.md")) - {root / "index.md"}), root.parent / "README.md",
-                      root.parent / "CONTRIBUTING.md", root.parent / "manual/README.md"]:
+        for guide in [*(set(root.glob("*.md")) - {root / "index.md"}), *root.parent.glob("*.md"),
+                      root.parent / "manual/README.md"]:
             text = guide.read_text(encoding="utf-8")
             cited = re.findall(r"\bCHL-[0-9]+|(?<=`)work-[a-z0-9-]+(?=`)", text)
-            links = re.findall(r"\]\((?!https?:)([^)]+)\)", text)
+            links = re.findall(r"""(?:\]\(|\b(?:src|href)=")(?!https?:)([^)"]+)""", text)
             with self.subTest(guide=str(guide)):
                 self.assertEqual(set(cited) - current, set())
                 self.assertEqual([link for link in links if not resolves(guide, link)], [])

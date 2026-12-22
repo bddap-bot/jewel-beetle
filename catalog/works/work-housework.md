@@ -47,7 +47,7 @@ Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). T
   - Effect: Sincere thanks for a particular chore may make the person who did it feel noticed. In studies the article describes, people who felt more appreciated for their chores were more willing to do them, but the studies did not test thanks itself.
   - Source: <https://greatergood.berkeley.edu/article/item/why_to_thank_your_partner_for_doing_the_chores> ([all uses](../work-sources.md#source-b6a5b6098d19))
 - [CHL-0452 Treasuring a thing one put together oneself](../levers/CHL-0452.md)
-  - Feature: In an experiment at a US university, some participants did a home assembly job, putting together a plain IKEA storage box, while others received the same box already built.
+  - Feature: In an experiment at a US university, some participants put together a plain IKEA storage box, a task like one done at home, while others received the same box already built.
   - Effect: Having put the box together may make it seem worth more to its builder. Builders reported liking the box more and bid more for it than people given a finished one.
   - Source: <https://www.hbs.edu/ris/Publication%20Files/11-091.pdf> ([all uses](../work-sources.md#source-db3b29657237))
 - [CHL-0603 Feeling satisfied at finishing one job](../levers/CHL-0603.md)
