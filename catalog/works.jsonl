@@ -3,12 +3,14 @@
 {"id":"work-4d-golf","name":"4D Golf","kind":"game"}
 {"id":"work-86-light-novel-2017","name":"86 (Light Novel, 2017)","kind":"media"}
 {"id":"work-a-short-hike","name":"A Short Hike","kind":"game"}
+{"id":"work-accidental-partners-2026-film","name":"Accidental Partners (2026 film)","kind":"media"}
 {"id":"work-aokana-four-rhythms-across-the-blue-extra2","name":"Aokana - Four Rhythms Across the Blue - EXTRA2","kind":"game"}
 {"id":"work-apb-reloaded","name":"APB Reloaded","kind":"game"}
 {"id":"work-apex-legends","name":"Apex Legends","kind":"game"}
 {"id":"work-assetto-corsa","name":"Assetto Corsa","kind":"game"}
 {"id":"work-avengers-doomsday-2026-film","name":"Avengers: Doomsday (2026 film)","kind":"media"}
 {"id":"work-bad-day-2026-film","name":"Bad Day (2026 film)","kind":"media"}
+{"id":"work-batman-knightfall-part-1-knightfall-2026-film","name":"Batman: Knightfall Part 1: Knightfall (2026 film)","kind":"media"}
 {"id":"work-beamng-drive","name":"BeamNG.drive","kind":"game"}
 {"id":"work-beat-saber","name":"Beat Saber","kind":"game"}
 {"id":"work-berserk-manga-1989","name":"Berserk (Manga, 1989)","kind":"media"}
@@ -20,8 +22,10 @@
 {"id":"work-cowboy-bebop-tv-1998","name":"Cowboy Bebop (TV, 1998)","kind":"media"}
 {"id":"work-creature-kitchen","name":"Creature Kitchen","kind":"game"}
 {"id":"work-deadman-wonderland-manga-2007","name":"Deadman Wonderland (Manga, 2007)","kind":"media"}
+{"id":"work-demon-slayer-kimetsu-no-yaiba-infinity-castle-2025-film","name":"Demon Slayer: Kimetsu no Yaiba Infinity Castle (2025 film)","kind":"media"}
 {"id":"work-denshattack","name":"Denshattack!","kind":"game"}
 {"id":"work-devilconnection","name":"DevilConnection","kind":"game"}
+{"id":"work-dilwale-dulhania-le-jayenge-1995-film","name":"Dilwale Dulhania Le Jayenge (1995 film)","kind":"media"}
 {"id":"work-doki-doki-literature-club","name":"Doki Doki Literature Club!","kind":"game"}
 {"id":"work-dorohedoro-season-2-ona-2026","name":"Dorohedoro Season 2 (ONA, 2026)","kind":"media"}
 {"id":"work-dota-2","name":"Dota 2","kind":"game"}
@@ -69,6 +73,7 @@
 {"id":"work-monogatari-series-second-season-light-novel-2010","name":"Monogatari Series: Second Season (Light Novel, 2010)","kind":"media"}
 {"id":"work-monster-manga-1994","name":"Monster (Manga, 1994)","kind":"media"}
 {"id":"work-moss-ii-vr","name":"Moss II VR","kind":"game"}
+{"id":"work-neon-genesis-evangelion-the-end-of-evangelion-1997-film","name":"Neon Genesis Evangelion: The End of Evangelion (1997 film)","kind":"media"}
 {"id":"work-no-game-no-life-tv-2014","name":"No Game No Life (TV, 2014)","kind":"media"}
 {"id":"work-normal-golf-game","name":"Normal Golf Game","kind":"game"}
 {"id":"work-of-the-devil","name":"of the Devil","kind":"game"}
@@ -89,7 +94,9 @@
 {"id":"work-please-touch-the-artwork-2","name":"Please, Touch The Artwork 2","kind":"game"}
 {"id":"work-poco","name":"Poco","kind":"game"}
 {"id":"work-portal-2","name":"Portal 2","kind":"game"}
+{"id":"work-project-hail-mary-2026-film","name":"Project Hail Mary (2026 film)","kind":"media"}
 {"id":"work-project-kat-paper-lily-prologue","name":"Project Kat - Paper Lily Prologue","kind":"game"}
+{"id":"work-psycho-1960-film","name":"Psycho (1960 film)","kind":"media"}
 {"id":"work-pubg-battlegrounds","name":"PUBG: BATTLEGROUNDS","kind":"game"}
 {"id":"work-raceroom-racing-experience","name":"RaceRoom Racing Experience","kind":"game"}
 {"id":"work-recep-ivedik-8-part-1-on-tab-2026-film","name":"Recep Ivedik 8 - Part 1: On Tab (2026 film)","kind":"media"}
@@ -111,6 +118,7 @@
 {"id":"work-terraria","name":"Terraria","kind":"game"}
 {"id":"work-the-greatest-estate-developer-manhwa-2021","name":"The Greatest Estate Developer (Manhwa, 2021)","kind":"media"}
 {"id":"work-the-mermaid-mask","name":"The Mermaid Mask","kind":"game"}
+{"id":"work-the-shawshank-redemption-1994-film","name":"The Shawshank Redemption (1994 film)","kind":"media"}
 {"id":"work-the-upturned","name":"The Upturned","kind":"game"}
 {"id":"work-the-walking-dead","name":"The Walking Dead","kind":"game"}
 {"id":"work-the-werecleaner","name":"The WereCleaner","kind":"game"}

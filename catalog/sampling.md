@@ -1,14 +1,14 @@
 # Sampling games, media and activities
 
 Use **N = 3 per metric per category**. Rank popularity and rating independently,
-then take their union. A category with two complete lists contributes three
-to six distinct examples. Never fill overlaps with lower ranks. These frames
-contrast reach with appreciation within particular audiences. Neither the
-categories nor the sources represent everyone.
+then take their union. In one round, a category with two complete lists
+contributes three to six distinct examples. Never fill overlaps with lower
+ranks. These frames contrast reach with appreciation within particular
+audiences. Neither the categories nor the sources represent everyone.
 
-The lists below define the complete first round. Each Steam tag, each
-format–genre pair and each activity group is a separate category. Freeze
-these choices before looking at winners. Record later changes as new rounds.
+The lists below define the rounds. Each Steam tag, each format–genre pair
+and each activity group is a separate category. Freeze these choices before
+looking at winners. Record later changes as new rounds.
 
 ## Steam games
 
@@ -56,10 +56,17 @@ including specials in anime and novels in manga.
 | MyAnimeList anime | 4/Comedy | 8/Drama | 14/Horror | 24/Sci-Fi |
 | MyAnimeList manga | 4/Comedy | 8/Drama | 14/Horror | 24/Sci-Fi |
 
-* For films, replace `35-comedy` in TMDB’s [Popularity descending](https://www.themoviedb.org/genre/35-comedy/movie?sort_by=popularity.desc)
-  and [Rating descending](https://www.themoviedb.org/genre/35-comedy/movie?sort_by=vote_average.desc)
-  charts. Use the site's popularity order and vote average order respectively.
-  Record movie ID and visible user score. Popularity reflects platform interest.
+* For film popularity, replace `35-comedy` in TMDB’s [Popularity descending](https://www.themoviedb.org/genre/35-comedy/movie?sort_by=popularity.desc)
+  chart and use its order. Popularity reflects platform interest.
+* For film rating, replace `35` with the cell's leading number in TMDB’s
+  [Top Rated](https://www.themoviedb.org/movie/top-rated?with_genres=35)
+  chart and use its order. Leave its preset filters as they are. Open it in
+  a browser that runs the page's scripts, then confirm that the filter panel
+  shows the genre, Rating Descending and a **Minimum User Votes** value, and
+  record that value with the other preset filters. If the panel has not
+  drawn the value yet, reload and read it again before recording. The chart shows no vote
+  count per film.
+* For both, record movie ID and the user score shown on each movie page.
 * Replace `4/Comedy` in the MyAnimeList [anime](https://myanimelist.net/anime/genre/4/Comedy)
   and [manga](https://myanimelist.net/manga/genre/4/Comedy) charts. Leave all
   other filters at defaults. Run each twice, selecting **Members** (list
@@ -102,8 +109,9 @@ generic socializing row does not establish role-play.
 ## Record and replay a round
 
 1. Use signed-out, freely readable pages with no key or payment. For each
-   category make two records, even when both fail. Expect 36 Steam, 24 media
-   and 8 activity records. Save the round, UTC retrieval timestamp, category,
+   category make two records, even when both fail. Full rounds have 36 Steam,
+   24 media and 8 activity records; a round may cover one section, such
+   as the 8 film records. Save the round, UTC retrieval timestamp, category,
    metric, N, exact public URLs including pagination, active sort, filters,
    locale, tie rule and source warnings. Keep the survey publication year
    separate from the retrieval date.
@@ -149,6 +157,7 @@ catalog work of that source's kind.
   (Counter-Strike: Global Offensive for app 730); work names follow the
   current store page. Steam's review scores count English reviews only.
 * **media-1** (retrieved 22 December 2026): all 24 media lists complete,
+  with film ratings taken from TMDB's [genre chart in vote-average order](https://www.themoviedb.org/genre/35-comedy/movie?sort_by=vote_average.desc),
   72 selections covering 62 works: 23 TMDB films, 19 MyAnimeList anime and
   20 entries from its manga section. Berserk (manga) is selected in four
   lists. No work was selected from both TMDB and MyAnimeList. TMDB's genre
@@ -171,8 +180,30 @@ catalog work of that source's kind.
   * The manga rating lists include three light novels and a manhwa from the
     whole manga section.
 
+* **media-2** (retrieved 22 December 2026): all 8 film lists complete,
+  rating from TMDB's Top Rated chart, whose filter panel stated a minimum
+  of 300 user votes. The popularity lists match media-1 position by position
+  through the runner-up. The 24 selections cover 19 films; the 8 new to the
+  catalog all come from the rating lists. Project Hail Mary tops Science
+  fiction and is second in Comedy, and Demon Slayer: Kimetsu no Yaiba
+  Infinity Castle is selected in Drama and Horror. The media sample is the
+  union of media-1 and media-2, which keeps media-1's rated film lists and
+  their warning. Coverage gaps:
+  * The chart shows no vote count per film, so the minimum is the chart's
+    own filter rather than a count read from each entry.
+  * User scores are rounded to whole percentages. In Comedy (85%), Drama
+    (87%) and Science fiction (84%) the source order alone separates third
+    from fourth place.
+  * 2026 releases lead three of the four rating lists (Accidental Partners
+    in Comedy, Batman: Knightfall Part 1: Knightfall in Drama, Project Hail
+    Mary in Science fiction): 300 votes admit recent films whose early
+    raters may differ from later audiences.
+  * IMDb's genre-filtered Top 250 chart (`/chart/top/?genres=comedy`)
+    answered with 403 Forbidden, also to a headless browser, so it was
+    skipped as walled.
+
 List each selection in a round, one line per work, list and rank (here
-`steam-1`; use `media-1` for films, anime and manga):
+`steam-1`; the media sample is `media-1` and `media-2`):
 
 ```sh
 jq -r 'select(.round == "steam-1") | .n as $n | .category as $c | .metric as $m
