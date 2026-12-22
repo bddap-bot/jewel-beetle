@@ -9,6 +9,10 @@ from catalog import check as catalog  # noqa: E402
 TYPES = ("book", "talk", "postmortem", "essay", "blog", "paper", "framework", "patterns",
          "video", "course", "thesis", "community", "commentary", "wiki")
 ACCESS = ("free", "paid", "talk-video", "paper")
+CHAPTERS = ("difficulty-learning", "motivation", "teaching", "decisions-systems", "feel",
+            "exploration-puzzles", "level-design", "narrative-fiction", "social-multiplayer",
+            "process")
+EVIDENCE = ("study", "postmortems", "account")
 
 
 def validate(path, check_row):
@@ -33,6 +37,7 @@ def references(value, key, known):
 def check(root, levers_path):
     levers, sources, titles, urls, ranks = set(), set(), set(), set(), []
     principles, names, cited, used = set(), set(), set(), set()
+    per_chapter, per_evidence = dict.fromkeys(CHAPTERS, 0), dict.fromkeys(EVIDENCE, 0)
 
     def lever(row):
         catalog.require(isinstance(row, dict), "expected object")
@@ -54,7 +59,7 @@ def check(root, levers_path):
         ranks.append(catalog.count(row["rank"], "rank"))
 
     def principle(row):
-        catalog.fields(row, "id name statement sources levers example fails")
+        catalog.fields(row, "id name statement sources levers example fails chapter evidence")
         for key in ("id", "name", "statement", "example", "fails"):
             catalog.text(row[key], key)
         catalog.require(re.fullmatch(r"GDP-(?!0000$)[0-9]{4}", row["id"]), "invalid principle ID")
@@ -63,6 +68,10 @@ def check(root, levers_path):
         catalog.require(row["sources"], "principle without sources")
         cited.update(references(row["sources"], "source", sources))
         used.update(references(row["levers"], "lever", levers))
+        catalog.require(row["chapter"] in CHAPTERS, f"invalid chapter {row['chapter']!r}")
+        catalog.require(row["evidence"] in EVIDENCE, f"invalid evidence {row['evidence']!r}")
+        per_chapter[row["chapter"]] += 1
+        per_evidence[row["evidence"]] += 1
 
     validate(levers_path, lever)
     validate(root / "sources.jsonl", source)
@@ -70,8 +79,11 @@ def check(root, levers_path):
                     "sources must be listed by rank 1, 2, 3, ...")
     validate(root / "principles.jsonl", principle)
     catalog.require(principles, "no principles")
-    return (f"sources={len(sources)} principles={len(principles)} cited={len(cited)} "
-            f"levers={len(used)}")
+    return "\n".join([
+        f"sources={len(sources)} principles={len(principles)} cited={len(cited)} levers={len(used)}",
+        "chapter " + " ".join(f"{key}={value}" for key, value in per_chapter.items()),
+        "evidence " + " ".join(f"{key}={value}" for key, value in per_evidence.items()),
+    ])
 
 
 if __name__ == "__main__":

@@ -15,7 +15,8 @@ class ManualTest(unittest.TestCase):
                           type="talk", access="talk-video", rank=2)
         self.principle = dict(id="GDP-0001", name="First", statement="Do it",
                               sources=["src-test-book"], levers=["CHL-0001"],
-                              example="Some game", fails="When not")
+                              example="Some game", fails="When not",
+                              chapter="feel", evidence="study")
         self.levers = [dict(id="CHL-0001"), dict(id="CHL-0002")]
         self.tables = dict(sources=[self.source, self.other], principles=[self.principle])
 
@@ -27,8 +28,44 @@ class ManualTest(unittest.TestCase):
                     "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
             return check(root, root / "levers.jsonl")
 
+    def summary(self, levers=1):
+        return (f"sources=2 principles=1 cited=1 levers={levers}\n"
+                "chapter difficulty-learning=0 motivation=0 teaching=0 decisions-systems=0 "
+                "feel=1 exploration-puzzles=0 level-design=0 narrative-fiction=0 "
+                "social-multiplayer=0 process=0\n"
+                "evidence study=1 postmortems=0 account=0")
+
     def test_valid(self):
-        self.assertEqual(self.run_check(), "sources=2 principles=1 cited=1 levers=1")
+        self.assertEqual(self.run_check(), self.summary())
+
+    def test_counts_per_chapter_and_grade(self):
+        self.tables["principles"] += [
+            dict(self.principle, id="GDP-0002", name="Second"),
+            dict(self.principle, id="GDP-0003", name="Third", chapter="process", evidence="account")]
+        self.assertEqual(self.run_check().splitlines()[1:], [
+            "chapter difficulty-learning=0 motivation=0 teaching=0 decisions-systems=0 feel=2 "
+            "exploration-puzzles=0 level-design=0 narrative-fiction=0 social-multiplayer=0 "
+            "process=1",
+            "evidence study=2 postmortems=0 account=1"])
+
+    def test_chapter_and_evidence_required_and_known(self):
+        for key in ("chapter", "evidence"):
+            original = self.principle[key]
+            for value in (None, "", "Feel", "other", ["feel"]):
+                with self.subTest(key=key, value=value), self.assertRaisesRegex(
+                        ValueError, rf"principles\.jsonl:1: invalid {key}"):
+                    self.principle[key] = value
+                    try:
+                        self.run_check()
+                    finally:
+                        self.principle[key] = original
+            with self.subTest(key=key, value="missing"), self.assertRaisesRegex(
+                    ValueError, rf"check fields \['{key}'\]"):
+                del self.principle[key]
+                try:
+                    self.run_check()
+                finally:
+                    self.principle[key] = original
 
     def test_duplicates(self):
         for table, rows in self.tables.items():
@@ -134,7 +171,7 @@ class ManualTest(unittest.TestCase):
 
     def test_empty_lever_list_allowed(self):
         self.principle["levers"] = []
-        self.assertEqual(self.run_check(), "sources=2 principles=1 cited=1 levers=0")
+        self.assertEqual(self.run_check(), self.summary(levers=0))
 
 
 if __name__ == "__main__":
