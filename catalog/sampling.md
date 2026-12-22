@@ -104,8 +104,9 @@ rating list here sets a minimum number.
   ratings and sort by the average out of five descending, then number of
   ratings descending. Break remaining ties by ascending MusicBrainz ID.
   The pool holds only two jazz albums and no classical ones, too few to rank.
-* **Books** — Query Open Library's public [search service](https://openlibrary.org/search.json?q=subject_key:fantasy&sort=readinglog&fields=key,title,author_name,subject,ratings_average,ratings_count,readinglog_count)
-  with `subject_key:` and the genre in lower case. For popularity use
+* **Books** — Query Open Library's public [search service](https://openlibrary.org/search.json?q=subject:fantasy&sort=readinglog&fields=key,title,author_name,subject,ratings_average,ratings_count,readinglog_count)
+  with `subject:` and the genre in lower case, which matches the word anywhere
+  in a subject, as in “Fiction, romance, contemporary”. For popularity use
   `sort=readinglog`, the number of people who put the book on a reading log,
   including those who only want to read it. For rating use `sort=rating`,
   which allows for the number of ratings. Use source order. Exclude works
