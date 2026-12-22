@@ -11,7 +11,7 @@ class CatalogTest(unittest.TestCase):
     def setUp(self):
         self.lever = dict(id="CHL-0001", name="First", aliases=["One"],
                           mechanism="Effect", cause="Unresolved", status="unknown",
-                          application="Example", uncited=True)
+                          application="Example", sources=["https://example.org"])
         self.work = dict(id="work-test", name="Test", kind="game")
         self.edge = dict(work="work-test", lever="CHL-0001", feature="Shown",
                          effect="Inferred", source="https://example.org")
@@ -31,6 +31,10 @@ class CatalogTest(unittest.TestCase):
         self.tables = dict(levers=[self.lever], works=[self.work], edges=[self.edge],
                            redirects=[self.redirect], samples=[self.popularity, self.rating])
 
+    def add_work(self, **changes):
+        self.tables["works"].append(dict(self.work, **changes))
+        self.tables["edges"].append(dict(self.edge, work=changes["id"]))
+
     def run_check(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
@@ -39,9 +43,9 @@ class CatalogTest(unittest.TestCase):
                     "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
             return check(root)
 
-    def test_uncited_and_redirect(self):
+    def test_counts(self):
         self.assertEqual(self.run_check(),
-                         "levers=1 works=1 edges=1 redirects=1 samples=2 selected=1 unlinked=0")
+                         "levers=1 works=1 edges=1 redirects=1 samples=2 selected=1")
 
     def test_duplicates(self):
         for table, rows in self.tables.items():
@@ -52,17 +56,6 @@ class CatalogTest(unittest.TestCase):
                 finally:
                     rows.pop()
 
-    def test_duplicate_ids_with_distinct_names(self):
-        for table, record in [("levers", dict(self.lever, name="Second", aliases=[])),
-                              ("works", dict(self.work, name="Other"))]:
-            with self.subTest(table=table), self.assertRaisesRegex(
-                    ValueError, rf"{table}\.jsonl:2: duplicate {record['id']}"):
-                self.tables[table].append(record)
-                try:
-                    self.run_check()
-                finally:
-                    self.tables[table].pop()
-
     def test_name_collisions(self):
         for name in (" first ", "ONE"):
             self.tables["levers"][1:] = [dict(self.lever, id="CHL-0003", name=name, aliases=[])]
@@ -72,13 +65,10 @@ class CatalogTest(unittest.TestCase):
     def test_invalid_fields(self):
         for row, key, value in [
             (self.lever, "mechanism", " "), (self.lever, "cause", None),
-            (self.lever, "uncited", 1), (self.lever, "status", "likely"),
-            (self.lever, "aliases", ["One", "one"]), (self.lever, "id", "CHL-0000"),
-            (self.edge, "work", "work-missing"), (self.edge, "lever", "CHL-0002"),
-            (self.edge, "lever", "CHL-9999"), (self.edge, "feature", ""),
-            (self.edge, "effect", " "),
-            (self.edge, "source", "invalid"), (self.redirect, "id", "CHL-0001"),
-            (self.redirect, "target", "CHL-0002"),
+            (self.lever, "status", "likely"),
+            (self.lever, "aliases", ["One", "one"]),
+            (self.edge, "feature", ""), (self.edge, "effect", " "),
+            (self.edge, "source", "invalid"), (self.redirect, "target", "CHL-0002"),
         ]:
             with self.subTest(key=key, value=value), self.assertRaises(ValueError):
                 original = row[key]
@@ -140,7 +130,7 @@ class CatalogTest(unittest.TestCase):
             rating(status="partial"), rating(missing=None), rating(n=3),
             rating(metric="popularity"), lambda: self.tables["samples"].pop(),
             lambda: (self.rated(1), self.rating["rows"][0].update(id="steam:9", work="work-other"),
-                     self.works.append(dict(self.work, id="work-other", name="Other"))),
+                     self.add_work(id="work-other", name="Other")),
             lambda: (self.rated(1, 2), self.rating["rows"][1].update(position=3)),
             lambda: (self.rated(1, 2, 3), self.rating["rows"][2].update(work=None)),
             lambda: self.rated(None),
@@ -165,23 +155,23 @@ class CatalogTest(unittest.TestCase):
                     dict(rows[2], rank=2, work="work-test"), dict(rows[3], rank=3),
                     dict(rows[4], rank=4)]
         self.rated(None, 1)
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
         self.rated(1, None, 2, 3)
         self.rating["rows"][-1]["work"] = None
         self.rating.update(status="complete", missing=None)
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
         self.rated(1, 2)
         self.rating.update(status="complete", missing=None, candidates=2)
         self.rating["rows"][1]["values"]["positive"] = None
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
         self.popularity.update(rows=self.popularity["rows"][:3], candidates=3)
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
         self.popularity.update(status="short", missing="Small pool", candidates=1,
                                rows=self.popularity["rows"][:1])
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
 
     def media(self, source):
-        self.tables["works"].append(dict(self.work, id="work-film", name="Film", kind="media"))
+        self.add_work(id="work-film", name="Film", kind="media")
         self.rated(1)
         self.rating["rows"][0].update(id=f"{source}:9", work="work-film")
 
@@ -190,11 +180,11 @@ class CatalogTest(unittest.TestCase):
             self.setUp()
             self.media(source)
             with self.subTest(source=source):
-                self.assertTrue(self.run_check().endswith("samples=2 selected=2 unlinked=1"))
+                self.assertTrue(self.run_check().endswith("samples=2 selected=2"))
 
     def survey(self, source, metric, values):
         self.setUp()
-        self.tables["works"].append(dict(self.work, id="work-act", name="Act", kind="activity"))
+        self.add_work(id="work-act", name="Act", kind="activity")
         column, floor, category = {
             ("drm-2004", "popularity"): ("proportion", "0.00", "Rest and reflection"),
             ("drm-2004", "rating"): ("positive_affect", "0.00", "Rest and reflection"),
@@ -225,7 +215,7 @@ class CatalogTest(unittest.TestCase):
         ]:
             self.survey(source, metric, values)
             with self.subTest(source=source, metric=metric):
-                self.assertIn("selected=1 unlinked=1", self.run_check())
+                self.assertIn("selected=1", self.run_check())
         order, form = "contradict", "invalid"
         for message, source, metric, values in [
             (order, drm, "popularity", [(4, "0.90"), (3, "1.00")]),
@@ -319,19 +309,57 @@ class CatalogTest(unittest.TestCase):
                          {edge["lever"] for edge in edges
                           if edge["work"] == work})
 
-    def test_unlinked_works(self):
-        self.tables["works"].append(dict(self.work, id="work-unsampled", name="Unsampled"))
-        self.assertTrue(self.run_check().endswith("edges=1 redirects=1 samples=2 selected=1 unlinked=1"))
-        self.tables["edges"].append(dict(self.edge, work="work-unsampled"))
-        self.assertTrue(self.run_check().endswith("selected=1 unlinked=0"))
+    def test_guides_cite_current_records(self):
+        root = Path(__file__).parent
+        current = {json.loads(line)["id"] for table in ("levers", "works")
+                   for line in (root / (table + ".jsonl")).read_text(encoding="utf-8").splitlines()}
+        for guide in [*root.glob("*.md"), root.parent / "CONTRIBUTING.md",
+                      root.parent / "manual/README.md"]:
+            cited = re.findall(r"\bCHL-[0-9]+|(?<=`)work-[a-z0-9-]+(?=`)",
+                               guide.read_text(encoding="utf-8"))
+            with self.subTest(guide=str(guide)):
+                self.assertEqual(set(cited) - current, set())
 
-    def test_missing_evidence(self):
-        del self.lever["uncited"]
-        with self.assertRaises(ValueError):
-            self.run_check()
-        self.lever["sources"] = []
-        with self.assertRaises(ValueError):
-            self.run_check()
+    def test_map_faults(self):
+        def add(table, **changes):
+            return lambda: self.tables[table].append(dict(self.tables[table][0], **changes))
+
+        def alter(table, **changes):
+            return lambda: self.tables[table][0].update(changes)
+
+        for message, change in [
+            ("edges.jsonl:1: missing lever CHL-0009", alter("edges", lever="CHL-0009")),
+            ("edges.jsonl:1: missing lever CHL-0002", alter("edges", lever="CHL-0002")),
+            ("edges.jsonl:1: missing work work-gone", alter("edges", work="work-gone")),
+            ("samples.jsonl:1: no game work work-gone",
+             lambda: self.popularity["rows"][0].update(work="work-gone")),
+            ("redirects.jsonl:1: missing target CHL-0009", alter("redirects", target="CHL-0009")),
+            ("redirects.jsonl:2: missing target CHL-0002",
+             add("redirects", id="CHL-0003", target="CHL-0002")),
+            ("redirects.jsonl:1: active ID retired", alter("redirects", id="CHL-0001")),
+            ("redirects.jsonl:1: invalid lever ID CHL-2", alter("redirects", id="CHL-2")),
+            ("CHL-0002 is neither current nor redirected", alter("redirects", id="CHL-2000000000")),
+            ("CHL-0001 is neither current nor redirected", lambda: (
+                self.lever.update(id="CHL-0003"), self.edge.update(lever="CHL-0003"),
+                self.redirect.update(target="CHL-0003"))),
+            ("levers.jsonl:1: invalid lever ID CHL-1", alter("levers", id="CHL-1")),
+            ("levers.jsonl:1: invalid lever ID CHL-0000", alter("levers", id="CHL-0000")),
+            ("levers.jsonl:2: duplicate CHL-0001", add("levers", name="Second", aliases=[])),
+            ("works.jsonl:2: duplicate work-test", add("works", name="Other")),
+            ("redirects.jsonl:2: duplicate CHL-0002", add("redirects")),
+            ("edges.jsonl:2: duplicate", add("edges", feature="Other")),
+            ("levers.jsonl:1: missing evidence", alter("levers", sources=[])),
+            ("levers.jsonl:1: invalid source",
+             alter("levers", sources=["https://example.org", "invalid"])),
+            ("levers.jsonl:1: check fields", lambda: self.lever.pop("sources")),
+            ("edges.jsonl:1: empty or invalid source", alter("edges", source="")),
+            (r"works without links: \['work-other'\]",
+             add("works", id="work-other", name="Other", kind="media")),
+        ]:
+            self.setUp()
+            change()
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                self.run_check()
 
 
 if __name__ == "__main__":

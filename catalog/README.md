@@ -21,7 +21,7 @@ Unicode normalization, case folding and whitespace normalization.
 
 | File | Fields and meaning |
 | --- | --- |
-| levers.jsonl | `id`, `name`, `aliases` (array of alternate names sharing the name namespace), `mechanism` (cue, response and limits), `cause`, `status`, `application` (a design proposal), and either `sources` (nonempty array of URLs) or `uncited` (boolean true). |
+| levers.jsonl | `id`, `name`, `aliases` (array of alternate names sharing the name namespace), `mechanism` (cue, response and limits), `cause`, `status`, `application` (a design proposal), `sources` (nonempty array of URLs). |
 | works.jsonl | `id` (work- followed by a lowercase slug), `name`, `kind` (game, media or activity). Distinguish namesakes by year or format. |
 | edges.jsonl | `work` and `lever` (unique pair of current IDs), `feature` (what the source shows the work does), `effect` (how that feature could evoke the response, an inference unless the source measured it), `source` (URL documenting the feature). |
 | redirects.jsonl | `id` (retired lever), `target` (current lever). |
@@ -31,3 +31,7 @@ Assign the next integer above every current and retired lever ID, starting
 at CHL-0001 with at least four digits. Never renumber. On merge, move
 alternate names and edges to the survivor, combine duplicate edges and
 point all redirects directly at the survivor.
+
+The check fails if a link, sample or redirect names a missing record, if an
+ID appears twice, if a lever number is skipped without a redirect, if a lever or
+link has no source, or if any work has no links.

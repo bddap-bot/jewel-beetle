@@ -18,8 +18,7 @@ redirect retired IDs to the survivor and update the links.
 Open every source yourself. Use freely readable material throughout,
 including ranking pages and evidence for individual features. Skip anything
 requiring payment, an account or an API key. Cite the pages you checked in
-`sources`. The schema accepts `uncited` as a gap marker. It supplies no
-evidence for a claim.
+`sources`.
 
 - In `mechanism`, identify the cue and the experience. Say what people
   reported, what was measured and under which conditions. Keep uncertain
@@ -74,8 +73,8 @@ In `feature`, describe what the source shows the work does. In `effect`,
 explain how that feature could evoke the response; it is an inference unless
 the source measured the response. The evidence for the response itself
 belongs in the lever. Combine features for the same work and lever in one
-link. The checker's `unlinked` count gives the number of works still
-lacking a link. Links of `work-cooperative-tabletop-role-play` also go on
+link. The catalog check fails while any work has no links. Links of
+`work-cooperative-tabletop-role-play` also go on
 [its page](catalog/tabletop-session.md), which a test holds to the same levers.
 
 ## Check each change

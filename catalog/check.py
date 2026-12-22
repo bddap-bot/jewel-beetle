@@ -48,13 +48,9 @@ def parse(line, table, expected):
     row = json.loads(line, object_pairs_hook=unique_keys)
     if table == "samples":
         return row
-    if table == "levers" and isinstance(row, dict):
-        expected += " uncited" if "uncited" in row else " sources"
     fields(row, expected)
     for key, value in row.items():
-        if key == "uncited":
-            require(value is True, "uncited must be true")
-        elif key in ("aliases", "sources"):
+        if key in ("aliases", "sources"):
             strings(value, key)
         else:
             text(value, key)
@@ -233,7 +229,7 @@ def check(root):
     def lever(row):
         add_unique(levers, lever_id(row["id"]))
         require(row["status"] in ("known", "hypothesised", "unknown"), "invalid cause status")
-        require(row.get("sources") or row.get("uncited"), "missing evidence")
+        require(row["sources"], "missing evidence")
 
     def work(row):
         require(re.fullmatch(r"work-[a-z0-9-]+", row["id"]), "invalid work ID")
@@ -272,11 +268,16 @@ def check(root):
                 except ValueError as error:
                     raise ValueError(f"{path.name}:{number}: {error}") from error
 
-    validate("levers", "id name aliases mechanism status cause application", lever)
+    validate("levers", "id name aliases mechanism status cause application sources", lever)
     require(levers, "empty lever catalog")
     validate("works", "id name kind", work)
     validate("redirects", "id target", redirect)
+    numbers = {int(key.removeprefix("CHL-")) for key in levers | retired}
+    for expected, number in enumerate(sorted(numbers), 1):
+        require(number == expected, f"CHL-{expected:04} is neither current nor redirected")
     validate("edges", "work lever feature effect source", edge)
+    unlinked = sorted(works.keys() - {work for work, _ in edges})
+    require(not unlinked, f"works without links: {unlinked}")
     validate("samples", "", ranking)
     for round_, category, _ in lists:
         require({(round_, category, metric) for metric in ("popularity", "rating")} <= lists,
@@ -284,10 +285,8 @@ def check(root):
     for (round_, source), categories in surveyed.items():
         missing = SURVEYS[source]["groups"].keys() - categories
         require(not missing, f"{round_} lacks groups {sorted(missing)}")
-    selected = set(mapped.values())
     return (f"levers={len(levers)} works={len(works)} edges={len(edges)} redirects={len(retired)} "
-            f"samples={len(lists)} selected={len(selected)} "
-            f"unlinked={len(works.keys() - {work for work, _ in edges})}")
+            f"samples={len(lists)} selected={len(set(mapped.values()))}")
 
 
 if __name__ == "__main__":
