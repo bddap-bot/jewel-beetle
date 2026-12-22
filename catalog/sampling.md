@@ -88,7 +88,7 @@ rating list here sets a minimum number.
 
 | Section | Genres |
 | --- | --- |
-| Recorded music (albums) | Pop, Rock, Hip Hop, Electronic, Jazz |
+| Recorded music (albums) | Pop, Rock, Hip Hop, Electronic, Heavy Metal |
 | Prose books | Fantasy, Romance, Mystery, Biography |
 | Live-action television | Comedy, Drama, Science fiction (all scripted), Reality |
 | Podcasts | Comedy, Fiction, History, True Crime |
@@ -99,10 +99,11 @@ rating list here sets a minimum number.
   (it calls an album a release group). Look each one up in MusicBrainz, for example
   [OK Computer](https://musicbrainz.org/ws/2/release-group/b1392450-e666-3926-a536-22c65f834433?inc=genres+ratings&fmt=json).
   An album belongs to every category whose exact genre name (pop, rock,
-  hip hop, electronic, jazz) has at least five votes there. For popularity
+  hip hop, electronic, heavy metal) has at least five votes there. For popularity
   sort by listens descending. For rating keep albums with at least ten
   ratings and sort by the average out of five descending, then number of
   ratings descending. Break remaining ties by ascending MusicBrainz ID.
+  The pool holds only two jazz albums and no classical ones, too few to rank.
 * **Books** — Query Open Library's public [search service](https://openlibrary.org/search.json?q=subject_key:fantasy&sort=readinglog&fields=key,title,author_name,subject,ratings_average,ratings_count,readinglog_count)
   with `subject_key:` and the genre in lower case. For popularity use
   `sort=readinglog`, the number of people who put the book on a reading log,
@@ -121,7 +122,7 @@ rating list here sets a minimum number.
   [Top Shows chart](https://podcasts.apple.com/us/charts/shows?l=en-US&genre=1303)
   for Comedy (1303), Fiction (1483), History (1487) or True Crime (1488). It
   shows no numbers. Apple publishes no chart by rating, so calculate one.
-  Take every show on that genre's popularity chart, read the number of
+  Take the 50 shows on that genre's popularity chart, read the number of
   ratings at each star level from its page, and keep shows with at least
   1,000 ratings. Sort by mean stars descending, then number of ratings
   descending, then numeric show ID ascending. The result ranks popular shows
