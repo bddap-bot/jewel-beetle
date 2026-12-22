@@ -75,7 +75,53 @@ including specials in anime and novels in manga.
   same. Keep section, entry ID and displayed counts and scores including
   rounding suffixes. Membership can include plans to read or watch.
 
-Use source order for both sites. Keep separately listed seasons and adaptations
+### Music, books, television and podcasts
+
+Seventeen further categories cover what the table
+above leaves out. Each genre is a separate category. Ratings by a handful of
+people say little, so each rating source either weights its average by the
+number of ratings or has a minimum here.
+
+| Section | Genres |
+| --- | --- |
+| Recorded music (albums) | Pop, Rock, Hip Hop, Electronic, Jazz |
+| Prose books | Fantasy, Romance, Mystery, Biography |
+| Live-action television | Comedy, Drama, Science fiction (all scripted), Reality |
+| Podcasts | Comedy, Fiction, History, True Crime |
+
+* **Music** — Filter BestEverAlbums' [overall chart](https://www.besteveralbums.com/overall.php?o=&f=Genre&fv=Rock&orderby=InfoNumRatings&sortdir=desc)
+  by genre, replacing `Rock`. For popularity sort by **Num. Ratings**
+  (`orderby=InfoNumRatings`), and for rating by **Avg. Rating**
+  (`orderby=InfoBayesianAvgRating`), highest first. Record both printed
+  values. Use source order. The site's members choose the albums, so
+  popularity means how many of them rated an album, not sales or plays.
+* **Books** — Query Open Library's public [search service](https://openlibrary.org/search.json?q=subject_key:fantasy&sort=readinglog&fields=key,title,author_name,subject,ratings_average,ratings_count,readinglog_count)
+  with `subject_key:` and the genre in lower case. For popularity use
+  `sort=readinglog`, the number of people who put the book on a reading log,
+  including those who only want to read it. For rating use `sort=rating`,
+  which allows for the number of ratings. Use source order. Exclude works
+  that are not prose books (comics, poetry collections, plays) and, for
+  rating, works with fewer than 50 ratings. Readers assign the subjects.
+* **Television** — Filter TVmaze's [show list](https://www.tvmaze.com/shows?Show%5BshowType_enum%5D=1&Show%5Bgenre%5D=2&Show%5Bsort%5D=1)
+  by Show Type **Scripted** (1) and Genre Comedy (2), Drama (1) or
+  Science-Fiction (14), or by Show Type **Reality** (3) and no genre. TVmaze
+  lists animation as its own type, so these are live action. For popularity
+  sort by **Most popular** (1) and for rating by **Highest rating** (7). Use
+  source order. For rating exclude shows with fewer than 50 votes, because
+  the site's order does not allow for few votes.
+* **Podcasts** — For popularity use the order of Apple Podcasts' US
+  [Top Shows chart](https://podcasts.apple.com/us/charts/shows?l=en-US&genre=1303)
+  for Comedy (1303), Fiction (1483), History (1487) or True Crime (1488). It
+  shows no numbers. Apple publishes no chart by rating, so calculate one.
+  Take every show on that genre's popularity chart, read the number of
+  ratings at each star level from its page, and keep shows with at least
+  1,000 ratings. Sort by mean stars descending, then number of ratings
+  descending, then numeric show ID ascending. The result ranks popular shows
+  by appreciation. It cannot find a loved show outside the chart.
+
+Exclusions keep their source position and the reason.
+
+Use source order for both sites of the first table. Keep separately listed seasons and adaptations
 distinct. If the same film appears on both sites, match original title,
 release year and director against the entry pages. Cite the match and retain
 both source IDs. Leave ambiguous matches separate with a note for review.
