@@ -12,8 +12,8 @@ class CatalogTest(unittest.TestCase):
                           mechanism="Effect", cause="Unresolved", status="unknown",
                           application="Example", uncited=True)
         self.work = dict(id="work-test", name="Test", kind="game")
-        self.edge = dict(work="work-test", lever="CHL-0001", how="Example",
-                         source="https://example.org")
+        self.edge = dict(work="work-test", lever="CHL-0001", feature="Shown",
+                         effect="Inferred", source="https://example.org")
         self.redirect = dict(id="CHL-0002", target="CHL-0001")
         rows = [dict(id=f"steam:{app}", title=f"Game {app}", url="https://example.org",
                      values=dict(owners=owners), position=position, rank=rank,
@@ -40,7 +40,7 @@ class CatalogTest(unittest.TestCase):
 
     def test_uncited_and_redirect(self):
         self.assertEqual(self.run_check(),
-                         "levers=1 works=1 edges=1 redirects=1 samples=2 selected=1")
+                         "levers=1 works=1 edges=1 redirects=1 samples=2 selected=1 unlinked=0")
 
     def test_duplicates(self):
         for table, rows in self.tables.items():
@@ -74,7 +74,8 @@ class CatalogTest(unittest.TestCase):
             (self.lever, "uncited", 1), (self.lever, "status", "likely"),
             (self.lever, "aliases", ["One", "one"]), (self.lever, "id", "CHL-0000"),
             (self.edge, "work", "work-missing"), (self.edge, "lever", "CHL-0002"),
-            (self.edge, "lever", "CHL-9999"), (self.edge, "how", ""),
+            (self.edge, "lever", "CHL-9999"), (self.edge, "feature", ""),
+            (self.edge, "effect", " "),
             (self.edge, "source", "invalid"), (self.redirect, "id", "CHL-0001"),
             (self.redirect, "target", "CHL-0002"),
         ]:
@@ -157,20 +158,26 @@ class CatalogTest(unittest.TestCase):
                     dict(rows[2], rank=2, work="work-test"), dict(rows[3], rank=3),
                     dict(rows[4], rank=4)]
         self.rated(None, 1)
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
         self.rated(1, None, 2, 3)
         self.rating["rows"][-1]["work"] = None
         self.rating.update(status="complete", missing=None)
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
         self.rated(1, 2)
         self.rating.update(status="complete", missing=None, candidates=2)
         self.rating["rows"][1]["values"]["positive"] = None
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
         self.popularity.update(rows=self.popularity["rows"][:3], candidates=3)
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
         self.popularity.update(status="short", missing="Small pool", candidates=1,
                                rows=self.popularity["rows"][:1])
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
+
+    def test_unlinked_selection(self):
+        self.tables["works"].append(dict(self.work, id="work-unsampled", name="Unsampled"))
+        self.assertTrue(self.run_check().endswith("selected=1 unlinked=0"))
+        self.tables["edges"][0]["work"] = "work-unsampled"
+        self.assertTrue(self.run_check().endswith("edges=1 redirects=1 samples=2 selected=1 unlinked=1"))
 
     def test_missing_evidence(self):
         del self.lever["uncited"]

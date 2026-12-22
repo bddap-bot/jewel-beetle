@@ -219,13 +219,15 @@ def check(root):
     require(levers, "empty lever catalog")
     validate("works", "id name kind", work)
     validate("redirects", "id target", redirect)
-    validate("edges", "work lever how source", edge)
+    validate("edges", "work lever feature effect source", edge)
     validate("samples", "", ranking)
     for round_, category, _ in lists:
         require({(round_, category, metric) for metric in ("popularity", "rating")} <= lists,
                 f"{round_} {category} lacks a metric")
+    selected = set(mapped.values())
     return (f"levers={len(levers)} works={len(works)} edges={len(edges)} redirects={len(retired)} "
-            f"samples={len(lists)} selected={len(set(mapped.values()))}")
+            f"samples={len(lists)} selected={len(selected)} "
+            f"unlinked={len(selected - {work for work, _ in edges})}")
 
 
 if __name__ == "__main__":
