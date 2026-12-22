@@ -1906,7 +1906,7 @@ Meaningful play needs players to see the result of each action and to see how it
 
 - Sources: [Rules of Play: Game Design Fundamentals](<https://www.penguinrandomhouse.com/books/655728/rules-of-play-by-katie-salen-and-eric-zimmerman/>); [Game Feel: A Game Designer's Guide to Virtual Sensation](<https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282>)
 - Evidence: postmortems
-- Levers: CHL-0129 Revisiting a decision when feedback arrives later; CHL-0184 Claiming a movement that matches its predicted effect
+- Levers: CHL-0184 Claiming a movement that matches its predicted effect
 - Works: none
 - Check: Can players see the result of each action they take and also tell how it feeds into the larger outcome?
   - Pass: Stopped after an action, players can say what it did, and when the game ends they can name earlier actions that brought about the result.
@@ -5336,7 +5336,7 @@ A shared enemy tells players at a glance who is on their side and why they need 
 
 - Sources: [Lostgarden](<https://lostgarden.com/>); [Raph Koster - Game designer, author, speaker](<https://www.raphkoster.com/>)
 - Evidence: account
-- Levers: CHL-0325 Favoring a fellow group member with help
+- Levers: CHL-0325 Favoring one’s own group, even an arbitrary one
 - Works: none
 - Check: Does the community face a shared opponent that shows players at a glance who is on their side and why they need each other?
   - Pass: Strangers on the same side recognise each other on sight and help without being asked, and when questioned they name the opponent they face together.
