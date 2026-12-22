@@ -82,54 +82,51 @@ both source IDs. Leave ambiguous matches separate with a note for review.
 
 ### Music, books, television and podcasts
 
-Seventeen further categories cover what the table above leaves out. Each
-genre is a separate category. A handful of ratings says little, so every
-rating list here sets a minimum number.
+Seventeen further categories cover music, books, television and podcasts.
+Each genre is a separate category. A rating list ranks only entries with at
+least the minimum number of ratings below.
 
-| Section | Genres |
-| --- | --- |
-| Recorded music (albums) | Pop, Rock, Hip Hop, Electronic, Heavy Metal |
-| Prose books | Fantasy, Romance, Mystery, Biography |
-| Live-action television | Comedy, Drama, Science fiction (all scripted), Reality |
-| Podcasts | Comedy, Fiction, History, True Crime |
+| Section | Genres | Minimum ratings |
+| --- | --- | --- |
+| Recorded music (albums) | Pop, Rock, Hip Hop, Electronic, Heavy Metal | 10 |
+| Prose books | Fantasy, Romance, Mystery, Biography | 50 |
+| Live-action television | Comedy, Drama, Science fiction (all scripted), Reality | 50 |
+| Podcasts | Comedy, Fiction, History, True Crime | 1,000 |
 
-* **Music** — No open chart with genre pages, listening figures and ratings
-  was found, so calculate both lists. The pool is ListenBrainz's
-  [1,000 most played albums of all time](https://api.listenbrainz.org/1/stats/sitewide/release-groups?range=all_time&count=1000)
-  (it calls an album a release group). Look each one up in MusicBrainz, for example
+* **Music** — Calculate both lists from two open databases. The pool is
+  ListenBrainz's [1,000 most played albums of all time](https://api.listenbrainz.org/1/stats/sitewide/release-groups?range=all_time&count=1000),
+  which it calls release groups. Look each one up in MusicBrainz, for example
   [OK Computer](https://musicbrainz.org/ws/2/release-group/b1392450-e666-3926-a536-22c65f834433?inc=genres+ratings&fmt=json).
-  An album belongs to every category whose exact genre name (pop, rock,
-  hip hop, electronic, heavy metal) has at least five votes there. For popularity
-  sort by listens descending. For rating keep albums with at least ten
-  ratings and sort by the average out of five descending, then number of
-  ratings descending. Break remaining ties by ascending MusicBrainz ID.
-  The pool holds only two jazz albums and no classical ones, too few to rank.
+  MusicBrainz users vote on an album's genres and, separately, rate it. An
+  album belongs to every category whose exact genre name (pop, rock, hip hop,
+  electronic, heavy metal) has at least five genre votes. For popularity sort
+  by listens descending. For rating sort by the average out of five
+  descending, then number of ratings descending. Break remaining ties by
+  ascending MusicBrainz ID. The rating list cannot find a loved album outside
+  the pool.
 * **Books** — Query Open Library's public [search service](https://openlibrary.org/search.json?q=subject:fantasy&sort=readinglog&fields=key,title,author_name,subject,ratings_average,ratings_count,readinglog_count)
-  with `subject:` and the genre in lower case, which matches the word anywhere
-  in a subject, as in “Fiction, romance, contemporary”. For popularity use
-  `sort=readinglog`, the number of people who put the book on a reading log,
-  including those who only want to read it. For rating use `sort=rating`,
-  which allows for the number of ratings. Use source order. Exclude works
-  that are not prose books (comics, poetry collections, plays) and, for
-  rating, works with fewer than 50 ratings. Readers assign the subjects.
+  with `subject:` and the genre in lower case. It matches the word anywhere in
+  a subject, as in “Fiction, romance, contemporary”. Readers add the subjects,
+  so loosely tagged books get in. For popularity use `sort=readinglog`, the
+  number of people who put the book on a reading log, including those who
+  only want to read it. For rating use `sort=rating`, which ranks a book
+  lower when it has few ratings. Use source order. Exclude comics, poetry
+  collections and plays.
 * **Television** — Filter TVmaze's [show list](https://www.tvmaze.com/shows?Show%5BshowType_enum%5D=1&Show%5Bgenre%5D=2&Show%5Bsort%5D=1)
   by Show Type **Scripted** (1) and Genre Comedy (2), Drama (1) or
-  Science-Fiction (14), or by Show Type **Reality** (3) and no genre. TVmaze
-  lists animation as its own type, so these are live action. For popularity
-  sort by **Most popular** (1) and for rating by **Highest rating** (7). Use
-  source order. For rating exclude shows with fewer than 50 votes, because
-  the site's order does not allow for few votes.
+  Science-Fiction (14), or by Show Type **Reality** (3) with the genre filter
+  left empty. TVmaze gives animation a show type of its own, so these two
+  leave it out. For popularity sort by **Most popular** (1) and for rating by
+  **Highest rating** (7). Use source order. A show with a handful of votes can
+  top that rating order, hence the minimum.
 * **Podcasts** — For popularity use the order of Apple Podcasts' US
   [Top Shows chart](https://podcasts.apple.com/us/charts/shows?l=en-US&genre=1303)
   for Comedy (1303), Fiction (1483), History (1487) or True Crime (1488). It
-  shows no numbers. Apple publishes no chart by rating, so calculate one.
-  Take the 50 shows on that genre's popularity chart, read the number of
-  ratings at each star level from its page, and keep shows with at least
-  1,000 ratings. Sort by mean stars descending, then number of ratings
-  descending, then numeric show ID ascending. The result ranks popular shows
-  by appreciation. It cannot find a loved show outside the chart.
-
-Exclusions keep their source position and the reason.
+  shows ranks but no audience figures. Apple publishes no chart by rating, so
+  calculate one. Read the number of ratings at each star level from the page
+  of each of the chart's 50 numbered shows. Sort by mean stars descending,
+  then number of ratings descending, then numeric show ID ascending. The
+  result cannot find a loved show outside the chart.
 
 ## Human activities
 
@@ -206,7 +203,8 @@ role-play.
 
 1. Use signed-out, freely readable pages with no key or payment. For each
    category make two records, even when both fail. Full rounds have 36 Steam,
-   24 media and 8 (day reconstruction) or 10 (app survey) activity records;
+   24 film, anime and manga, 34 music, book, television and podcast, and
+   8 (day reconstruction) or 10 (app survey) activity records;
    a round may cover one section, such as the 8 film records. Save the
    round, UTC retrieval timestamp, category, metric, N, exact public URLs including pagination, active sort, filters,
    locale, tie rule and source warnings. Keep the survey publication year
@@ -346,8 +344,45 @@ its survey, and each list must rank all of its group's rows or be unavailable.
     2010 to 2016, 33 years old on average. The coefficients describe
     happiness at the time, not a lasting benefit.
 
+* **media-3** (retrieved 22 December 2026): all 34 lists for music, books,
+  live-action television and podcasts complete, 102 selections covering 93
+  works, none of them in the catalog before: 26 albums, 23 books, 21
+  television shows and 23 podcasts. Two parts of the frame changed after a
+  first look at the data. Book genres now match any subject containing the
+  word, because an exact match missed It Ends with Us, the romance on the most
+  reading logs. Heavy Metal replaced Jazz, because the album pool holds only
+  two jazz albums. It has no classical ones either. The media sample is the
+  union of media-1, media-2 and media-3. Coverage gaps:
+  * BestEverAlbums has no genre filter. Album of the Year, Rate Your Music,
+    AllMusic, Sputnikmusic and Discogs answered with 403 Forbidden or a
+    browser check, and Last.fm needs scripts, so music uses open databases
+    rather than a published genre chart. No category covers classical, jazz,
+    folk or country.
+  * ListenBrainz counts listens its users sent in, and MusicBrainz ratings
+    number 10 to 108 per ranked album. Small differences in the average mean
+    little. In Rock, Hip Hop and Electronic, fourth place has the same
+    average as third and only fewer ratings. Eight of the 1,000 entries, all
+    by BTS or its members, have no MusicBrainz ID there and so no genre. The
+    most played of them has 359,157 listens, below every third place by
+    popularity.
+  * Open Library subjects are loose. Romance includes a picture book about a
+    parent and child (Guess How Much I Love You), and Biography a novel about
+    an invented film star (The Seven Husbands of Evelyn Hugo). Um casamento
+    arranjado has many inconsistent edition records, so its high counts may
+    not describe one published book. Three comics were excluded.
+  * TVmaze shows no number behind its popularity order, and its ratings are
+    rounded to one decimal. In Comedy (8.5) and Science fiction (8.8) the
+    source order alone separates third from fourth place. Reality needed four
+    pages to find four shows with 50 ratings, and 80 shows were passed over.
+  * TMDB was not used for television, because its robots file now excludes
+    AI agents.
+  * Apple's chart changes daily and its method is not published. Podcast
+    ratings rank only the 29 (Fiction) to 49 (Comedy) charting shows with
+    1,000 ratings. Averages cluster near five stars: every show selected by
+    rating has a mean above 4.8.
+
 List each selection in a round, one line per work, list and rank (here
-`steam-1`; the media sample is `media-1` and `media-2`, and the ranked
+`steam-1`; the media sample is `media-1` to `media-3`, and the ranked
 activities are `activities-1` and `activities-2`; supplements are not listed):
 
 ```sh

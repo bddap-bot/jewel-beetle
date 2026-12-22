@@ -2,6 +2,7 @@ import json
 import re
 import unicodedata
 from datetime import datetime
+from fractions import Fraction
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -155,12 +156,63 @@ def survey(row, metric):
     return (-float(value.rstrip("%")), int(number)), value
 
 
+# Fewest ratings a ranked row may have in a rating list.
+MINIMUM_RATINGS = {"musicbrainz": 10, "openlibrary": 50, "tvmaze": 50, "apple-podcasts": 1000}
+
+
+def numeric(row, key, form=r"0|[1-9][0-9]*"):
+    value = row["values"].get(key) or ""
+    require(re.fullmatch(form, value), f"invalid {key} for {row['id']}")
+    return Fraction(value)
+
+
+def enough(row, ratings):
+    minimum = MINIMUM_RATINGS[row["id"].partition(":")[0]]
+    require(ratings >= minimum, f"fewer than {minimum} ratings for {row['id']}")
+
+
+def charted(row, metric):
+    if metric == "rating" and row["id"].partition(":")[0] in MINIMUM_RATINGS:
+        enough(row, numeric(row, "ratings"))
+    return (row["position"],), row["position"]
+
+
+def listens(row, metric):
+    value = numeric(row, "listens")
+    return (-value, row["id"]), value
+
+
+def average(row, metric):
+    value, ratings = numeric(row, "average", r"[0-4](?:\.[0-9]+)?|5"), numeric(row, "ratings")
+    enough(row, ratings)
+    return (-value, -ratings, row["id"]), value
+
+
+def stars(row, metric):
+    counts = row["values"].get("ratings_5_to_1_stars") or ""
+    require(re.fullmatch(r"[0-9]+(?:/[0-9]+){4}", counts), f"invalid stars for {row['id']}")
+    counts = [int(value) for value in counts.split("/")]
+    total = sum(counts)
+    enough(row, total)
+    mean = Fraction(sum(star * value for star, value in zip((5, 4, 3, 2, 1), counts)), total)
+    return (-mean, -total, int(row["id"].split(":")[1])), mean
+
+
 # Each order maps a row to its sort key and the primary value whose ties at
 # the cutoff must all be kept; source order ties are broken by the source.
-ORDERS = {"source": lambda row, metric: ((row["position"],), row["position"]),
-          "owners": owners, "survey": survey}
-SOURCES = {"steam": "game", "tmdb": "media", "mal-anime": "media", "mal-manga": "media",
-           **dict.fromkeys(SURVEYS, "activity")}
+ORDERS = {"source": charted, "owners": owners, "survey": survey, "listens": listens,
+          "average": average, "stars": stars}
+# Each source's kind of work, then its order for popularity and for rating.
+SOURCES = {
+    "steam": ("game", "owners", "source"),
+    **dict.fromkeys(("tmdb", "mal-anime", "mal-manga", "openlibrary", "tvmaze"),
+                    ("media", "source", "source")),
+    "musicbrainz": ("media", "listens", "average"),
+    "apple-podcasts": ("media", "source", "stars"),
+    **dict.fromkeys(SURVEYS, ("activity", "survey", "survey"))}
+MUSICBRAINZ_ID = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
+# Rounds recorded before their works were decomposed. Remove a round once its works have links.
+AWAITING_LINKS = {"media-3"}
 STATUSES = ("complete", "short", "partial", "unavailable")
 
 
@@ -194,9 +246,12 @@ def sample(record, works, mapped, lists):
     for row in record["rows"]:
         fields(row, "id title url values position rank work excluded")
         prefix, _, key = text(row["id"], "row ID").partition(":")
-        require(prefix in SOURCES and re.fullmatch(r"[1-9][0-9]*", key),
+        form = MUSICBRAINZ_ID if prefix == "musicbrainz" else r"[1-9][0-9]*"
+        require(prefix in SOURCES and re.fullmatch(form, key),
                 f"unknown source ID {row['id']}")
-        require((prefix in SURVEYS) == (record["order"] == "survey"), f"wrong order for {row['id']}")
+        kind, popularity, rating = SOURCES[prefix]
+        require(record["order"] == (popularity if record["metric"] == "popularity" else rating),
+                f"wrong order for {row['id']}")
         prefixes.add(prefix)
         require(len(prefixes) == 1, "rows from several sources")
         add_unique(ids, row["id"])
@@ -216,7 +271,6 @@ def sample(record, works, mapped, lists):
         if row["rank"] > n:
             require(row["work"] is None, "unselected row with work")
             continue
-        kind = SOURCES[prefix]
         require(works.get(text(row["work"], "work")) == kind, f"no {kind} work {row['work']}")
         require(mapped.setdefault(row["id"], row["work"]) == row["work"],
                 f"{row['id']} maps to two works")
@@ -250,10 +304,10 @@ def sample(record, works, mapped, lists):
                 "short list with unread candidates")
 
 
-def check(root):
+def check(root, awaiting=AWAITING_LINKS):
     levers, works, retired, edges = set(), {}, set(), set()
     names = {"levers": set(), "works": set()}
-    lists, mapped, rounds, surveyed = set(), {}, {}, {}
+    lists, mapped, rounds, surveyed, selected = set(), {}, {}, {}, {}
 
     def lever(row):
         add_unique(levers, lever_id(row["id"]))
@@ -281,6 +335,8 @@ def check(root):
         sample(record, works, mapped, lists)
         require(rounds.setdefault(record["round"], record["n"]) == record["n"],
                 "N differs within a round")
+        selected.setdefault(record["round"], set()).update(
+            row["work"] for row in record["rows"] if row["work"])
         if record["order"] == "survey":
             source = SURVEY_OF[record["category"]]
             surveyed.setdefault((record["round"], source), set()).add(record["category"])
@@ -306,9 +362,14 @@ def check(root):
     for expected, number in enumerate(sorted(numbers), 1):
         require(number == expected, f"CHL-{expected:04} is neither current nor redirected")
     validate("edges", "work lever feature effect source", edge)
-    unlinked = sorted(works.keys() - {work for work, _ in edges})
-    require(not unlinked, f"works without links: {unlinked}")
     validate("samples", "", ranking)
+    unlinked = works.keys() - {work for work, _ in edges}
+    for round_ in awaiting:
+        require(selected.get(round_, set()) & unlinked, f"{round_} no longer awaits links")
+    decomposed = set().union(*(ids for round_, ids in selected.items() if round_ not in awaiting))
+    exempt = set().union(*(selected[round_] for round_ in awaiting)) - decomposed
+    missing = sorted(unlinked - exempt)
+    require(not missing, f"works without links: {missing}")
     for round_, category, _ in lists:
         require({(round_, category, metric) for metric in ("popularity", "rating")} <= lists,
                 f"{round_} {category} lacks a metric")
@@ -316,7 +377,7 @@ def check(root):
         missing = SURVEYS[source]["groups"].keys() - categories
         require(not missing, f"{round_} lacks groups {sorted(missing)}")
     return (f"levers={len(levers)} works={len(works)} edges={len(edges)} redirects={len(retired)} "
-            f"samples={len(lists)} selected={len(set(mapped.values()))}")
+            f"samples={len(lists)} selected={len(set(mapped.values()))} unlinked={len(unlinked)}")
 
 
 if __name__ == "__main__":

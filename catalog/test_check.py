@@ -35,17 +35,17 @@ class CatalogTest(unittest.TestCase):
         self.tables["works"].append(dict(self.work, **changes))
         self.tables["edges"].append(dict(self.edge, work=changes["id"]))
 
-    def run_check(self):
+    def run_check(self, awaiting=()):
         with TemporaryDirectory() as directory:
             root = Path(directory)
             for table, rows in self.tables.items():
                 (root / (table + ".jsonl")).write_text(
                     "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
-            return check(root)
+            return check(root, awaiting)
 
     def test_counts(self):
         self.assertEqual(self.run_check(),
-                         "levers=1 works=1 edges=1 redirects=1 samples=2 selected=1")
+                         "levers=1 works=1 edges=1 redirects=1 samples=2 selected=1 unlinked=0")
 
     def test_duplicates(self):
         for table, rows in self.tables.items():
@@ -155,20 +155,20 @@ class CatalogTest(unittest.TestCase):
                     dict(rows[2], rank=2, work="work-test"), dict(rows[3], rank=3),
                     dict(rows[4], rank=4)]
         self.rated(None, 1)
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
         self.rated(1, None, 2, 3)
         self.rating["rows"][-1]["work"] = None
         self.rating.update(status="complete", missing=None)
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
         self.rated(1, 2)
         self.rating.update(status="complete", missing=None, candidates=2)
         self.rating["rows"][1]["values"]["positive"] = None
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
         self.popularity.update(rows=self.popularity["rows"][:3], candidates=3)
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
         self.popularity.update(status="short", missing="Small pool", candidates=1,
                                rows=self.popularity["rows"][:1])
-        self.assertTrue(self.run_check().endswith("samples=2 selected=1"))
+        self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
 
     def media(self, source):
         self.add_work(id="work-film", name="Film", kind="media")
@@ -176,11 +176,126 @@ class CatalogTest(unittest.TestCase):
         self.rating["rows"][0].update(id=f"{source}:9", work="work-film")
 
     def test_media_sources(self):
-        for source in ("tmdb", "mal-anime", "mal-manga"):
+        for source in ("tmdb", "mal-anime", "mal-manga", "openlibrary", "tvmaze"):
             self.setUp()
             self.media(source)
+            self.rating["rows"][0]["values"].update(ratings="50")
             with self.subTest(source=source):
-                self.assertTrue(self.run_check().endswith("samples=2 selected=2"))
+                self.assertTrue(self.run_check().endswith("samples=2 selected=2 unlinked=0"))
+        for source in ("openlibrary", "tvmaze", "apple-podcasts"):
+            self.setUp()
+            self.media(source)
+            self.rating.update(metric="popularity")
+            self.popularity.update(metric="rating", order="source", status="unavailable",
+                                   candidates=None, missing="Access wall", rows=[])
+            with self.subTest(source=source, metric="popularity"):
+                self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
+        for source in ("openlibrary", "tvmaze"):
+            self.setUp()
+            self.media(source)
+            for ratings, message in [("49", "fewer than 50 ratings"), (None, "invalid ratings")]:
+                self.rating["rows"][0]["values"].update(ratings=ratings)
+                with self.subTest(source=source, ratings=ratings), \
+                        self.assertRaisesRegex(ValueError, message):
+                    self.run_check()
+
+    def test_order_fits_source(self):
+        for message, change in [
+            ("wrong order for steam", lambda: self.popularity.update(order="listens")),
+            ("wrong order for apple-podcasts", lambda: self.media("apple-podcasts")),
+        ]:
+            self.setUp()
+            change()
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                self.run_check()
+
+    def calculated(self, order, *values, source="apple-podcasts", keys=(9, 10, 11)):
+        self.setUp()
+        self.add_work(id="work-show", name="Show", kind="media")
+        metric, other = ("popularity", "rating") if order == "listens" else ("rating", "popularity")
+        self.popularity.update(order=order, metric=metric, candidates=len(values), n=1, rows=[
+            dict(self.popularity["rows"][0], id=f"{source}:{key}", position=rank, rank=rank,
+                 values=value, work="work-show" if rank == 1 else None)
+            for rank, (key, value) in enumerate(zip(keys, values), 1)])
+        self.rating.update(n=1, metric=other)
+
+    def test_calculated_orders(self):
+        albums = [f"{digit * 8}-0000-0000-0000-000000000000" for digit in "abc"]
+
+        def listens(*values, keys=albums):
+            self.calculated("listens", *(dict(listens=value) for value in values),
+                            source="musicbrainz", keys=keys)
+
+        def average(*values, keys=albums):
+            self.calculated("average", *(dict(average=mean, ratings=ratings) for mean, ratings in values),
+                            source="musicbrainz", keys=keys)
+
+        def stars(*values, keys=(9, 10, 11)):
+            self.calculated("stars", *(dict(ratings_5_to_1_stars=value) for value in values), keys=keys)
+
+        for change in [
+            lambda: listens("1000", "999"), lambda: listens("5", "5"),
+            lambda: average(("4.5", "10"), ("4.45", "90")), lambda: average(("5", "11"), ("5", "10")),
+            lambda: average(("4", "10"), ("4", "10")),
+            lambda: stars("900/100/0/0/0", "9000/0/0/0/1001"),
+            lambda: stars("1000/0/0/0/0", "1000/0/0/0/0"),
+            lambda: stars("2000/0/0/0/0", "1000/0/0/0/0", keys=(10, 9)),
+            lambda: stars("0/1000/0/0/0", "0/0/1001/0/0", "0/0/0/1002/0"),
+            lambda: stars("0/0/1000/0/0", "0/0/999/1/0"),
+        ]:
+            change()
+            with self.subTest(rows=self.popularity["rows"]):
+                self.assertRegex(self.run_check(), "samples=2 selected=1 unlinked=0$")
+        for message, change in [
+            ("ranks contradict", lambda: listens("999", "1000")),
+            ("ranks contradict", lambda: listens("5", "5", keys=albums[1::-1])),
+            ("ranks contradict", lambda: average(("4.45", "90"), ("4.5", "10"))),
+            ("ranks contradict", lambda: average(("4.5", "10"), ("4.5", "11"))),
+            ("ranks contradict", lambda: average(("4.5", "10"), ("4.5", "10"), keys=albums[1::-1])),
+            ("runner-up or ties", lambda: (listens("5", "5"), self.popularity.update(candidates=9))),
+            ("runner-up or ties", lambda: (average(("4", "11"), ("4", "10")),
+                                           self.popularity.update(candidates=9))),
+            ("runner-up or ties", lambda: (stars("2000/0/0/0/0", "1000/0/0/0/0"),
+                                           self.popularity.update(candidates=9))),
+            ("ranks contradict", lambda: stars("0/0/1000/0/0", "0/1000/0/0/0")),
+            ("ranks contradict", lambda: stars("9000/0/0/0/1001", "900/100/0/0/0")),
+            ("ranks contradict", lambda: stars("1000/0/0/0/0", "2000/0/0/0/0")),
+            ("ranks contradict", lambda: stars("1000/0/0/0/0", "1000/0/0/0/0", keys=(10, 9))),
+            ("invalid listens", lambda: listens("1,000")), ("invalid listens", lambda: listens(None)),
+            ("invalid average", lambda: average(("5.1", "10"))),
+            ("invalid ratings", lambda: average(("4.5", None))),
+            ("fewer than 10 ratings", lambda: average(("4.5", "9"))),
+            ("invalid stars", lambda: stars("1000/0/0/0")),
+            ("fewer than 1000 ratings", lambda: stars("999/0/0/0/0")),
+            ("unknown source ID", lambda: listens("5", keys=["9"])),
+            ("unknown source ID", lambda: listens("5", keys=[albums[0].upper()])),
+            ("unknown source ID", lambda: listens("5", keys=[albums[0] + "0"])),
+            ("unknown source ID", lambda: listens("5", keys=[albums[0].replace("-0000", "", 1)])),
+            ("unknown source ID", lambda: stars("1000/0/0/0/0", keys=albums)),
+        ]:
+            change()
+            with self.subTest(message=message, rows=self.popularity["rows"]), \
+                    self.assertRaisesRegex(ValueError, message):
+                self.run_check()
+
+    def test_awaiting_links(self):
+        self.media("tmdb")
+        self.tables["edges"].pop()
+        self.assertTrue(self.run_check({"r"}).endswith("selected=2 unlinked=1"))
+        with self.assertRaisesRegex(ValueError, r"works without links: \['work-film'\]"):
+            self.run_check()
+        self.tables["works"].append(dict(self.work, id="work-stray", name="Stray"))
+        with self.assertRaisesRegex(ValueError, r"works without links: \['work-stray'\]"):
+            self.run_check({"r"})
+        self.tables["works"].pop()
+        self.tables["samples"] += [dict(record, round="earlier") for record in self.tables["samples"]]
+        with self.assertRaisesRegex(ValueError, r"works without links: \['work-film'\]"):
+            self.run_check({"r"})
+        self.setUp()
+        for awaiting in ("r", "absent"):
+            with self.subTest(awaiting=awaiting), \
+                    self.assertRaisesRegex(ValueError, f"{awaiting} no longer awaits links"):
+                self.run_check({awaiting})
 
     def survey(self, source, metric, values):
         self.setUp()

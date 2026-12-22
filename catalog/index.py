@@ -112,7 +112,8 @@ def render(root):
             "which note each ranking's limits. The [sampling guide](../sampling.md) has the rules."
             if selections[key] else "Added outside the ranked samples.",
             f"## Levers ({len(examples)})",
-            "".join(example(edge, "lever") for edge in examples).rstrip(), GENERATED + "\n"])
+            "".join(example(edge, "lever") for edge in examples).rstrip() or "No lever is linked yet.",
+            GENERATED + "\n"])
 
     def contents(groups, titles):
         return "".join(f"- [{title}](#{key}) ({len(groups[key])})\n" for key, title in titles.items())

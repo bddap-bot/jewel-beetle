@@ -172,3 +172,96 @@
 {"id":"work-working","name":"Working","kind":"activity"}
 {"id":"work-yamantaka-2026-film","name":"YAMANTAKA (2026 film)","kind":"media"}
 {"id":"work-zew-shaan-2026-film","name":"Zew-Shaan (2026 film)","kind":"media"}
+{"id":"work-when-we-all-fall-asleep-where-do-we-go-album-by-billie-eilish","name":"WHEN WE ALL FALL ASLEEP, WHERE DO WE GO? (album by Billie Eilish)","kind":"media"}
+{"id":"work-abbey-road-album-by-the-beatles","name":"Abbey Road (album by The Beatles)","kind":"media"}
+{"id":"work-the-fame-album-by-lady-gaga","name":"The Fame (album by Lady Gaga)","kind":"media"}
+{"id":"work-revolver-album-by-the-beatles","name":"Revolver (album by The Beatles)","kind":"media"}
+{"id":"work-sgt-peppers-lonely-hearts-club-band-album-by-the-beatles","name":"Sgt. Pepper's Lonely Hearts Club Band (album by The Beatles)","kind":"media"}
+{"id":"work-ok-computer-album-by-radiohead","name":"OK Computer (album by Radiohead)","kind":"media"}
+{"id":"work-nevermind-album-by-nirvana","name":"Nevermind (album by Nirvana)","kind":"media"}
+{"id":"work-hybrid-theory-album-by-linkin-park","name":"Hybrid Theory (album by Linkin Park)","kind":"media"}
+{"id":"work-led-zeppelin-iv-album-by-led-zeppelin","name":"Led Zeppelin IV (album by Led Zeppelin)","kind":"media"}
+{"id":"work-the-dark-side-of-the-moon-album-by-pink-floyd","name":"The Dark Side of the Moon (album by Pink Floyd)","kind":"media"}
+{"id":"work-paranoid-album-by-black-sabbath","name":"Paranoid (album by Black Sabbath)","kind":"media"}
+{"id":"work-demon-days-album-by-gorillaz","name":"Demon Days (album by Gorillaz)","kind":"media"}
+{"id":"work-good-kid-m-a-a-d-city-album-by-kendrick-lamar","name":"good kid, m.A.A.d city (album by Kendrick Lamar)","kind":"media"}
+{"id":"work-damn-album-by-kendrick-lamar","name":"DAMN. (album by Kendrick Lamar)","kind":"media"}
+{"id":"work-enter-the-wu-tang-36-chambers-album-by-wu-tang-clan","name":"Enter the Wu-Tang (36 Chambers) (album by Wu-Tang Clan)","kind":"media"}
+{"id":"work-endtroducing-album-by-dj-shadow","name":"Endtroducing..... (album by DJ Shadow)","kind":"media"}
+{"id":"work-to-pimp-a-butterfly-album-by-kendrick-lamar","name":"To Pimp a Butterfly (album by Kendrick Lamar)","kind":"media"}
+{"id":"work-discovery-album-by-daft-punk","name":"Discovery (album by Daft Punk)","kind":"media"}
+{"id":"work-random-access-memories-album-by-daft-punk","name":"Random Access Memories (album by Daft Punk)","kind":"media"}
+{"id":"work-since-i-left-you-album-by-the-avalanches","name":"Since I Left You (album by The Avalanches)","kind":"media"}
+{"id":"work-music-has-the-right-to-children-album-by-boards-of-canada","name":"Music Has the Right to Children (album by Boards of Canada)","kind":"media"}
+{"id":"work-kid-a-album-by-radiohead","name":"Kid A (album by Radiohead)","kind":"media"}
+{"id":"work-metallica-album-by-metallica","name":"Metallica (album by Metallica)","kind":"media"}
+{"id":"work-appetite-for-destruction-album-by-guns-n-roses","name":"Appetite for Destruction (album by Guns N' Roses)","kind":"media"}
+{"id":"work-ride-the-lightning-album-by-metallica","name":"Ride the Lightning (album by Metallica)","kind":"media"}
+{"id":"work-powerslave-album-by-iron-maiden","name":"Powerslave (album by Iron Maiden)","kind":"media"}
+{"id":"work-harry-potter-and-the-philosophers-stone-novel-by-j-k-rowling","name":"Harry Potter and the Philosopher's Stone (novel by J. K. Rowling)","kind":"media"}
+{"id":"work-a-game-of-thrones-novel-by-george-r-r-martin","name":"A Game of Thrones (novel by George R. R. Martin)","kind":"media"}
+{"id":"work-haunting-adeline-novel-by-h-d-carlton","name":"Haunting Adeline (novel by H. D. Carlton)","kind":"media"}
+{"id":"work-words-of-radiance-novel-by-brandon-sanderson","name":"Words of Radiance (novel by Brandon Sanderson)","kind":"media"}
+{"id":"work-percy-jacksons-greek-gods-story-collection-by-rick-riordan","name":"Percy Jackson's Greek Gods (story collection by Rick Riordan)","kind":"media"}
+{"id":"work-the-hero-of-ages-novel-by-brandon-sanderson","name":"The Hero of Ages (novel by Brandon Sanderson)","kind":"media"}
+{"id":"work-it-ends-with-us-novel-by-colleen-hoover","name":"It Ends with Us (novel by Colleen Hoover)","kind":"media"}
+{"id":"work-um-casamento-arranjado-novel-by-zana-kheiron","name":"Um casamento arranjado (novel by Zana Kheiron)","kind":"media"}
+{"id":"work-it-starts-with-us-novel-by-colleen-hoover","name":"It Starts with Us (novel by Colleen Hoover)","kind":"media"}
+{"id":"work-the-count-of-monte-cristo-novel-by-alexandre-dumas","name":"The Count of Monte Cristo (novel by Alexandre Dumas)","kind":"media"}
+{"id":"work-guess-how-much-i-love-you-picture-book-by-sam-mcbratney","name":"Guess How Much I Love You (picture book by Sam McBratney)","kind":"media"}
+{"id":"work-pride-and-prejudice-novel-by-jane-austen","name":"Pride and Prejudice (novel by Jane Austen)","kind":"media"}
+{"id":"work-a-good-girls-guide-to-murder-novel-by-holly-jackson","name":"A Good Girl's Guide to Murder (novel by Holly Jackson)","kind":"media"}
+{"id":"work-harry-potter-and-the-deathly-hallows-novel-by-j-k-rowling","name":"Harry Potter and the Deathly Hallows (novel by J. K. Rowling)","kind":"media"}
+{"id":"work-six-of-crows-novel-by-leigh-bardugo","name":"Six of Crows (novel by Leigh Bardugo)","kind":"media"}
+{"id":"work-the-name-of-the-wind-novel-by-patrick-rothfuss","name":"The Name of the Wind (novel by Patrick Rothfuss)","kind":"media"}
+{"id":"work-harry-potter-and-the-half-blood-prince-novel-by-j-k-rowling","name":"Harry Potter and the Half-Blood Prince (novel by J. K. Rowling)","kind":"media"}
+{"id":"work-cant-hurt-me-memoir-by-david-goggins","name":"Can't Hurt Me (memoir by David Goggins)","kind":"media"}
+{"id":"work-the-seven-husbands-of-evelyn-hugo-novel-by-taylor-jenkins-reid","name":"The Seven Husbands of Evelyn Hugo (novel by Taylor Jenkins Reid)","kind":"media"}
+{"id":"work-mans-search-for-meaning-memoir-by-viktor-e-frankl","name":"Man's Search for Meaning (memoir by Viktor E. Frankl)","kind":"media"}
+{"id":"work-born-a-crime-memoir-by-trevor-noah","name":"Born a Crime (memoir by Trevor Noah)","kind":"media"}
+{"id":"work-a-child-called-it-memoir-by-dave-pelzer","name":"A Child Called \"It\" (memoir by Dave Pelzer)","kind":"media"}
+{"id":"work-fear-no-evil-memoir-by-natan-sharansky","name":"Fear No Evil (memoir by Natan Sharansky)","kind":"media"}
+{"id":"work-the-rookie-tv-series","name":"The Rookie (TV series)","kind":"media"}
+{"id":"work-tulsa-king-tv-series","name":"Tulsa King (TV series)","kind":"media"}
+{"id":"work-wednesday-tv-series","name":"Wednesday (TV series)","kind":"media"}
+{"id":"work-the-it-crowd-tv-series","name":"The IT Crowd (TV series)","kind":"media"}
+{"id":"work-fargo-tv-series","name":"Fargo (TV series)","kind":"media"}
+{"id":"work-m-a-s-h-tv-series","name":"M*A*S*H (TV series)","kind":"media"}
+{"id":"work-ncis-tv-series","name":"NCIS (TV series)","kind":"media"}
+{"id":"work-the-last-of-us-tv-series","name":"The Last of Us (TV series)","kind":"media"}
+{"id":"work-breaking-bad-tv-series","name":"Breaking Bad (TV series)","kind":"media"}
+{"id":"work-band-of-brothers-tv-series","name":"Band of Brothers (TV series)","kind":"media"}
+{"id":"work-firefly-tv-series","name":"Firefly (TV series)","kind":"media"}
+{"id":"work-ahsoka-tv-series","name":"Ahsoka (TV series)","kind":"media"}
+{"id":"work-silo-tv-series","name":"Silo (TV series)","kind":"media"}
+{"id":"work-3-body-problem-tv-series","name":"3 Body Problem (TV series)","kind":"media"}
+{"id":"work-the-twilight-zone-1959-tv-series","name":"The Twilight Zone (1959 TV series)","kind":"media"}
+{"id":"work-stargate-sg-1-tv-series","name":"Stargate SG-1 (TV series)","kind":"media"}
+{"id":"work-survivor-us-tv-series","name":"Survivor (US TV series)","kind":"media"}
+{"id":"work-hells-kitchen-us-tv-series","name":"Hell's Kitchen (US TV series)","kind":"media"}
+{"id":"work-gold-rush-tv-series","name":"Gold Rush (TV series)","kind":"media"}
+{"id":"work-the-grand-tour-tv-series","name":"The Grand Tour (TV series)","kind":"media"}
+{"id":"work-alone-tv-series","name":"Alone (TV series)","kind":"media"}
+{"id":"work-the-joe-rogan-experience-podcast","name":"The Joe Rogan Experience (podcast)","kind":"media"}
+{"id":"work-smartless-podcast","name":"SmartLess (podcast)","kind":"media"}
+{"id":"work-armchair-expert-with-dax-shepard-podcast","name":"Armchair Expert with Dax Shepard (podcast)","kind":"media"}
+{"id":"work-distractible-podcast","name":"Distractible (podcast)","kind":"media"}
+{"id":"work-zane-and-heath-unfiltered-podcast","name":"Zane and Heath: Unfiltered (podcast)","kind":"media"}
+{"id":"work-were-here-to-help-podcast","name":"We're Here to Help (podcast)","kind":"media"}
+{"id":"work-the-nosleep-podcast","name":"The NoSleep Podcast","kind":"media"}
+{"id":"work-the-adventure-zone-podcast","name":"The Adventure Zone (podcast)","kind":"media"}
+{"id":"work-midnight-radio-podcast","name":"Midnight Radio (podcast)","kind":"media"}
+{"id":"work-worlds-beyond-number-podcast","name":"Worlds Beyond Number (podcast)","kind":"media"}
+{"id":"work-relatos-de-la-noche-podcast","name":"Relatos de la Noche (podcast)","kind":"media"}
+{"id":"work-the-rest-is-history-podcast","name":"The Rest Is History (podcast)","kind":"media"}
+{"id":"work-lore-podcast","name":"Lore (podcast)","kind":"media"}
+{"id":"work-american-scandal-podcast","name":"American Scandal (podcast)","kind":"media"}
+{"id":"work-john-kiriakous-dead-drop-podcast","name":"John Kiriakou's Dead Drop (podcast)","kind":"media"}
+{"id":"work-fall-of-civilizations-podcast","name":"Fall of Civilizations Podcast","kind":"media"}
+{"id":"work-ask-haviv-anything-podcast","name":"Ask Haviv Anything (podcast)","kind":"media"}
+{"id":"work-crime-junkie-podcast","name":"Crime Junkie (podcast)","kind":"media"}
+{"id":"work-morbid-podcast","name":"Morbid (podcast)","kind":"media"}
+{"id":"work-dateline-nbc-podcast","name":"Dateline NBC (podcast)","kind":"media"}
+{"id":"work-love-trapped-podcast","name":"Love Trapped (podcast)","kind":"media"}
+{"id":"work-sistas-who-kill-a-true-crime-podcast","name":"Sistas Who Kill: A True Crime Podcast","kind":"media"}
+{"id":"work-bear-brook-podcast","name":"Bear Brook (podcast)","kind":"media"}
