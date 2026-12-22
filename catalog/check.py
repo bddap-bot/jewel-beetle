@@ -87,7 +87,7 @@ def owners(row):
 # Each order maps a row to its sort key and the primary value whose ties at
 # the cutoff must all be kept; source order ties are broken by the source.
 ORDERS = {"source": lambda row: ((row["position"],), row["position"]), "owners": owners}
-SOURCES = {"steam": ("game", r"[1-9][0-9]*")}
+SOURCES = {"steam": "game", "tmdb": "media", "mal-anime": "media", "mal-manga": "media"}
 STATUSES = ("complete", "short", "partial", "unavailable")
 
 
@@ -117,12 +117,14 @@ def sample(record, works, mapped, lists):
         count(record["candidates"], "candidates", len(record["rows"]))
     add_unique(lists, (record["round"], record["category"], record["metric"]))
 
-    ids, ranked = set(), []
+    ids, prefixes, ranked = set(), set(), []
     for row in record["rows"]:
         fields(row, "id title url values position rank work excluded")
         prefix, _, key = text(row["id"], "row ID").partition(":")
-        require(prefix in SOURCES and re.fullmatch(SOURCES[prefix][1], key),
+        require(prefix in SOURCES and re.fullmatch(r"[1-9][0-9]*", key),
                 f"unknown source ID {row['id']}")
+        prefixes.add(prefix)
+        require(len(prefixes) == 1, "rows from several sources")
         add_unique(ids, row["id"])
         text(row["title"], "title")
         url(row["url"])
@@ -140,7 +142,7 @@ def sample(record, works, mapped, lists):
         if row["rank"] > n:
             require(row["work"] is None, "unselected row with work")
             continue
-        kind = SOURCES[prefix][0]
+        kind = SOURCES[prefix]
         require(works.get(text(row["work"], "work")) == kind, f"no {kind} work {row['work']}")
         require(mapped.setdefault(row["id"], row["work"]) == row["work"],
                 f"{row['id']} maps to two works")

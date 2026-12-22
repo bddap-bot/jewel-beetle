@@ -120,6 +120,12 @@ class CatalogTest(unittest.TestCase):
             row(1, excluded="DLC"), lambda: self.popularity["rows"].pop(0),
             lambda: self.popularity["rows"].pop(), lambda: self.popularity["rows"].__delitem__(slice(3, None)),
             lambda: self.works.__setitem__(0, dict(self.work, kind="media")),
+            *[lambda source=source, key=key: (self.media(source), self.rating["rows"][0].update(id=f"{source}:{key}"))
+              for source in ("tmdb", "mal-anime", "mal-manga") for key in ("0", "09", "x")],
+            lambda: self.media("mal"),
+            lambda: (self.media("tmdb"), self.rating["rows"][0].update(work="work-test")),
+            lambda: (self.rated(1, 2, 3), self.rating.update(status="complete", missing=None),
+                     self.rating["rows"][2].update(id="tmdb:3", work=None)),
             popularity(metric="views"), popularity(n=0), popularity(n=True),
             popularity(round=" "), popularity(filters=""), popularity(rows={}),
             popularity(urls=[]), popularity(urls=["example.org"]), popularity(warnings=[""]),
@@ -172,6 +178,18 @@ class CatalogTest(unittest.TestCase):
         self.popularity.update(status="short", missing="Small pool", candidates=1,
                                rows=self.popularity["rows"][:1])
         self.assertTrue(self.run_check().endswith("samples=2 selected=1 unlinked=0"))
+
+    def media(self, source):
+        self.tables["works"].append(dict(self.work, id="work-film", name="Film", kind="media"))
+        self.rated(1)
+        self.rating["rows"][0].update(id=f"{source}:9", work="work-film")
+
+    def test_media_sources(self):
+        for source in ("tmdb", "mal-anime", "mal-manga"):
+            self.setUp()
+            self.media(source)
+            with self.subTest(source=source):
+                self.assertTrue(self.run_check().endswith("samples=2 selected=2 unlinked=1"))
 
     def test_unlinked_selection(self):
         self.tables["works"].append(dict(self.work, id="work-unsampled", name="Unsampled"))

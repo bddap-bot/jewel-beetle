@@ -137,8 +137,9 @@ live chart produces a new observation. Keep prior rounds intact.
 
 Rounds live in [samples.jsonl](samples.jsonl). The checker confirms that
 each list's ranks follow its order, that a complete list keeps its runner-up
-and every row tied at the cutoff, that its status matches the verified ranks
-and that every selected row names a catalog work.
+and every row tied at the cutoff, that its rows come from one source, that
+its status matches the verified ranks and that every selected row names a
+catalog work of that source's kind.
 
 * **steam-1** (retrieved 21 December 2026): all 36 Steam lists complete,
   108 selections covering 71 games. Coverage gaps: SteamSpy warned that
@@ -147,8 +148,31 @@ and that every selected row names a catalog work.
   (43 for Rhythm to 1,980 for Action). One SteamSpy title is outdated
   (Counter-Strike: Global Offensive for app 730); work names follow the
   current store page. Steam's review scores count English reviews only.
+* **media-1** (retrieved 22 December 2026): all 24 media lists complete,
+  72 selections covering 62 works: 23 TMDB films, 19 MyAnimeList anime and
+  20 entries from its manga section. Berserk (manga) is selected in four
+  lists. No work was selected from both TMDB and MyAnimeList. TMDB's genre
+  charts show no score, so each user score was read from the movie page a
+  few minutes after the chart. Coverage gaps:
+  * TMDB's vote-average order applies no minimum vote count and shows no
+    vote counts. The first ten entries of each chart scored 100% and appear
+    in descending order of their recent movie IDs, so the four rated film
+    lists most likely reflect very few ratings each, not broad appreciation.
+  * TMDB popularity follows recent site activity. Of the 11 popular films
+    (Dune: Part Three is in two lists), 9 are 2026 releases.
+  * MyAnimeList stores its Sorted by choice in one `search_sort_anime`
+    cookie for anime and manga alike, so a sort chosen on one chart carries
+    over to the next. Each returned page was checked for the intended sort
+    label, and its members or scores do not increase down the chart.
+  * Member counts are rounded (3.1M) and include plans to watch or read.
+    In three lists the site's order alone separates third from fourth place,
+    which show equal values: anime Drama popularity (3.1M), anime Science
+    fiction popularity (2.1M) and anime Comedy rating (9.02).
+  * The manga rating lists include three light novels and a manhwa from the
+    whole manga section.
 
-List each selection in a round, one line per work, list and rank:
+List each selection in a round, one line per work, list and rank (here
+`steam-1`; use `media-1` for films, anime and manga):
 
 ```sh
 jq -r 'select(.round == "steam-1") | .n as $n | .category as $c | .metric as $m
