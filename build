@@ -22,7 +22,7 @@ for mode in --quit '--script tests.gd'; do
 done
 grep -q '256 unseen successor tags recovered' "$XDG_DATA_HOME/output"
 grep -q 'Return, replay, retry and resubmission distinguished' "$XDG_DATA_HOME/output"
-stale=$(git status --porcelain --untracked-files=all -- manual/index.md catalog/index.md catalog/sources.md catalog/levers catalog/works)
+stale=$(git status --porcelain --untracked-files=all -- manual/index.md catalog/index.md catalog/sources.md catalog/work-sources.md catalog/levers catalog/works)
 if [ -n "$stale" ]; then
     printf 'Commit the regenerated index:\n%s\n' "$stale" >&2
     exit 1

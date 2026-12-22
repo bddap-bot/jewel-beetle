@@ -63,8 +63,11 @@ def render(root):
         label = f"{key} " if key.startswith("CHL-") else ""
         return f"[{label}{plain(records[key]['name'])}]({up}{page(key)})"
 
+    def source_page(url):
+        return "sources.md" if url in evidence else "work-sources.md"
+
     def source(url):
-        return f"<{url}> ([all uses](../sources.md#{source_id(url)}))"
+        return f"<{url}> ([all uses](../{source_page(url)}#{source_id(url)}))"
 
     def example(edge, other):
         return (f"- {link(edge[other])}\n  - Feature: {plain(edge['feature'])}\n"
@@ -82,8 +85,10 @@ def render(root):
                          + ", ".join(f"[{old['id']}]({old['id']}.md)" for old in retired[key]))
         pages[page(key)] = "\n\n".join([
             f"# {key} {plain(row['name'])}", "\n".join(facts),
-            "## What happens", plain(row["mechanism"]),
-            f"## Why it may exist\n\nEvolutionary origin: **{row['status']}**", plain(row["cause"]),
+            "## What people reported or what was measured", plain(row["findings"]),
+            "## How it may work", plain(row["mechanism"]),
+            f"## Why it may have evolved\n\nEvolutionary or functional account: **{row['status']}**",
+            plain(row["evolution"]),
             "## How a design can use it", plain(row["application"]),
             "## Sources", "\n".join(f"- {source(url)}" for url in row["sources"]),
             f"## Examples ({len(examples)})",
@@ -126,11 +131,13 @@ def render(root):
         f"""# Common Human Levers: index
 
 {len(levers)} human responses a design can evoke, {len(works)} works that may evoke them and
-{len(edges)} links between the two. A lever's page says what happens, why it may exist and how
-sure that is, and which works use it. A work's page lists its levers. The
-[source list](sources.md) shows everything each source is cited for. No work is
-linked yet to {sum(not by_lever[row['id']] for row in levers)} of the levers. The
-[catalog's README](README.md) shows how software can list and query the same map.
+{len(edges)} links between the two. A lever's page keeps three kinds of claim apart: what people
+reported or what was measured, the process proposed to produce the response, and why it may
+have evolved. It also lists the works that use the lever. A work's page lists its levers.
+Two lists, [sources for levers](sources.md) and [sources cited only for works](work-sources.md),
+show everything each source is cited for. No work is linked yet to
+{sum(not by_lever[row['id']] for row in levers)} of the levers.
+The [catalog's README](README.md) shows how software can list and query the same map.
 
 {GENERATED}
 
@@ -151,20 +158,29 @@ linked yet to {sum(not by_lever[row['id']] for row in levers)} of the levers. Th
         f"## {anchor('retired')}Retired IDs\n\n" + "".join(
             f"- [{row['id']}]({page(row['id'])}) is now {row['target']} "
             f"{plain(records[row['target']]['name'])}\n" for row in redirects)])
-    pages["sources.md"] = f"""# Sources
+    documents = ('"Documents" names a work whose features the\n'
+                 "source describes, with the levers those features are linked to.")
+    for path, intro in (
+            ("sources.md", f"""# Sources for levers
 
-Sources in order of URL. "Evidence for" names a lever the source is cited for. "Documents"
-names a work whose features the source describes, with the levers those features are linked to.
+Every source cited for at least one lever, in order of URL.
+[Sources cited only for works](work-sources.md) lists the rest.
+"Evidence for" names a lever the source is cited for. {documents}"""),
+            ("work-sources.md", f"""# Sources cited only for works
+
+Every source that documents works and is not cited for a lever, in order of URL.
+[Sources for levers](sources.md) lists the rest. {documents}""")):
+        pages[path] = f"""{intro}
 
 {GENERATED}
 
 """ + "".join(
-        f"- {anchor(source_id(url))}<{url}>\n"
-        + "".join(f"  - Evidence for {link(key, '')}\n" for key in evidence[url])
-        + "".join(f"  - Documents {link(key, '')}: "
-                  + ", ".join(f"[{lever}]({page(lever)})" for lever in linked) + "\n"
-                  for key, linked in features[url].items())
-        for url in sorted(evidence.keys() | features.keys()))
+            f"- {anchor(source_id(url))}<{url}>\n"
+            + "".join(f"  - Evidence for {link(key, '')}\n" for key in evidence.get(url, ()))
+            + "".join(f"  - Documents {link(key, '')}: "
+                      + ", ".join(f"[{lever}]({page(lever)})" for lever in linked) + "\n"
+                      for key, linked in features[url].items())
+            for url in sorted(evidence.keys() | features.keys()) if source_page(url) == path)
     verify(pages, root)
     return pages
 
@@ -187,7 +203,7 @@ def verify(pages, root):
             require(not fragment or fragment in anchors.get(to, ()),
                     f"{path} links to missing {to}#{fragment}")
             linked.add((at, f"{to}#{fragment}" if fragment else to))
-    entry = re.compile(r"(levers|works)/|(sources|index)\.md#")
+    entry = re.compile(r"(levers|works)/|((?:work-)?sources|index)\.md#")
     for start, end in linked:
         require(not (entry.match(start) and entry.match(end)) or (end, start) in linked,
                 f"{start} links to {end}, which does not link back")

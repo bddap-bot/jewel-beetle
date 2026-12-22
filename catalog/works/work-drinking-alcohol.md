@@ -14,31 +14,31 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 - [CHL-0002 Closeness through synchronized movement](../levers/CHL-0002.md)
   - Feature: In communal drinking games played by United States students, everyone takes a sip together whenever a set cue occurs, such as a phrase in a television show.
   - Effect: Making the same movement on a shared cue may increase a sense of affiliation among the players.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC3654653/> ([all uses](../sources.md#source-f46b26ff0dc5))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC3654653/> ([all uses](../work-sources.md#source-f46b26ff0dc5))
 - [CHL-0182 Favoring the action that earns the anticipated prize](../levers/CHL-0182.md)
   - Feature: Social drinkers in an experiment could respond for beer or chocolate while pictures appeared, and a beer picture increased responding for beer.
   - Effect: Sights that signal beer may tilt a drinker toward the action that obtains it. This shift was measured in the laboratory.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC3986108/> ([all uses](../sources.md#source-ed03aa0953e5))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC3986108/> ([all uses](../work-sources.md#source-ed03aa0953e5))
 - [CHL-0226 Acquiring a food aversion after illness](../levers/CHL-0226.md)
   - Feature: Some people avoid a particular type of alcohol after becoming sick from drinking it.
   - Effect: Nausea after a distinctive drink may make its taste repellent later, even when the cause was the amount drunk.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC3627832/> ([all uses](../sources.md#source-52ee43f45812))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC3627832/> ([all uses](../work-sources.md#source-52ee43f45812))
 - [CHL-0249 Confronting an insult to defend one’s reputation](../levers/CHL-0249.md)
   - Feature: In focus groups about nights out, some young Danish men who said they disliked fighting still felt they should not put up with offences, and one described pushing a man who jumped into him while he was drunk.
   - Effect: An affront may make backing down feel like a loss of respect and prompt confrontation.
-  - Source: <https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/15279a0b-5dcc-5f38-a338-caecdc93ada1/content> ([all uses](../sources.md#source-4be7e84f9353))
+  - Source: <https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/15279a0b-5dcc-5f38-a338-caecdc93ada1/content> ([all uses](../work-sources.md#source-4be7e84f9353))
 - [CHL-0318 Feeling obliged when a giver expects repayment](../levers/CHL-0318.md)
   - Feature: Young Australians in an interview study described taking turns to buy drinks of equal value for everyone in the group, a practice known as shouting.
   - Effect: Accepting a drink in a round may create pressure to buy the next one. The authors note that opting out can risk exclusion.
-  - Source: <https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/dc37f0bc-700b-5afb-ba2b-9623a7f07354/content> ([all uses](../sources.md#source-8a0818d81a08))
+  - Source: <https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/dc37f0bc-700b-5afb-ba2b-9623a7f07354/content> ([all uses](../work-sources.md#source-8a0818d81a08))
 - [CHL-0339 Wanting others to hear about an accomplishment](../levers/CHL-0339.md)
   - Feature: In a study of teenagers in England, a student greeted friends after a holiday by announcing how drunk he had been, and several laughed and offered similar accounts.
   - Effect: Where a peer group admires heavy drinking, a person may want others to hear about an episode as if it were an accomplishment.
-  - Source: <https://research.stmarys.ac.uk/id/eprint/2268/1/Cullen-The-Only-Time-I-Feel-Girly.pdf> ([all uses](../sources.md#source-62235fa177e7))
+  - Source: <https://research.stmarys.ac.uk/id/eprint/2268/1/Cullen-The-Only-Time-I-Feel-Girly.pdf> ([all uses](../work-sources.md#source-62235fa177e7))
 - [CHL-0378 Finding it easier to start talking through a shared task](../levers/CHL-0378.md)
   - Feature: Survey items on motives for playing drinking games include making it easier to talk to someone.
   - Effect: A game's rules give players something to do and comment on together, which may make it easier to start a conversation.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC5623648/> ([all uses](../sources.md#source-e2def3b3ded0))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC5623648/> ([all uses](../work-sources.md#source-e2def3b3ded0))
 - [CHL-0429 Matching a companion’s drinking pace](../levers/CHL-0429.md)
   - Feature: In two experiments, young adults drank alongside a companion who drank heavily, lightly or not at all.
   - Effect: A companion’s pace may set one’s own. Participants drank more with the heavy drinker than with a light drinker or an abstainer.

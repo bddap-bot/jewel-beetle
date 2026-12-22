@@ -14,34 +14,34 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 - [CHL-0358 Working out how an event feels to someone else](../levers/CHL-0358.md)
   - Feature: The book sets out to answer how everyday life in a concentration camp was reflected in the mind of the average prisoner. It traces shock, then apathy, then bitterness and disillusionment after release.
   - Effect: Describing each stage from the inside may help readers work out how the experience felt to the prisoners.
-  - Source: <https://en.wikipedia.org/wiki/Man%27s_Search_for_Meaning> ([all uses](../sources.md#source-0c9765a2b9e5))
+  - Source: <https://en.wikipedia.org/wiki/Man%27s_Search_for_Meaning> ([all uses](../work-sources.md#source-0c9765a2b9e5))
 - [CHL-0359 Wanting to ease a character’s suffering](../levers/CHL-0359.md)
   - Feature: Frankl describes freed prisoners who came home to find that nobody was waiting for them. He was one of them.
   - Effect: Losing the hope that had sustained them at the moment of return may make readers wish that they could ease that pain.
-  - Source: <https://en.wikipedia.org/wiki/Man%27s_Search_for_Meaning> ([all uses](../sources.md#source-0c9765a2b9e5))
+  - Source: <https://en.wikipedia.org/wiki/Man%27s_Search_for_Meaning> ([all uses](../work-sources.md#source-0c9765a2b9e5))
 - [CHL-0361 Feeling moved to kindness by witnessed virtue](../levers/CHL-0361.md)
   - Feature: The camp's inmates endure a mass fast imposed because they are trying to protect a fellow prisoner from deadly punishment. Frankl speaks to them during it about those who would hope not to be disappointed in them.
   - Effect: Starving people shielding one man may move readers and prompt a wish to act well.
-  - Source: <https://en.wikipedia.org/wiki/Man%27s_Search_for_Meaning> ([all uses](../sources.md#source-0c9765a2b9e5))
+  - Source: <https://en.wikipedia.org/wiki/Man%27s_Search_for_Meaning> ([all uses](../work-sources.md#source-0c9765a2b9e5))
 - [CHL-0370 Finding a purpose in what happened](../levers/CHL-0370.md)
   - Feature: Frankl argues that a person who finds meaning in life can survive anything. In the camps he kept himself going partly by planning to rewrite the manuscript that the Nazis had taken from him.
   - Effect: Seeing a future task give a reason to endure may prompt readers to look for a purpose in their own experiences.
-  - Source: <https://www.litcharts.com/lit/man-s-search-for-meaning/summary> ([all uses](../sources.md#source-caff7178e25b))
+  - Source: <https://www.litcharts.com/lit/man-s-search-for-meaning/summary> ([all uses](../work-sources.md#source-caff7178e25b))
 - [CHL-0372 Finding meaning in a life shaped by relationships](../levers/CHL-0372.md)
   - Feature: The image of his wife helped Frankl through many of his most difficult times, and he found hope in love.
   - Effect: Placing a loved person at the centre of survival may lead readers to find meaning in their own relationships.
-  - Source: <https://www.litcharts.com/lit/man-s-search-for-meaning/summary> ([all uses](../sources.md#source-caff7178e25b))
+  - Source: <https://www.litcharts.com/lit/man-s-search-for-meaning/summary> ([all uses](../work-sources.md#source-caff7178e25b))
 - [CHL-0373 Seeing good emerge from a painful episode](../levers/CHL-0373.md)
   - Feature: Frankl decided to use his suffering in the camps as an opportunity to become a better person.
   - Effect: This account may lead readers to consider that something of value can come from a painful period, without making the suffering good.
-  - Source: <https://www.litcharts.com/lit/man-s-search-for-meaning/summary> ([all uses](../sources.md#source-caff7178e25b))
+  - Source: <https://www.litcharts.com/lit/man-s-search-for-meaning/summary> ([all uses](../work-sources.md#source-caff7178e25b))
 - [CHL-0557 Choosing to look at something grim](../levers/CHL-0557.md)
   - Feature: Part One is an account of daily life in Nazi concentration camps by a former prisoner. By 2022 the book had sold 16 million copies.
   - Effect: Some readers may choose the book partly because they want to look directly at something grim and understand it.
-  - Source: <https://en.wikipedia.org/wiki/Man%27s_Search_for_Meaning> ([all uses](../sources.md#source-0c9765a2b9e5))
+  - Source: <https://en.wikipedia.org/wiki/Man%27s_Search_for_Meaning> ([all uses](../work-sources.md#source-0c9765a2b9e5))
 - [CHL-0612 Enjoying learning something for its own sake](../levers/CHL-0612.md)
   - Feature: The second section explains logotherapy, including a technique in which a person tries to bring about the very thing that he fears.
   - Effect: Readers may enjoy learning an unfamiliar idea about the mind for its own sake.
-  - Source: <https://www.litcharts.com/lit/man-s-search-for-meaning/summary> ([all uses](../sources.md#source-caff7178e25b))
+  - Source: <https://www.litcharts.com/lit/man-s-search-for-meaning/summary> ([all uses](../work-sources.md#source-caff7178e25b))
 
 Generated by `python3 catalog/index.py`; edit the JSONL files, not this page.

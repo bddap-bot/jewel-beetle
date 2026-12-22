@@ -62,10 +62,10 @@ index shows the other fields, and allows each `GDP-` ID only in its entry's
 heading.
 
 A principle lists a lever when its advice evokes, relies on or guards against
-the response in the lever's `mechanism`, so that naming the response explains
-the advice. Sharing a topic or a word is not enough. Much advice on team
-process, balance arithmetic and layout rests on no single response and lists
-none.
+the response the lever's name and `findings` describe, so that naming the
+response explains the advice. Sharing a topic or a word is not enough. Much
+advice on team process, balance arithmetic and layout rests on no single
+response and lists none.
 
 `check` turns the principle into a test of one level or game, or of the team
 making it. `question` is worded so that yes means the principle is met,

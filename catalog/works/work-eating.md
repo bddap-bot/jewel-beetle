@@ -16,43 +16,43 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 - [CHL-0024 Matching a partner’s recent pace](../levers/CHL-0024.md)
   - Feature: Researchers timed every bite taken by pairs of young women eating an evening meal in a laboratory set up as a bar. Each woman was more likely to take a bite in the five seconds after her companion did than at other times.
   - Effect: Seeing a companion eat may pull the timing of one's own bites toward theirs. The study measured this coupling in bites, while the lever's evidence concerns tapping.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC3270030/> ([all uses](../sources.md#source-bb8a66adb3cc))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC3270030/> ([all uses](../work-sources.md#source-bb8a66adb3cc))
 - [CHL-0220 Recoiling from signs of poor hygiene](../levers/CHL-0220.md)
   - Feature: Residents of a nursing home preferred that staff serve their meals. One said it felt cleanest and most appetising when no other residents were touching the food.
   - Effect: The thought of other people's hands on shared food may evoke disgust at poor hygiene and make the meal less appealing.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11655421/> ([all uses](../sources.md#source-4ded6f5e3fc7))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11655421/> ([all uses](../work-sources.md#source-4ded6f5e3fc7))
 - [CHL-0222 Rejecting food that looks spoiled](../levers/CHL-0222.md)
   - Feature: In a study of United Kingdom kitchens, people judged food partly by looking for mould. One teenager picked green spots off bread, while an older man always threw mouldy food away.
   - Effect: Visible mould may trigger rejection before any illness occurs. People differ in how much of it they will tolerate.
-  - Source: <https://uhra.herts.ac.uk/id/eprint/12464/1/KITCHEN_LIFE_FINAL_PUBLISHED_REPORT_10_07_13_Appendices.pdf> ([all uses](../sources.md#source-34ccdb2848e1))
+  - Source: <https://uhra.herts.ac.uk/id/eprint/12464/1/KITCHEN_LIFE_FINAL_PUBLISHED_REPORT_10_07_13_Appendices.pdf> ([all uses](../work-sources.md#source-34ccdb2848e1))
 - [CHL-0226 Acquiring a food aversion after illness](../levers/CHL-0226.md)
   - Feature: In a survey of 243 people receiving outpatient chemotherapy in Japan, one in four came to avoid a food they used to eat without concern.
   - Effect: A food eaten close to treatment sickness may become aversive even though the drug caused the illness. The survey recorded aversions and did not test which meals preceded nausea.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11579046/> ([all uses](../sources.md#source-9ee5c7b0b856))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11579046/> ([all uses](../work-sources.md#source-9ee5c7b0b856))
 - [CHL-0239 Lashing out in anger at a provocation](../levers/CHL-0239.md)
   - Feature: Young people in the United States with misophonia, a strong aversion to certain sounds, were interviewed. Most named eating sounds such as chewing among their triggers, and one described wanting to yell at whoever is making the sound or to leave.
   - Effect: For people with this sensitivity, another diner's chewing may act as a provocation and prompt a rapid urge to lash out.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11794031/> ([all uses](../sources.md#source-ea3500e56646))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11794031/> ([all uses](../work-sources.md#source-ea3500e56646))
 - [CHL-0306 Feeling closer after laughing together](../levers/CHL-0306.md)
   - Feature: In a United Kingdom survey of 2,000 adults, people felt closer to their companions after an evening meal when there had been laughter at the table.
   - Effect: Laughing together over food may make diners feel more connected. The survey measured recalled closeness, and the association does not prove that laughter caused it.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC6979515/> ([all uses](../sources.md#source-32726e29e74e))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC6979515/> ([all uses](../work-sources.md#source-32726e29e74e))
 - [CHL-0310 Missing access to valued companions](../levers/CHL-0310.md)
   - Feature: In a nursing home dining room, one resident said there was no one to talk to directly among the people living there and that this felt isolating.
   - Effect: Eating beside others without suitable company may sharpen the sense that valued companions are missing.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11655421/> ([all uses](../sources.md#source-4ded6f5e3fc7))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11655421/> ([all uses](../work-sources.md#source-4ded6f5e3fc7))
 - [CHL-0376 Choosing company even without extra fun](../levers/CHL-0376.md)
   - Feature: In a Spanish survey about home cooking, a younger adult said it is very important to eat accompanied because that is sometimes the only moment you see those people.
   - Effect: People may choose a shared meal for the company it brings, whether or not the food tastes better. The response does not compare enjoyment with eating alone.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC13647459/> ([all uses](../sources.md#source-9c73d31b1681))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC13647459/> ([all uses](../work-sources.md#source-9c73d31b1681))
 - [CHL-0379 Feeling included at the table](../levers/CHL-0379.md)
   - Feature: A vegetarian firefighter in a United States department brought his own food but ate it at the same time and place as the crew and helped to clean the kitchen.
   - Effect: Sitting down with the group and sharing the chores may sustain a feeling of being included, even without sharing the dish.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC4864863/> ([all uses](../sources.md#source-a7b590c03598))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC4864863/> ([all uses](../work-sources.md#source-a7b590c03598))
 - [CHL-0399 Feeling connected to absent companions through nostalgia](../levers/CHL-0399.md)
   - Feature: An older adult in a Spanish survey recalled the boiled eggs with peppers and mayonnaise that their mother made at Christmas, and said that the memory of the flavour brings nostalgia.
   - Effect: A family dish may call back the people who made and shared it, and with them a feeling of connection.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC13647459/> ([all uses](../sources.md#source-9c73d31b1681))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC13647459/> ([all uses](../work-sources.md#source-9c73d31b1681))
 - [CHL-0480 Wanting food on seeing or smelling it](../levers/CHL-0480.md)
   - Feature: A review of laboratory studies describes how seeing or smelling food, or signs linked with it, brings on an intense wish to eat.
   - Effect: The sight and smell of a dish may wake an appetite before the first bite.

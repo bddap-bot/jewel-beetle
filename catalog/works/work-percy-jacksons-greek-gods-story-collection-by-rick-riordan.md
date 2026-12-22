@@ -14,34 +14,34 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 - [CHL-0404 Enjoying the moment a joke makes sense](../levers/CHL-0404.md)
   - Feature: Percy lists horrific crimes that can bring the Furies after a living person: killing a family member, desecrating a temple, or "singing Journey songs on karaoke night".
   - Effect: The last item breaks a solemn list, then makes sense as a joke about bad singing, which may amuse readers.
-  - Source: <https://www.kirkusreviews.com/book-reviews/rick-riordan/percy-jacksons-greek-gods/> ([all uses](../sources.md#source-7826dbaed4d2))
+  - Source: <https://www.kirkusreviews.com/book-reviews/rick-riordan/percy-jacksons-greek-gods/> ([all uses](../work-sources.md#source-7826dbaed4d2))
 - [CHL-0408 Enjoying nonsense that never resolves](../levers/CHL-0408.md)
   - Feature: Percy's long list of what one god is in charge of keeps repeating "cheeseburgers". He then says he added them to see if the reader was paying attention, and because he is hungry.
   - Effect: A word that has no place in the list may be funny for its plain silliness.
-  - Source: <https://www.goodreads.com/book/show/20829994-percy-jackson-s-greek-gods> ([all uses](../sources.md#source-0973add77f96))
+  - Source: <https://www.goodreads.com/book/show/20829994-percy-jackson-s-greek-gods> ([all uses](../work-sources.md#source-0973add77f96))
 - [CHL-0409 Being amused by a put-down](../levers/CHL-0409.md)
   - Feature: Chapter titles poke fun at the gods, as in "Hera Gets a Little Cuckoo". Percy tells the stories in a sarcastic voice.
   - Effect: Mocking powerful figures may amuse readers at the gods' expense.
-  - Source: <https://en.wikipedia.org/wiki/Percy_Jackson%27s_Greek_Gods> ([all uses](../sources.md#source-c6ba96cce77e))
+  - Source: <https://en.wikipedia.org/wiki/Percy_Jackson%27s_Greek_Gods> ([all uses](../work-sources.md#source-c6ba96cce77e))
 - [CHL-0410 Finding a joke in something grim](../levers/CHL-0410.md)
   - Feature: The narrator recommends the Golden Age to anyone who likes "horror shows, blood baths, lying, stealing, backstabbing, and cannibalism".
   - Effect: Cheerful patter about distant, mythical horrors may let readers find them funny.
-  - Source: <https://www.goodreads.com/book/show/20829994-percy-jackson-s-greek-gods> ([all uses](../sources.md#source-0973add77f96))
+  - Source: <https://www.goodreads.com/book/show/20829994-percy-jackson-s-greek-gods> ([all uses](../work-sources.md#source-0973add77f96))
 - [CHL-0411 Enjoying a word that means two things](../levers/CHL-0411.md)
   - Feature: The sky god Ouranos argues that he must be king of the universe because he is "literally above everything else".
   - Effect: The line works both as a boast about rank and as a fact about the sky, which may please readers who catch the double sense.
-  - Source: <https://www.goodreads.com/book/show/20829994-percy-jackson-s-greek-gods> ([all uses](../sources.md#source-0973add77f96))
+  - Source: <https://www.goodreads.com/book/show/20829994-percy-jackson-s-greek-gods> ([all uses](../work-sources.md#source-0973add77f96))
 - [CHL-0542 Feeling close to someone who does not know you](../levers/CHL-0542.md)
   - Feature: Percy Jackson, the hero of an earlier series, tells the myths in his own voice. He speaks to the reader directly and jokes about writing it all down as his good deed for the week.
   - Effect: A familiar character chatting straight to the reader may feel like the company of a friend.
-  - Source: <https://www.goodreads.com/book/show/20829994-percy-jackson-s-greek-gods> ([all uses](../sources.md#source-0973add77f96))
+  - Source: <https://www.goodreads.com/book/show/20829994-percy-jackson-s-greek-gods> ([all uses](../work-sources.md#source-0973add77f96))
 - [CHL-0597 Spotting the original behind a parody or reference](../levers/CHL-0597.md)
   - Feature: Percy retells old myths with plenty of snark, and pictures how the gods' conversations went. A reviewer who already knew some of the myths called these imagined conversations priceless.
   - Effect: Readers who know the original myths may enjoy recognising them under the new telling.
-  - Source: <http://www.rallythereaders.com/2015/02/review-percy-jacksons-greek-gods-by.html> ([all uses](../sources.md#source-af63dd26f5c8))
+  - Source: <http://www.rallythereaders.com/2015/02/review-percy-jacksons-greek-gods-by.html> ([all uses](../work-sources.md#source-af63dd26f5c8))
 - [CHL-0612 Enjoying learning something for its own sake](../levers/CHL-0612.md)
   - Feature: The stories introduce Greek mythology and its 12 major gods. One adult reviewer found the book extremely informative and said it filled gaps in their knowledge.
   - Effect: Picking up real myths along the way may be enjoyable in itself.
-  - Source: <http://www.rallythereaders.com/2015/02/review-percy-jacksons-greek-gods-by.html> ([all uses](../sources.md#source-af63dd26f5c8))
+  - Source: <http://www.rallythereaders.com/2015/02/review-percy-jacksons-greek-gods-by.html> ([all uses](../work-sources.md#source-af63dd26f5c8))
 
 Generated by `python3 catalog/index.py`; edit the JSONL files, not this page.

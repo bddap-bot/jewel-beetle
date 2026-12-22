@@ -16,31 +16,31 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 - [CHL-0201 Feeling better when an ongoing discomfort ends](../levers/CHL-0201.md)
   - Feature: In a study of public online accounts of saunas and bathhouses, users described moving between heat, cold and rest, with cool air vivid after heat and warmth newly pleasurable after cold.
   - Effect: Leaving an uncomfortable temperature supplies a contrast, so the end of the heat or cold may itself feel pleasant. The accounts are qualitative and did not measure relief.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC13777713/> ([all uses](../sources.md#source-4575355b122c))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC13777713/> ([all uses](../work-sources.md#source-4575355b122c))
 - [CHL-0281 Wanting sexual activity alone](../levers/CHL-0281.md)
   - Feature: In a nationally representative United States survey, about a quarter of the women and men who gave reasons for masturbating in the past year chose wanting to relax.
   - Effect: Free time alone may bring an urge for solitary sexual activity to mind, separately from any interest in a partner. The survey recorded reasons and did not measure desire at the time.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC9794105/> ([all uses](../sources.md#source-32f4babc5aee))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC9794105/> ([all uses](../work-sources.md#source-32f4babc5aee))
 - [CHL-0296 Seeking relief from stress through sex](../levers/CHL-0296.md)
   - Feature: In a survey of women about masturbation, several wrote that they deliberately used it to relieve stress. One noticed doing so more often during exam periods.
   - Effect: Expecting relief from tension may make sexual activity appealing after strain. These are reported motives and effects, so they do not show how much stress was relieved.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11323945/> ([all uses](../sources.md#source-367224a15df6))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11323945/> ([all uses](../work-sources.md#source-367224a15df6))
 - [CHL-0309 Enjoying telling someone about oneself](../levers/CHL-0309.md)
   - Feature: In interviews about sauna bathing, one participant described conversations in which bathers find themselves offloading to an absolute stranger and leave feeling lighter.
   - Effect: Talking about one's own troubles to a willing listener may be enjoyable in itself, even when the listener is a stranger who may never be met again.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC13785549/> ([all uses](../sources.md#source-e526530aaa50))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC13785549/> ([all uses](../work-sources.md#source-e526530aaa50))
 - [CHL-0344 Getting absorbed in a story as it unfolds](../levers/CHL-0344.md)
   - Feature: In a study of a community reading programme, a lapsed reader given a short, easy book described finishing it in two hours, almost without noticing. Participants named escapism as a key benefit.
   - Effect: Following a story that asks little effort may draw attention fully into its events, so that surroundings and time go unnoticed.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11503036/> ([all uses](../sources.md#source-10ff3fec44cc))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11503036/> ([all uses](../work-sources.md#source-10ff3fec44cc))
 - [CHL-0383 Having unfinished business intrude after play](../levers/CHL-0383.md)
   - Feature: In a five-day diary study of 74 beginning teachers in Germany, unfinished tasks in the afternoon went with more negative thinking about work in the evening.
   - Effect: A task left open may keep returning to mind during time meant for rest. The study measured work-related rumination by self-report and cannot show cause.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC9289606/> ([all uses](../sources.md#source-8069851c94e7))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC9289606/> ([all uses](../work-sources.md#source-8069851c94e7))
 - [CHL-0396 Enjoying a happy moment again in memory](../levers/CHL-0396.md)
   - Feature: Some older Norwegian viewers of slow television, such as hours of footage from a train, said it reminded them of places they had been.
   - Effect: Unhurried footage of a familiar place may cue a pleasant trip and bring back some of the feeling that went with it.
-  - Source: <https://www.sciencenorway.no/culture-forskningno-norway/slow-tv-boosts-national-identity-and-traditional-values/1447199> ([all uses](../sources.md#source-b4a0caf1f489))
+  - Source: <https://www.sciencenorway.no/culture-forskningno-norway/slow-tv-boosts-national-identity-and-traditional-values/1447199> ([all uses](../work-sources.md#source-b4a0caf1f489))
 - [CHL-0483 Relaxing beside a crackling fire](../levers/CHL-0483.md)
   - Feature: In three studies, 226 adults watched a video of a fire with its crackling sound, a silent fire or a control display.
   - Effect: Watching and hearing a fire may help people unwind. Blood pressure fell after the fire with sound, more so with longer viewing.
@@ -48,6 +48,6 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 - [CHL-0486 Tingling at whispers and delicate sounds](../levers/CHL-0486.md)
   - Feature: Students interviewed about such videos described using recordings of whispering, tapping and slow hand movements to fall asleep or to distract themselves when anxious. One spoke of tingles and complete relaxation.
   - Effect: Soft, close sounds may bring a pleasant tingling in people who have this response.
-  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC9915972/> ([all uses](../sources.md#source-014deca1819c))
+  - Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC9915972/> ([all uses](../work-sources.md#source-014deca1819c))
 
 Generated by `python3 catalog/index.py`; edit the JSONL files, not this page.

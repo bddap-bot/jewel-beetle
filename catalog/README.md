@@ -4,9 +4,10 @@ A lever is a specific human response a design can evoke. A drum loop is a
 stimulus. Wanting to move when accents disrupt a steady pulse is a lever.
 
 Browse the map from [index.md](index.md), which lists the levers by family and
-the works by kind. Each lever, work and [source](sources.md) links to the others
-it is connected to. See the [contributor guide](../CONTRIBUTING.md) for evidence rules, sampling
-and an annotated group dance example. [After the dice are packed away](tabletop-session.md)
+the works by kind. Each lever, work and source ([for levers](sources.md),
+[only for works](work-sources.md)) links to the others it is connected to. See the
+[contributor guide](../CONTRIBUTING.md) for evidence rules, sampling and an
+annotated group dance example. [After the dice are packed away](tabletop-session.md)
 traces how a long cooperative tabletop session can keep rewarding players
 after it ends.
 
@@ -74,7 +75,7 @@ Unicode normalization, case folding and whitespace normalization.
 
 | File | Fields and meaning |
 | --- | --- |
-| levers.jsonl | `id`, `name`, `aliases` (array of alternate names sharing the name namespace), `family` (the one family it is listed under, a key of `FAMILIES` in [check.py](check.py)), `mechanism` (cue, response and limits), `cause`, `status` (how well its evolutionary origin is established: known, hypothesised or unknown), `application` (a design proposal), `sources` (nonempty array of URLs). |
+| levers.jsonl | `id`, `name`, `aliases` (array of alternate names sharing the name namespace), `family` (the one family it is listed under, a key of `FAMILIES` in [check.py](check.py)), `findings` (what people reported or what was measured, and the limits of that evidence), `mechanism` (the process proposed to produce the response, and who proposes it), `evolution` (the evolutionary or functional account and who proposes it, or `No evolutionary account was found.` and what was searched), `status` (of that account alone: known if the field treats it as settled, hypothesised if it is a published proposal, unknown if none was found), `application` (a design proposal), `sources` (nonempty array of URLs). |
 | works.jsonl | `id` (work- followed by a lowercase slug), `name`, `kind` (game, media or activity). Distinguish namesakes by year or format. |
 | edges.jsonl | `work` and `lever` (unique pair of current IDs), `feature` (what the source shows the work does), `effect` (how that feature could evoke the response, an inference unless the source measured it), `source` (URL documenting the feature). |
 | redirects.jsonl | `id` (retired lever), `target` (current lever). |
@@ -87,4 +88,7 @@ point all redirects directly at the survivor.
 
 The check fails if a link, sample or redirect names a missing record, if an
 ID appears twice, if a lever number is skipped without a redirect, if a lever or
-link has no source, or if any work has no links.
+link has no source, or if any work has no links. It also fails if a lever lacks
+one of `findings`, `mechanism` and `evolution`, or if its `status` is unknown
+while `evolution` gives an account, or the reverse, or if a lever without an
+account does not say what was searched.

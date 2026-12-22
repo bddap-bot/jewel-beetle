@@ -14,38 +14,38 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 - [CHL-0111 Choosing a question with distinguishable answers](../levers/CHL-0111.md)
   - Feature: A resource called CREDIT builds when the player investigates thoroughly and asks the right questions of characters.
   - Effect: Rewarding well-chosen questions may encourage selecting questions whose answers distinguish between possible explanations.
-  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../sources.md#source-6c24ad9fbbe1))
+  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../work-sources.md#source-6c24ad9fbbe1))
 - [CHL-0117 Pleasure when an explanation clicks](../levers/CHL-0117.md)
   - Feature: In trials the player reads opponents' arguments, calls bluffs and presents the right evidence to overturn their logic.
   - Effect: A correct piece of evidence that suddenly collapses an argument may deliver the pleasure of an explanation clicking.
-  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../sources.md#source-6c24ad9fbbe1))
+  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../work-sources.md#source-6c24ad9fbbe1))
 - [CHL-0228 Feeling torn between hope and dread](../levers/CHL-0228.md)
   - Feature: The setting is a surveillance state where the few cases that reach trial end in a guilty verdict 98% of the time, and the player is a defense attorney for the wrongly accused.
   - Effect: Known long odds against a hoped-for acquittal may hold the player between hope and dread through a trial.
-  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../sources.md#source-6c24ad9fbbe1))
+  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../work-sources.md#source-6c24ad9fbbe1))
 - [CHL-0345 Being drawn to a story by its invented world](../levers/CHL-0345.md)
   - Feature: The world is a cyberpunk city in 2086 where rebels clash with a surveillance state and the protagonist faces gangs, cultists and secret societies.
   - Effect: A distinctive invented future city may by itself draw people who enjoy imagined worlds to the story.
-  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../sources.md#source-6c24ad9fbbe1))
+  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../work-sources.md#source-6c24ad9fbbe1))
 - [CHL-0348 Taking up a character’s aim](../levers/CHL-0348.md)
   - Feature: The player follows a public defender with a unique insight into killers as she pursues the truth for her clients.
   - Effect: Access to the protagonist's goal of clearing a client may lead the player to take up that aim.
-  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../sources.md#source-6c24ad9fbbe1))
+  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../work-sources.md#source-6c24ad9fbbe1))
 - [CHL-0354 Acting in an assumed role](../levers/CHL-0354.md)
   - Feature: The player acts as a defense attorney, examining 3D crime scenes, questioning witnesses and arguing in court.
   - Effect: Acting through the procedures of an attorney may invite choosing as that role inside the fiction.
-  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../sources.md#source-6c24ad9fbbe1))
+  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../work-sources.md#source-6c24ad9fbbe1))
 - [CHL-0381 Sensing a break between episodes](../levers/CHL-0381.md)
   - Feature: The game is episodic: a free prologue chapter is followed by separately purchased episodes, each a self-contained mystery.
   - Effect: Distinct episode boundaries with their own cases may mark clear breaks in the ongoing story.
-  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../sources.md#source-6c24ad9fbbe1))
+  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../work-sources.md#source-6c24ad9fbbe1))
 - [CHL-0552 Wanting to know what already happened in a story](../levers/CHL-0552.md)
   - Feature: Episodes are self-contained murder mysteries, and the prologue assigns the protagonist to defend a man the police say shot six people.
   - Effect: Showing the aftermath of a shooting while leaving out who did it may make the player want to learn what happened.
-  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../sources.md#source-6c24ad9fbbe1))
+  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../work-sources.md#source-6c24ad9fbbe1))
 - [CHL-0626 Fearing that an innocent person could be punished](../levers/CHL-0626.md)
   - Feature: The game casts the player as a defence attorney in a society where trials end in a guilty verdict 98% of the time, and warns of being wrongly accused.
   - Effect: Such odds may make players fear for a client who did not do it.
-  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../sources.md#source-6c24ad9fbbe1))
+  - Source: <https://store.steampowered.com/app/2739630/> ([all uses](../work-sources.md#source-6c24ad9fbbe1))
 
 Generated by `python3 catalog/index.py`; edit the JSONL files, not this page.

@@ -14,34 +14,34 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 - [CHL-0231 Feeling tension stretch while the answer is delayed](../levers/CHL-0231.md)
   - Feature: The broadcast paused for four months after episode 23, and the final two episodes aired together as a one-hour broadcast.
   - Effect: A long gap between the escalating crisis and its resolution may have stretched anticipation of the outcome for broadcast viewers.
-  - Source: <https://en.wikipedia.org/wiki/Code_Geass> ([all uses](../sources.md#source-337951764112))
+  - Source: <https://en.wikipedia.org/wiki/Code_Geass> ([all uses](../work-sources.md#source-337951764112))
 - [CHL-0348 Taking up a character’s aim](../levers/CHL-0348.md)
   - Feature: After his mother's murder and his exile to Japan, Lelouch vows to obliterate Britannia as an act of vengeance against his father the Emperor, and leads the rebellion as Zero. Lelouch plays high-stakes chess for money, and a reviewer notes the direction intercuts events as his plans come together or fall apart.
   - Effect: A stated vow of vengeance and cutting between his plans and their execution may let viewers pursue the same outcome in imagination and track each step's success.
-  - Source: <https://en.wikipedia.org/wiki/Code_Geass> ([all uses](../sources.md#source-337951764112))
+  - Source: <https://en.wikipedia.org/wiki/Code_Geass> ([all uses](../work-sources.md#source-337951764112))
 - [CHL-0349 Judging events by a character’s standards](../levers/CHL-0349.md)
   - Feature: The protagonist is the masked vigilante Zero, and the series brings imperialism, collaborative guilt and the ethics of political violence into a psychologically oriented narrative; reviewers note it raises questions about whether Zero's vigilante methods are a solution.
   - Effect: Telling the story from the standpoint of a revolutionary who justifies violence may lead viewers to temporarily judge events by his standards.
-  - Source: <https://en.wikipedia.org/wiki/Code_Geass> ([all uses](../sources.md#source-337951764112))
+  - Source: <https://en.wikipedia.org/wiki/Code_Geass> ([all uses](../work-sources.md#source-337951764112))
 - [CHL-0359 Wanting to ease a character’s suffering](../levers/CHL-0359.md)
   - Feature: Lelouch's younger sister Nunnally lost her sight and the use of her legs after witnessing their mother's murder, and his stated aim is a world where she can live happily.
   - Effect: A vulnerable dependant whose suffering motivates the hero may invite viewers' own wish to protect her.
-  - Source: <https://en.wikipedia.org/wiki/Code_Geass> ([all uses](../sources.md#source-337951764112))
+  - Source: <https://en.wikipedia.org/wiki/Code_Geass> ([all uses](../work-sources.md#source-337951764112))
 - [CHL-0374 Feeling a later event spoil a good memory](../levers/CHL-0374.md)
   - Feature: Euphemia declares a Special Administrative Zone that returns the Japanese their name, but at its opening ceremony Lelouch's Geass activates permanently and an offhand remark makes her order a massacre of the Japanese; he then kills her and uses the massacre to launch the Black Rebellion.
   - Effect: A reconciliation scene that turns into its opposite may make the earlier hopeful moment feel spoiled in retrospect.
-  - Source: <https://en.wikipedia.org/wiki/Lelouch_Lamperouge> ([all uses](../sources.md#source-11012dadf66c))
+  - Source: <https://en.wikipedia.org/wiki/Lelouch_Lamperouge> ([all uses](../work-sources.md#source-11012dadf66c))
 - [CHL-0552 Wanting to know what already happened in a story](../levers/CHL-0552.md)
   - Feature: Lelouch uses Geass to search for his mother's killers, and the source of the power, the mysterious girl C.C., is herself an unexplained figure.
   - Effect: Showing the murder's consequences while withholding the killers may make viewers want to know what happened.
-  - Source: <https://en.wikipedia.org/wiki/Code_Geass> ([all uses](../sources.md#source-337951764112))
+  - Source: <https://en.wikipedia.org/wiki/Code_Geass> ([all uses](../work-sources.md#source-337951764112))
 - [CHL-0559 Rooting for a character who does wrong](../levers/CHL-0559.md)
   - Feature: Lelouch uses a power that forces people to live, fight or die at his command, in order to find his mother's murderers and make a world where his sister can live happily.
   - Effect: A caring motive may lead viewers to side with him despite acts they would otherwise condemn.
-  - Source: <https://en.wikipedia.org/wiki/Code_Geass> ([all uses](../sources.md#source-337951764112))
+  - Source: <https://en.wikipedia.org/wiki/Code_Geass> ([all uses](../work-sources.md#source-337951764112))
 - [CHL-0560 Finding a fight exciting to watch](../levers/CHL-0560.md)
   - Feature: An Anime News Network reviewer highlights the series' kinetic mecha combat.
   - Effect: Fast, staged robot battles may be exciting to watch.
-  - Source: <https://en.wikipedia.org/wiki/Code_Geass> ([all uses](../sources.md#source-337951764112))
+  - Source: <https://en.wikipedia.org/wiki/Code_Geass> ([all uses](../work-sources.md#source-337951764112))
 
 Generated by `python3 catalog/index.py`; edit the JSONL files, not this page.

@@ -14,38 +14,38 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 - [CHL-0191 Aiming to meet a task’s standard](../levers/CHL-0191.md)
   - Feature: Training exercises build a horse's strength and confidence so it can qualify for show jumping and cross-country competitions.
   - Effect: Qualification thresholds give a fixed standard to reach, which may focus effort on meeting it.
-  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../sources.md#source-00c0016da9c1))
+  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../work-sources.md#source-00c0016da9c1))
 - [CHL-0354 Acting in an assumed role](../levers/CHL-0354.md)
   - Feature: The player runs a growing barn, hiring staff to handle care and training for a larger herd and selling stud services.
   - Effect: Taking on the office of a stable owner and manager may invite choosing as that role would.
-  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../sources.md#source-00c0016da9c1))
+  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../work-sources.md#source-00c0016da9c1))
 - [CHL-0359 Wanting to ease a character’s suffering](../levers/CHL-0359.md)
   - Feature: Players groom and brush horses and clean hooves to prevent saddle sores and abscesses, and treat scrapes and injuries when they occur.
   - Effect: Visible injuries and care needs on an animal in the player's charge may elicit a wish to relieve its suffering.
-  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../sources.md#source-00c0016da9c1))
+  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../work-sources.md#source-00c0016da9c1))
 - [CHL-0363 Building a specific possible future scene](../levers/CHL-0363.md)
   - Feature: Players plan stallion and mare pairings, foals inherit a mix of parents' coloring, white patterns and personality traits, and an upgraded breeding lab can preview possible foals.
   - Effect: Previewing and planning specific offspring may invite building a concrete picture of a future foal.
-  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../sources.md#source-00c0016da9c1))
+  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../work-sources.md#source-00c0016da9c1))
 - [CHL-0364 Valuing a later reward more after picturing its use](../levers/CHL-0364.md)
   - Feature: The player starts with a run-down stable bought with saved money and saves prize earnings to upgrade buildings, which unlock new training courses, staff and the breeding lab.
   - Effect: Knowing what each upgrade will enable may make a delayed purchase more valuable than spending earnings at once.
-  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../sources.md#source-00c0016da9c1))
+  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../work-sources.md#source-00c0016da9c1))
 - [CHL-0539 Growing attached to a creature that needs looking after](../levers/CHL-0539.md)
   - Feature: Players look after their own horses by grooming, brushing and cleaning hooves, starting with one trusted mare.
   - Effect: Regular care for an animal that depends on the player may build attachment to it.
-  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../sources.md#source-00c0016da9c1))
+  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../work-sources.md#source-00c0016da9c1))
 - [CHL-0568 Feeling that a customised avatar is one's own self](../levers/CHL-0568.md)
   - Feature: Players can edit their character's appearance and tack with built-in colour tools.
   - Effect: Choosing the rider's look may make the character feel more like the player's own self.
-  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../sources.md#source-00c0016da9c1))
+  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../work-sources.md#source-00c0016da9c1))
 - [CHL-0596 Roaming open terrain to see what is there](../levers/CHL-0596.md)
   - Feature: Trail rides take horses through forest, beach and mountain settings with vistas and unspecified finds along the way.
   - Effect: Varied scenery and the promise of unknown finds may make players ride out simply to see what is there.
-  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../sources.md#source-00c0016da9c1))
+  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../work-sources.md#source-00c0016da9c1))
 - [CHL-0598 Relishing a character growing stronger](../levers/CHL-0598.md)
   - Feature: Training exercises build a horse's strength and confidence until it can qualify for competitions.
   - Effect: Seeing a horse become stronger may please a player who cares about the animal's progress as well as the prize.
-  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../sources.md#source-00c0016da9c1))
+  - Source: <https://store.steampowered.com/app/3727090/> ([all uses](../work-sources.md#source-00c0016da9c1))
 
 Generated by `python3 catalog/index.py`; edit the JSONL files, not this page.

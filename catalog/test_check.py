@@ -10,7 +10,8 @@ from check import SURVEYS, check
 class CatalogTest(unittest.TestCase):
     def setUp(self):
         self.lever = dict(id="CHL-0001", name="First", aliases=["One"], family="rhythm",
-                          mechanism="Effect", cause="Unresolved", status="unknown",
+                          findings="Seen", mechanism="Effect",
+                          evolution="Lee proposes a use.", status="hypothesised",
                           application="Example", sources=["https://example.org"])
         self.work = dict(id="work-test", name="Test", kind="game")
         self.edge = dict(work="work-test", lever="CHL-0001", feature="Shown",
@@ -64,7 +65,7 @@ class CatalogTest(unittest.TestCase):
 
     def test_invalid_fields(self):
         for row, key, value in [
-            (self.lever, "mechanism", " "), (self.lever, "cause", None),
+            (self.lever, "findings", ""), (self.lever, "mechanism", " "), (self.lever, "evolution", None),
             (self.lever, "status", "likely"), (self.lever, "family", "noise"),
             (self.lever, "aliases", ["One", "one"]),
             (self.edge, "feature", ""), (self.edge, "effect", " "),
@@ -77,6 +78,36 @@ class CatalogTest(unittest.TestCase):
                     self.run_check()
                 finally:
                     row[key] = original
+
+    def test_three_kinds_of_claim_required(self):
+        for key in ("findings", "mechanism", "evolution"):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, key):
+                value = self.lever.pop(key)
+                try:
+                    self.run_check()
+                finally:
+                    self.lever[key] = value
+
+    def test_status_follows_evolution(self):
+        none = "No evolutionary account was found."
+        for evolution, statuses in [("Lee proposes a use.", ("hypothesised", "known")),
+                                    ("No rival disputes Lee.", ("hypothesised", "known")),
+                                    ("Lee proposes a use. " + none, ("hypothesised", "known")),
+                                    (none + " Searched for play.", ("unknown",)),
+                                    (" " + none + " Searched for play.", ("unknown",))]:
+            for status in ("known", "hypothesised", "unknown"):
+                self.lever.update(evolution=evolution, status=status)
+                with self.subTest(evolution=evolution, status=status):
+                    if status in statuses:
+                        self.run_check()
+                    else:
+                        with self.assertRaisesRegex(ValueError, "status is unknown exactly when"):
+                            self.run_check()
+
+    def test_search_described_when_no_account(self):
+        self.lever.update(evolution="No evolutionary account was found.", status="unknown")
+        with self.assertRaisesRegex(ValueError, "what was searched"):
+            self.run_check()
 
     def rated(self, *ranks):
         self.rating.update(status="partial", missing="Stopped", rows=[

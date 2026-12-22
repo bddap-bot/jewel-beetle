@@ -14,34 +14,34 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 - [CHL-0139 Spotting a lone contrasting feature](../levers/CHL-0139.md)
   - Feature: The simple bird figure is placed against backgrounds built from photographs and 3D models, which Asano said give the drawings more impact because characters like Punpun lack dynamism.
   - Effect: A plain doodle among dense photorealistic detail can stand out immediately, drawing the eye to Punpun in any panel.
-  - Source: <https://en.wikipedia.org/wiki/Goodnight_Punpun> ([all uses](../sources.md#source-46b3f647d008))
+  - Source: <https://en.wikipedia.org/wiki/Goodnight_Punpun> ([all uses](../work-sources.md#source-46b3f647d008))
 - [CHL-0228 Feeling torn between hope and dread](../levers/CHL-0228.md)
   - Feature: The publisher summarizes the series as a boy who keeps hoping things will get better while they "really, really don't".
   - Effect: Holding out the protagonist's hope against a consistently worsening course may leave readers suspended between hope and dread about each next turn.
-  - Source: <https://www.viz.com/goodnight-punpun> ([all uses](../sources.md#source-8de0b42af03d))
+  - Source: <https://www.viz.com/goodnight-punpun> ([all uses](../work-sources.md#source-8de0b42af03d))
 - [CHL-0351 Sharing a character’s emotion](../levers/CHL-0351.md)
   - Feature: Punpun and his family are drawn as crude birds while other characters are not; Asano made him a faceless caricature to help readers identify with him and let them imagine his face.
   - Effect: A blank, simplified protagonist may let readers project themselves into him and share the feelings the panels imply without being told them.
-  - Source: <https://en.wikipedia.org/wiki/Goodnight_Punpun> ([all uses](../sources.md#source-46b3f647d008))
+  - Source: <https://en.wikipedia.org/wiki/Goodnight_Punpun> ([all uses](../work-sources.md#source-46b3f647d008))
 - [CHL-0359 Wanting to ease a character’s suffering](../levers/CHL-0359.md)
   - Feature: The story depicts Punpun's depressed mother and her very conflicted relationship with him, and Aiko's abuse by a cult-member stepmother, alongside themes of trauma, social isolation and death.
   - Effect: Repeated depictions of children harmed by the adults around them may evoke tenderness and a wish to improve their lot.
-  - Source: <https://en.wikipedia.org/wiki/Goodnight_Punpun> ([all uses](../sources.md#source-46b3f647d008))
+  - Source: <https://en.wikipedia.org/wiki/Goodnight_Punpun> ([all uses](../work-sources.md#source-46b3f647d008))
 - [CHL-0374 Feeling a later event spoil a good memory](../levers/CHL-0374.md)
   - Feature: Asano deliberately emphasized the silliness of the first half to increase the shock of the second half, in which a romance gives way to Punpun and Aiko on the run.
   - Effect: A later dark turn that recasts earlier innocent scenes may make those memories feel tainted in retrospect.
-  - Source: <https://en.wikipedia.org/wiki/Goodnight_Punpun> ([all uses](../sources.md#source-46b3f647d008))
+  - Source: <https://en.wikipedia.org/wiki/Goodnight_Punpun> ([all uses](../work-sources.md#source-46b3f647d008))
 - [CHL-0382 Feeling that the story is complete](../levers/CHL-0382.md)
   - Feature: Asano rejected an ending in which Punpun dies saving a friend's child as too "clean", instead leaving him alive with Sachi and closing on a childhood friend's outside view of a life in which nothing went right.
   - Effect: Closing on an outsider's summary of Punpun's life, rather than on his death or rescue, may still give a sense of finality while denying the expected redemptive resolution.
-  - Source: <https://en.wikipedia.org/wiki/Goodnight_Punpun> ([all uses](../sources.md#source-46b3f647d008))
+  - Source: <https://en.wikipedia.org/wiki/Goodnight_Punpun> ([all uses](../work-sources.md#source-46b3f647d008))
 - [CHL-0408 Enjoying nonsense that never resolves](../levers/CHL-0408.md)
   - Feature: When troubled, Punpun summons "God", who appears as a photographic head with an afro, by saying "Dear God, Tinkle Tinkle hoy".
   - Effect: A deity who looks and is called like this has no explanation to resolve it, which may amuse readers who enjoy nonsense.
-  - Source: <https://en.wikipedia.org/wiki/Goodnight_Punpun> ([all uses](../sources.md#source-46b3f647d008))
+  - Source: <https://en.wikipedia.org/wiki/Goodnight_Punpun> ([all uses](../work-sources.md#source-46b3f647d008))
 - [CHL-0556 Enjoying being moved by a sad story](../levers/CHL-0556.md)
   - Feature: The manga explores depression, trauma, social isolation and death, and grows darker as it goes; its author reported that sales dropped with every dark turn.
   - Effect: Some readers may value being moved by so sad a story, though the falling sales suggest that others turned away.
-  - Source: <https://en.wikipedia.org/wiki/Goodnight_Punpun> ([all uses](../sources.md#source-46b3f647d008))
+  - Source: <https://en.wikipedia.org/wiki/Goodnight_Punpun> ([all uses](../work-sources.md#source-46b3f647d008))
 
 Generated by `python3 catalog/index.py`; edit the JSONL files, not this page.

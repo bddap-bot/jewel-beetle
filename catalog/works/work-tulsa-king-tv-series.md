@@ -14,34 +14,34 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 - [CHL-0411 Enjoying a word that means two things](../levers/CHL-0411.md)
   - Feature: Tyson, a young taxi driver, uses "gangster" as a slang compliment. Dwight, a real mobster just out of prison after 25 years, is shocked to hear it.
   - Effect: The word fits both the slang and the listener's actual trade, so viewers may enjoy hearing two meanings at once.
-  - Source: <https://www.thewrap.com/tulsa-king-review-sylvester-stallone-paramount-plus-show-taylor-sheridan/> ([all uses](../sources.md#source-dc333e0ac3a4))
+  - Source: <https://www.thewrap.com/tulsa-king-review-sylvester-stallone-paramount-plus-show-taylor-sheridan/> ([all uses](../work-sources.md#source-dc333e0ac3a4))
 - [CHL-0530 Being touched by a sudden moment of closeness](../levers/CHL-0530.md)
   - Feature: In "Visitation Place", Dwight says goodbye by phone to his dying younger brother Joey and comforts him with memories from their childhood.
   - Effect: Tender words between brothers at a last parting may leave viewers moved.
-  - Source: <https://en.wikipedia.org/wiki/Tulsa_King> ([all uses](../sources.md#source-7fa4e5fdc881))
+  - Source: <https://en.wikipedia.org/wiki/Tulsa_King> ([all uses](../work-sources.md#source-7fa4e5fdc881))
 - [CHL-0553 Being caught out by a plot twist](../levers/CHL-0553.md)
   - Feature: Chickie and Bill Bevilaqua meet to plot against Dwight. At a last meeting with Dwight in the second-season finale, Bill suddenly shoots Chickie in the head instead.
   - Effect: A supposed ally firing the shot may catch out viewers who expected the attack to fall on Dwight.
-  - Source: <https://en.wikipedia.org/wiki/Tulsa_King> ([all uses](../sources.md#source-7fa4e5fdc881))
+  - Source: <https://en.wikipedia.org/wiki/Tulsa_King> ([all uses](../work-sources.md#source-7fa4e5fdc881))
 - [CHL-0555 Keeping track of what a character wrongly believes](../levers/CHL-0555.md)
   - Feature: In the first episode Dwight spends the night with Stacy without learning that she is an ATF agent. The FBI then circulates a bulletin to monitor him.
   - Effect: Knowing who Stacy works for may keep viewers tracking what Dwight wrongly assumes about her.
-  - Source: <https://en.wikipedia.org/wiki/Tulsa_King> ([all uses](../sources.md#source-7fa4e5fdc881))
+  - Source: <https://en.wikipedia.org/wiki/Tulsa_King> ([all uses](../work-sources.md#source-7fa4e5fdc881))
 - [CHL-0558 Enjoying seeing a villain get what they deserve](../levers/CHL-0558.md)
   - Feature: In "Token Joe", Dwight learns from his daughter that the mob associate Nico sexually assaulted her while Dwight was in prison. He beats Nico and later kills him at a club in front of other members of the family.
   - Effect: Punishment that follows a grave wrong may satisfy viewers who want Nico to pay, even though it goes far beyond the law.
-  - Source: <https://en.wikipedia.org/wiki/Tulsa_King> ([all uses](../sources.md#source-7fa4e5fdc881))
+  - Source: <https://en.wikipedia.org/wiki/Tulsa_King> ([all uses](../work-sources.md#source-7fa4e5fdc881))
 - [CHL-0559 Rooting for a character who does wrong](../levers/CHL-0559.md)
   - Feature: Dwight Manfredi forces a dispensary owner to pay for protection from a threat that is only Dwight himself. The review still calls him a mobster with a heart of gold, who breaks off from crime to punish a racist car salesman and to defend a bachelorette party from groping men.
   - Effect: Kind acts and worse people to oppose may help viewers side with him despite the extortion.
-  - Source: <https://www.thewrap.com/tulsa-king-review-sylvester-stallone-paramount-plus-show-taylor-sheridan/> ([all uses](../sources.md#source-dc333e0ac3a4))
+  - Source: <https://www.thewrap.com/tulsa-king-review-sylvester-stallone-paramount-plus-show-taylor-sheridan/> ([all uses](../work-sources.md#source-dc333e0ac3a4))
 - [CHL-0560 Finding a fight exciting to watch](../levers/CHL-0560.md)
   - Feature: Bikers beat two of Dwight's crew and steal their cash and gas tanks. His crew answers by ambushing the gang with baseball bats, and a later attack on the saloon becomes a bloody shootout.
   - Effect: Staging the feud as open fights between two gangs may give some viewers the excitement of watching combat.
-  - Source: <https://en.wikipedia.org/wiki/Tulsa_King> ([all uses](../sources.md#source-7fa4e5fdc881))
+  - Source: <https://en.wikipedia.org/wiki/Tulsa_King> ([all uses](../work-sources.md#source-7fa4e5fdc881))
 - [CHL-0598 Relishing a character growing stronger](../levers/CHL-0598.md)
   - Feature: Dwight arrives in Tulsa as an exile. He recruits a driver and a dispensary owner, defeats a rival biker gang, opens a casino in a saloon and later moves into bourbon.
   - Effect: Each new business and ally marks a gain in reach, which viewers may enjoy as steady growth in power.
-  - Source: <https://en.wikipedia.org/wiki/Tulsa_King> ([all uses](../sources.md#source-7fa4e5fdc881))
+  - Source: <https://en.wikipedia.org/wiki/Tulsa_King> ([all uses](../work-sources.md#source-7fa4e5fdc881))
 
 Generated by `python3 catalog/index.py`; edit the JSONL files, not this page.

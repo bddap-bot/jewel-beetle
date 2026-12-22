@@ -14,34 +14,34 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 - [CHL-0231 Feeling tension stretch while the answer is delayed](../levers/CHL-0231.md)
   - Feature: Part Four sends Ahsoka plummeting into the ocean during her duel with Baylan. It leaves her waking in the mystical "World Between Worlds", facing her former master Anakin. Only in Part Five does she choose to live and get found in the sea.
   - Effect: Leaving her survival open between one part and the next may stretch the tension of waiting for the outcome.
-  - Source: <https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka_season_1> ([all uses](../sources.md#source-f262e08c3f0d))
+  - Source: <https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka_season_1> ([all uses](../work-sources.md#source-f262e08c3f0d))
 - [CHL-0508 Feeling awe at something vast](../levers/CHL-0508.md)
   - Feature: A pod of purrgil, or space whales, can travel between galaxies. Ahsoka and Huyang enter the mouth of one and are carried to the distant world of Peridea.
   - Effect: Creatures large enough to hold travellers and cross between galaxies may evoke awe at their scale.
-  - Source: <https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka_season_1> ([all uses](../sources.md#source-f262e08c3f0d))
+  - Source: <https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka_season_1> ([all uses](../work-sources.md#source-f262e08c3f0d))
 - [CHL-0530 Being touched by a sudden moment of closeness](../levers/CHL-0530.md)
   - Feature: After searching across another galaxy, Sabine reaches a Noti village in Part Six and is reunited with Ezra, a friend missing for years.
   - Effect: A reunion after a long separation may leave viewers feeling suddenly moved.
-  - Source: <https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka_season_1> ([all uses](../sources.md#source-f262e08c3f0d))
+  - Source: <https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka_season_1> ([all uses](../work-sources.md#source-f262e08c3f0d))
 - [CHL-0542 Feeling close to someone who does not know you](../levers/CHL-0542.md)
   - Feature: The title character was already a fan favourite from two animated series. Creator Dave Filoni wanted people who grew up watching her to feel that the live-action version was the same character.
   - Effect: Continuity with a figure known since childhood may help some viewers keep feeling close to her.
-  - Source: <https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka_season_1> ([all uses](../sources.md#source-f262e08c3f0d))
+  - Source: <https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka_season_1> ([all uses](../work-sources.md#source-f262e08c3f0d))
 - [CHL-0552 Wanting to know what already happened in a story](../levers/CHL-0552.md)
   - Feature: Ahsoka and Sabine begin the season estranged after years apart. Not until Part Eight does the droid Huyang tell Ezra that Ahsoka stopped the training out of fear for Sabine's potential after her family were killed.
   - Effect: Showing the broken bond long before its cause may keep viewers wondering what happened between them.
-  - Source: <https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka_season_1> ([all uses](../sources.md#source-f262e08c3f0d))
+  - Source: <https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka_season_1> ([all uses](../work-sources.md#source-f262e08c3f0d))
 - [CHL-0560 Finding a fight exciting to watch](../levers/CHL-0560.md)
   - Feature: Part Four sets several lightsaber fights side by side: Ahsoka kills Marrok, Sabine fights Shin, and Ahsoka duels Baylan for the star map.
   - Effect: Armed duels with a clear prize may be exciting to watch as fights in their own right.
-  - Source: <https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka_season_1> ([all uses](../sources.md#source-f262e08c3f0d))
+  - Source: <https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka_season_1> ([all uses](../work-sources.md#source-f262e08c3f0d))
 - [CHL-0597 Spotting the original behind a parody or reference](../levers/CHL-0597.md)
   - Feature: Several names borrow from older stories. Baylan Skoll and Shin Hati are named after the Norse wolves Sköll and Hati, and the three Great Mothers after Atropos, Clotho and Lachesis of Greek myth.
   - Effect: Viewers who know the myths may enjoy recognising the source behind the altered names.
-  - Source: <https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka> ([all uses](../sources.md#source-4399b460e370))
+  - Source: <https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka> ([all uses](../work-sources.md#source-4399b460e370))
 - [CHL-0598 Relishing a character growing stronger](../levers/CHL-0598.md)
   - Feature: Sabine struggles through lightsaber training in Part Three because she cannot use the Force as other Jedi do. In Part Eight she uses it for the first time to save herself, then again to help Ezra onto a departing ship.
   - Effect: Seeing a long-blocked ability finally appear may let viewers relish the character becoming stronger.
-  - Source: <https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka_season_1> ([all uses](../sources.md#source-f262e08c3f0d))
+  - Source: <https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka_season_1> ([all uses](../work-sources.md#source-f262e08c3f0d))
 
 Generated by `python3 catalog/index.py`; edit the JSONL files, not this page.

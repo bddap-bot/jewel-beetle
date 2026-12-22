@@ -20,22 +20,32 @@ including ranking pages and evidence for individual features. Skip anything
 requiring payment, an account or an API key. Cite the pages you checked in
 `sources`.
 
-- In `mechanism`, identify the cue and the experience. Say what people
-  reported, what was measured and under which conditions. Keep uncertain
-  experiences with explicit caveats. Identify disputes and missing evidence.
-- For each response, search for published accounts of its function or
-  evolution. Check comparative, developmental and cross-cultural evidence
-  and criticisms of the proposed accounts. In `cause`, distinguish what
-  triggers the response from what it might accomplish and how it arose.
-  Name the proponents, cite the source in `sources` and describe the main
-  rival where one exists. If an account concerns a broader capacity, say
-  how it might apply here and where the evidence stops.
-- Use `status` = `known` only for an established evolutionary origin.
-  Use `hypothesised` for a cited functional or evolutionary proposal.
-  A present-day benefit alone cannot establish how a response evolved.
-  An illusion, for example, might be a side effect of a useful process.
-  Use `unknown` only if the search found no such proposal and describe
-  the search in `cause`.
+Three fields hold three kinds of claim. Keep each sentence in the field it
+belongs to, so a reader can tell them apart without knowing the subject.
+
+- In `findings`, say what people reported or what was measured: who, under
+  which conditions, and what they said, chose or did. Add the limits of that
+  evidence, such as a small sample, a failed replication or an alternative
+  the study could not rule out. Leave explanations out. If nobody has
+  measured the response itself, say what was measured instead.
+- In `mechanism`, give the process proposed to turn the cue into the
+  response, for example in perception, memory, learning or emotion, and the
+  main rival process.
+- In `evolution`, give the evolutionary or functional account: what
+  advantage the response, or a broader capacity behind it, gives or gave, or
+  how it arose. Search comparative, developmental and cross-cultural work and
+  criticisms of each proposal. A psychological account, such as expectation
+  or mood repair, belongs in `mechanism`. If an account concerns a broader
+  capacity, say so. If the search finds no account, start with
+  `No evolutionary account was found.` and say what was searched.
+- Judge `status` from `evolution` alone. Use `known` only for an account the
+  field treats as settled, `hypothesised` for a cited proposal and `unknown`
+  when no account was found. A present-day benefit alone cannot establish how
+  a response evolved. An illusion, for example, might be a side effect of a
+  useful process.
+- Name who proposes each account in `mechanism` and `evolution`, and cite the
+  source in `sources`. Leave out explanations that nobody has published.
+  If a search finds no proposed process, say so and say what was searched.
 - In `application`, propose a concrete design change and say what response
   it might evoke. A comparison that holds other cues constant helps readers
   see which lever the design targets.
@@ -53,8 +63,9 @@ supports different parts of the entry in different ways.
 | `aliases` | “Synchrony-induced bonding” names the same response. Exertion can vary separately, so it has its own link to CHL-0003. |
 | `family` | The index lists the lever under “Closeness and belonging” because that is the response. Synchrony is only the cue. |
 | `feature`, `effect` and `source` | The methods document identical movement cards and a verbal cue to switch, with a comparison group given different cards. That is the observed feature. The effect is inferred: matching gestures on cue makes coordination visible, which may help dancers feel closer. |
-| `mechanism` | Dancers doing the same moves reported a larger increase in bonding with fellow dancers. The study found no comparable benefit for absent classmates. |
-| `cause` and `status` | Tarr and colleagues suggest that moving together helps groups bond. They doubt that dancers feel merged with every partner in a large group. Mehr and colleagues propose that coordinated displays advertise coalition strength, in which case closeness could be incidental. Both accounts propose a function. Neither establishes the evolutionary origin, so the status is `hypothesised`. |
+| `findings` | Students who danced the same moves in time reported a larger rise in closeness to their group than students given different moves. The field also records failed replications and one double-blind study in which closeness still rose. |
+| `mechanism` | Tarr and colleagues propose that moving in time blurs the line between self and other, or releases endorphins whose effects become linked to the people present. Atwood and colleagues argue that participants expect closeness and answer accordingly. Each account says how the response arises and names who proposes it. |
+| `evolution` and `status` | Tarr and colleagues suggest that group dance helped bond groups. Mehr and colleagues propose that coordinated displays evolved to show other groups how strong a coalition is. Neither proposal is established, so the status is `hypothesised`. |
 | `application` | Try a shared sequence with partners in view, then compare separate sequences on the same beat. This is a proposed design test. |
 
 ## Select and link examples

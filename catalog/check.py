@@ -7,6 +7,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 
+NO_EVOLUTION = "No evolutionary account was found."
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -309,7 +312,11 @@ def check(root):
 
     def lever(row):
         add_unique(levers, lever_id(row["id"]))
-        require(row["status"] in ("known", "hypothesised", "unknown"), "invalid cause status")
+        require(row["status"] in ("known", "hypothesised", "unknown"), "invalid status")
+        evolution = row["evolution"].strip()
+        require((row["status"] == "unknown") == evolution.startswith(NO_EVOLUTION),
+                f"status is unknown exactly when evolution starts with: {NO_EVOLUTION}")
+        require(evolution != NO_EVOLUTION, "evolution does not say what was searched")
         require(row["family"] in FAMILIES, "invalid family")
         require(row["sources"], "missing evidence")
 
@@ -350,7 +357,7 @@ def check(root):
                 except ValueError as error:
                     raise ValueError(f"{path.name}:{number}: {error}") from error
 
-    validate("levers", "id name aliases family mechanism status cause application sources", lever)
+    validate("levers", "id name aliases family findings mechanism evolution status application sources", lever)
     require(levers, "empty lever catalog")
     validate("works", "id name kind", work)
     validate("redirects", "id target", redirect)

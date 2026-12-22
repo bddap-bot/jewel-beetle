@@ -14,38 +14,38 @@ Ranks come from the [recorded samples](../samples.jsonl), which note each rankin
 - [CHL-0268 Joining an attack when one’s side greatly outnumbers the other](../levers/CHL-0268.md)
   - Feature: A "VS Streamer" mode pits the whole chat against the streamer.
   - Effect: With the whole chat acting together against one streamer, the lopsided numbers may lower perceived risk enough to make joining the attack attractive.
-  - Source: <https://store.steampowered.com/app/1166990/> ([all uses](../sources.md#source-bd04d8c115f2))
+  - Source: <https://store.steampowered.com/app/1166990/> ([all uses](../work-sources.md#source-bd04d8c115f2))
 - [CHL-0321 Preferring to accomplish something together](../levers/CHL-0321.md)
   - Feature: Cooperation mini-games require viewers to work together toward the same goal.
   - Effect: Shared objectives that the whole chat pursues may make accomplishing the goal together appealing beyond individual success.
-  - Source: <https://store.steampowered.com/app/1166990/> ([all uses](../sources.md#source-bd04d8c115f2))
+  - Source: <https://store.steampowered.com/app/1166990/> ([all uses](../work-sources.md#source-bd04d8c115f2))
 - [CHL-0354 Acting in an assumed role](../levers/CHL-0354.md)
   - Feature: Roleplay mini-games have viewers play characters, chat on screen, and try to convince and deceive the streamer and other viewers.
   - Effect: Speaking through an on-screen character may encourage viewers to enact a part rather than simply comment on the game.
-  - Source: <https://store.steampowered.com/app/1166990/> ([all uses](../sources.md#source-bd04d8c115f2))
+  - Source: <https://store.steampowered.com/app/1166990/> ([all uses](../work-sources.md#source-bd04d8c115f2))
 - [CHL-0355 Answering a partner within a shared fiction](../levers/CHL-0355.md)
   - Feature: In roleplay mini-games characters chat on screen while trying to convince or deceive one another and the streamer.
   - Effect: On-screen exchanges between characters may lead viewers to answer each other's claims within the shared fiction of the round.
-  - Source: <https://store.steampowered.com/app/1166990/> ([all uses](../sources.md#source-bd04d8c115f2))
+  - Source: <https://store.steampowered.com/app/1166990/> ([all uses](../work-sources.md#source-bd04d8c115f2))
 - [CHL-0375 Enjoying a moment more when the group attends together](../levers/CHL-0375.md)
   - Feature: The mini-games run live on a stream, with the chat controlling characters in real time while the audience watches the same round.
   - Effect: A whole audience attending to the same unfolding round at once may intensify the delight or suspense each viewer feels.
-  - Source: <https://store.steampowered.com/app/1166990/> ([all uses](../sources.md#source-bd04d8c115f2))
+  - Source: <https://store.steampowered.com/app/1166990/> ([all uses](../work-sources.md#source-bd04d8c115f2))
 - [CHL-0378 Finding it easier to start talking through a shared task](../levers/CHL-0378.md)
   - Feature: Characters are controlled entirely through Twitch chat commands, and the developer reports that the games generate high chat activity compared with single-command chat games.
   - Effect: A shared task that requires typing in chat may give viewers an easy reason to start talking in the channel.
-  - Source: <https://heynaugames.com/kukoro-twitch-interactive-chat-games> ([all uses](../sources.md#source-f3afd6c17b0d))
+  - Source: <https://heynaugames.com/kukoro-twitch-interactive-chat-games> ([all uses](../work-sources.md#source-f3afd6c17b0d))
 - [CHL-0379 Feeling included at the table](../levers/CHL-0379.md)
   - Feature: Viewers of a stream join the streamer's mini-games by typing chat commands, and can reserve a place in the next game in large streams.
   - Effect: Being able to enter the streamer's game with a single chat command may make audience members feel taken up as participants rather than onlookers.
-  - Source: <https://store.steampowered.com/app/1166990/> ([all uses](../sources.md#source-bd04d8c115f2))
+  - Source: <https://store.steampowered.com/app/1166990/> ([all uses](../work-sources.md#source-bd04d8c115f2))
 - [CHL-0568 Feeling that a customised avatar is one's own self](../levers/CHL-0568.md)
   - Feature: Viewers can customise their avatar with unlockable skins, pets, emotes and dances.
   - Effect: Picking a distinctive look to use across streams may make the avatar feel more like the viewer's own self.
-  - Source: <https://store.steampowered.com/app/1166990/> ([all uses](../sources.md#source-bd04d8c115f2))
+  - Source: <https://store.steampowered.com/app/1166990/> ([all uses](../work-sources.md#source-bd04d8c115f2))
 - [CHL-0578 Feeling pleased that a trick was believed](../levers/CHL-0578.md)
   - Feature: Roleplay mini-games ask viewers to convince and deceive the streamer and one another.
   - Effect: Having a bluff accepted may please the viewer who made it, although simply being believed may explain the feeling.
-  - Source: <https://store.steampowered.com/app/1166990/> ([all uses](../sources.md#source-bd04d8c115f2))
+  - Source: <https://store.steampowered.com/app/1166990/> ([all uses](../work-sources.md#source-bd04d8c115f2))
 
 Generated by `python3 catalog/index.py`; edit the JSONL files, not this page.
