@@ -6,9 +6,9 @@
 ## Why it is in the map
 
 - Ranked 1 by popularity in Podcasts: History on 2026-12-22 ([ranking](<https://podcasts.apple.com/us/charts/shows?l=en-US&genre=1487>), [entry](<https://podcasts.apple.com/us/podcast/id1537788786>), sampling round `media-3`)
-  - Score: the source shows none for this order; rated 4.66 out of 5, the mean of 14,855 ratings
-  - Order: set by the source, read on 2026-12-22
-  - Warning: Apple does not say how it orders the chart, which changes daily and can favour recent activity.
+  - Score: none shown for popularity (rated 4.66 out of 5, the mean of 14,855 ratings)
+  - Order: set by the source, read on 2026-12-22.
+  - Warning about this list: Apple does not say how it orders the chart, which changes daily and can favour recent activity.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

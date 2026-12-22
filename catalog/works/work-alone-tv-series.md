@@ -7,8 +7,8 @@
 
 - Ranked 3 by rating in Live-action television: Reality on 2026-12-22 ([ranking](<https://www.tvmaze.com/shows?Show%5BshowType_enum%5D=3&Show%5Bgenre%5D=&Show%5Bsort%5D=7>), [entry](<https://www.tvmaze.com/shows/1869/alone>), sampling round `media-3`)
   - Score: 7.9 out of 10 from 67 ratings
-  - Order: set by the source, read on 2026-12-22
-  - Warning: Ratings are rounded to one decimal, so the source order alone separates shows with equal ratings.
+  - Order: set by the source, read on 2026-12-22. Only shows with at least 50 ratings count here. This is entry 44 there; entries outside the sampling rules were skipped.
+  - Warning about this list: Ratings are rounded to one decimal, so the source order alone separates shows with equal ratings.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

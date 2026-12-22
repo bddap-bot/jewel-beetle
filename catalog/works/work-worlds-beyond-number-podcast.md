@@ -7,9 +7,9 @@
 
 - Ranked 2 by rating in Podcasts: Fiction on 2026-12-22 ([source list](<https://podcasts.apple.com/us/charts/shows?l=en-US&genre=1483>), [entry](<https://podcasts.apple.com/us/podcast/id1670750937>), sampling round `media-3`)
   - Score: 4.91 out of 5, the mean of 3,453 ratings
-  - Order: calculated from figures read on 2026-12-22: the star counts on Apple's show pages. The source list is Apple's chart, which is not a rating order
-  - Warning: Apple does not say how it orders the chart, which changes daily and can favour recent activity.
-  - Warning: Apple publishes no chart by rating. This order is calculated from the star counts on each show page and covers only charting shows.
+  - Order: calculated for this catalog from the star counts on each show's page read on 2026-12-22. It covers shows on the source list that have at least 1,000 ratings. The source list itself is not ordered by rating.
+  - Warning about this list: Apple does not say how it orders the chart, which changes daily and can favour recent activity.
+  - Warning about this list: Apple publishes no chart by rating. This order is calculated from the star counts on each show page and covers only charting shows.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

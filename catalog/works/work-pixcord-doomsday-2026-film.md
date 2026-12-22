@@ -7,8 +7,8 @@
 
 - Ranked 1 by rating in TMDB movies: Comedy on 2026-12-22 ([ranking](<https://www.themoviedb.org/genre/35-comedy/movie?sort_by=vote_average.desc>), [entry](<https://www.themoviedb.org/movie/1886253>), sampling round `media-1`)
   - Score: user score 100%
-  - Order: set by the source, read on 2026-12-22
-  - Warning: The chart applies no minimum vote count and shows no vote counts. Its first ten entries all show a 100% user score on their movie pages and appear in descending order of recent movie IDs, so the selections most likely reflect very few ratings each rather than broad appreciation.
+  - Order: set by the source, read on 2026-12-22.
+  - Warning about this list: The chart applies no minimum vote count and shows no vote counts. Its first ten entries all show a 100% user score on their movie pages and appear in descending order of recent movie IDs, so the selections most likely reflect very few ratings each rather than broad appreciation.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

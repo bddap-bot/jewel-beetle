@@ -6,23 +6,23 @@
 ## Why it is in the map
 
 - Ranked 2 by popularity in Activities: Food and household on 2026-12-22 ([source list](<https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3>), [entry](<https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3>), sampling round `activities-1`)
-  - Score: 0.62 of respondents, as a proportion from 0 to 1
-  - Order: calculated from figures read on 2026-12-22: the survey's table
-  - Warning: The 909 employed women who had worked on the day they reconstructed, from a convenience sample of 1,018; published 3 December 2004.
-  - Warning: An episode reported with several activities counts toward each of them.
-  - Warning: Participation includes obligations and says nothing about preference.
+  - Score: 0.62, the proportion of respondents who reported it
+  - Order: calculated for this catalog from the survey table read on 2026-12-22.
+  - Warning about this list: The 909 employed women who had worked on the day they reconstructed, from a convenience sample of 1,018; published 3 December 2004.
+  - Warning about this list: An episode reported with several activities counts toward each of them.
+  - Warning about this list: Participation includes obligations and says nothing about preference.
 - Ranked 3 by rating in Activities: Food and household on 2026-12-22 ([source list](<https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3>), [entry](<https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3>), sampling round `activities-1`)
   - Score: mean positive affect 3.93, from 0 to 6
-  - Order: calculated from figures read on 2026-12-22: the survey's table
-  - Warning: The 909 employed women who had worked on the day they reconstructed, from a convenience sample of 1,018; published 3 December 2004.
-  - Warning: An episode reported with several activities counts toward each of them.
-  - Warning: Each mean covers only the episodes respondents reported for that activity.
+  - Order: calculated for this catalog from the survey table read on 2026-12-22.
+  - Warning about this list: The 909 employed women who had worked on the day they reconstructed, from a convenience sample of 1,018; published 3 December 2004.
+  - Warning about this list: An episode reported with several activities counts toward each of them.
+  - Warning about this list: Each mean covers only the episodes respondents reported for that activity.
 - Ranked 2 by rating in Activities: Work, chores and care on 2026-12-22 ([source list](<https://cep.lse.ac.uk/pubs/download/dp1932.pdf#page=44>), [entry](<https://cep.lse.ac.uk/pubs/download/dp1932.pdf#page=44>), sampling round `activities-2`)
   - Score: estimated difference in happiness 2.24, on a 0 to 100 scale
-  - Order: calculated from figures read on 2026-12-22: the survey's table
-  - Warning: 2,234,753 responses from 30,928 UK app users, 2010 to 2016, who chose to take part; mean age 33 and about 80% employed. Discussion paper no. 1932, revised November 2025.
-  - Warning: Respondents ticked every activity under way, about 1.7 on average, so shares add up to more than 100%.
-  - Warning: The coefficient is an adjusted difference in happiness on a 0 to 100 scale, not a score people gave the activity.
+  - Order: calculated for this catalog from the survey table read on 2026-12-22.
+  - Warning about this list: 2,234,753 responses from 30,928 UK app users, 2010 to 2016, who chose to take part; mean age 33 and about 80% employed. Discussion paper no. 1932, revised November 2025.
+  - Warning about this list: Respondents ticked every activity under way, about 1.7 on average, so shares add up to more than 100%.
+  - Warning about this list: The coefficient is an adjusted difference in happiness on a 0 to 100 scale, not a score people gave the activity.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

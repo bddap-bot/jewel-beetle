@@ -7,8 +7,8 @@
 
 - Ranked 3 by popularity in Rhythm on 2026-12-21 ([source list](<https://steamspy.com/tag/Rhythm>), [entry](<https://steamspy.com/app/620980>), sampling round `steam-1`)
   - Score: 2,000,000 to 5,000,000 owners, estimated
-  - Order: calculated from figures read on 2026-12-21: the ownership estimates in the source list
-  - Warning: Data recovery in progress. Ownership estimates from 7 June 2025 to 9 November 2026 may repeat older values. Fresh estimates are being rebuilt; coverage varies by game.
+  - Order: calculated for this catalog from ownership estimates read on 2026-12-21. Games with equal estimates are in order of app ID.
+  - Warning about this list: Data recovery in progress. Ownership estimates from 7 June 2025 to 9 November 2026 may repeat older values. Fresh estimates are being rebuilt; coverage varies by game.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

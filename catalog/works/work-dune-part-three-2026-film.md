@@ -6,21 +6,21 @@
 ## Why it is in the map
 
 - Ranked 1 by popularity in TMDB movies: Drama on 2026-12-22 ([ranking](<https://www.themoviedb.org/genre/18-drama/movie?sort_by=popularity.desc>), [entry](<https://www.themoviedb.org/movie/1170608>), sampling round `media-1`)
-  - Score: the source shows none for this order; user score 74%
-  - Order: set by the source, read on 2026-12-22
-  - Warning: TMDB popularity reflects recent activity on the site, so recent releases rank near long-standing titles.
+  - Score: none shown for popularity (user score 74%)
+  - Order: set by the source, read on 2026-12-22.
+  - Warning about this list: TMDB popularity reflects recent activity on the site, so recent releases rank near long-standing titles.
 - Ranked 2 by popularity in TMDB movies: Science fiction on 2026-12-22 ([ranking](<https://www.themoviedb.org/genre/878-science-fiction/movie?sort_by=popularity.desc>), [entry](<https://www.themoviedb.org/movie/1170608>), sampling round `media-1`)
-  - Score: the source shows none for this order; user score 74%
-  - Order: set by the source, read on 2026-12-22
-  - Warning: TMDB popularity reflects recent activity on the site, so recent releases rank near long-standing titles.
+  - Score: none shown for popularity (user score 74%)
+  - Order: set by the source, read on 2026-12-22.
+  - Warning about this list: TMDB popularity reflects recent activity on the site, so recent releases rank near long-standing titles.
 - Ranked 1 by popularity in TMDB movies: Drama on 2026-12-22 ([ranking](<https://www.themoviedb.org/genre/18-drama/movie?sort_by=popularity.desc>), [entry](<https://www.themoviedb.org/movie/1170608>), sampling round `media-2`)
-  - Score: the source shows none for this order; user score 74%
-  - Order: set by the source, read on 2026-12-22
-  - Warning: TMDB popularity reflects recent activity on the site, so recent releases rank near long-standing titles.
+  - Score: none shown for popularity (user score 74%)
+  - Order: set by the source, read on 2026-12-22.
+  - Warning about this list: TMDB popularity reflects recent activity on the site, so recent releases rank near long-standing titles.
 - Ranked 2 by popularity in TMDB movies: Science fiction on 2026-12-22 ([ranking](<https://www.themoviedb.org/genre/878-science-fiction/movie?sort_by=popularity.desc>), [entry](<https://www.themoviedb.org/movie/1170608>), sampling round `media-2`)
-  - Score: the source shows none for this order; user score 74%
-  - Order: set by the source, read on 2026-12-22
-  - Warning: TMDB popularity reflects recent activity on the site, so recent releases rank near long-standing titles.
+  - Score: none shown for popularity (user score 74%)
+  - Order: set by the source, read on 2026-12-22.
+  - Warning about this list: TMDB popularity reflects recent activity on the site, so recent releases rank near long-standing titles.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

@@ -7,12 +7,12 @@
 
 - Ranked 2 by popularity in MyAnimeList anime: Drama on 2026-12-22 ([ranking](<https://myanimelist.net/anime/genre/8/Drama>), [entry](<https://myanimelist.net/anime/5114/Fullmetal_Alchemist__Brotherhood>), sampling round `media-1`)
   - Score: 3.8M members
-  - Order: set by the source, read on 2026-12-22
-  - Warning: Members counts include plan-to-watch or plan-to-read entries.
+  - Order: set by the source, read on 2026-12-22.
+  - Warning about this list: Members counts include plan-to-watch or plan-to-read entries.
 - Ranked 2 by rating in MyAnimeList anime: Drama on 2026-12-22 ([ranking](<https://myanimelist.net/anime/genre/8/Drama>), [entry](<https://myanimelist.net/anime/5114/Fullmetal_Alchemist__Brotherhood>), sampling round `media-1`)
   - Score: 9.11 out of 10
-  - Order: set by the source, read on 2026-12-22
-  - Warning: Scores are community averages shown to two decimals; equal displayed scores keep the site's order.
+  - Order: set by the source, read on 2026-12-22.
+  - Warning about this list: Scores are community averages shown to two decimals; equal displayed scores keep the site's order.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

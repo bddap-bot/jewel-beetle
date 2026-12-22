@@ -7,8 +7,8 @@
 
 - Ranked 2 by rating in TMDB movies: Horror on 2026-12-22 ([ranking](<https://www.themoviedb.org/movie/top-rated?with_genres=27>), [entry](<https://www.themoviedb.org/movie/539>), sampling round `media-2`)
   - Score: user score 84%
-  - Order: set by the source, read on 2026-12-22
-  - Warning: The chart states a minimum of 300 user votes in its filter panel but shows no vote count per film, so the minimum is the chart's own filter rather than a count read from each entry.
+  - Order: set by the source, read on 2026-12-22.
+  - Warning about this list: The chart states a minimum of 300 user votes in its filter panel but shows no vote count per film, so the minimum is the chart's own filter rather than a count read from each entry.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

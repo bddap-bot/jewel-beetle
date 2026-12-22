@@ -7,9 +7,9 @@
 
 - Ranked 2 by popularity in Music albums: Rock on 2026-12-22 ([source list](<https://api.listenbrainz.org/1/stats/sitewide/release-groups?range=all_time&count=1000>), [entry](<https://musicbrainz.org/release-group/1b022e01-4da6-387b-8658-8678046e4cef>), sampling round `media-3`)
   - Score: 1,339,951 listens
-  - Order: calculated from figures read on 2026-12-22: the listen counts in the source list, among albums of this genre
-  - Warning: ListenBrainz users send in their own listening. They are self-selected, and the counts cover listens they recorded since 2002.
-  - Warning: MusicBrainz genre votes come from its editors, few per album. Eight of the 1,000 albums have no MusicBrainz ID and so no genre; the most played of them is 243rd. One album is listed twice, and its higher entry counts.
+  - Order: calculated for this catalog from listen counts read on 2026-12-22. It covers this genre's albums among ListenBrainz's 1,000 most played.
+  - Warning about this list: ListenBrainz users send in their own listening. They are self-selected, and the counts cover listens they recorded since 2002.
+  - Warning about this list: MusicBrainz genre votes come from its editors, few per album. Eight of the 1,000 albums have no MusicBrainz ID and so no genre; the most played of them is 243rd. One album is listed twice, and its higher entry counts.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

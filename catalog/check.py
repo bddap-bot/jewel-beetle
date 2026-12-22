@@ -191,13 +191,18 @@ def average(row, metric):
     return (-value, -ratings, row["id"]), value
 
 
-def stars(row, metric):
+def star_counts(row):
     counts = row["values"].get("ratings_5_to_1_stars") or ""
     require(re.fullmatch(r"[0-9]+(?:/[0-9]+){4}", counts), f"invalid stars for {row['id']}")
     counts = [int(value) for value in counts.split("/")]
     total = sum(counts)
+    require(total, f"no stars for {row['id']}")
+    return Fraction(sum(star * value for star, value in zip((5, 4, 3, 2, 1), counts)), total), total
+
+
+def stars(row, metric):
+    mean, total = star_counts(row)
     enough(row, total)
-    mean = Fraction(sum(star * value for star, value in zip((5, 4, 3, 2, 1), counts)), total)
     return (-mean, -total, int(row["id"].split(":")[1])), mean
 
 

@@ -7,8 +7,8 @@
 
 - Ranked 2 by rating in Sports on 2026-12-21 ([ranking](<https://store.steampowered.com/search/?sort_by=Reviews_DESC&tags=701&category1=998&cc=us&l=english>), [entry](<https://store.steampowered.com/app/3510740/>), sampling round `steam-1`)
   - Score: Overwhelmingly Positive, 98% positive of 1,894 reviews
-  - Order: set by the source, read on 2026-12-21
-  - Warning: Steam states that the review score is calculated from reviews written in the visitor's language, here English.
+  - Order: set by the source, read on 2026-12-21. It uses more than the rounded percentage.
+  - Warning about this list: Steam states that the review score is calculated from reviews written in the visitor's language, here English.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

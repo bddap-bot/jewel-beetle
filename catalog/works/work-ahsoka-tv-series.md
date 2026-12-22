@@ -6,9 +6,9 @@
 ## Why it is in the map
 
 - Ranked 1 by popularity in Live-action television: Science fiction on 2026-12-22 ([ranking](<https://www.tvmaze.com/shows?Show%5BshowType_enum%5D=1&Show%5Bgenre%5D=14&Show%5Bsort%5D=1>), [entry](<https://www.tvmaze.com/shows/52343/ahsoka>), sampling round `media-3`)
-  - Score: the source shows none for this order; rated 7.5 out of 10 from 215 ratings
-  - Order: set by the source, read on 2026-12-22
-  - Warning: TVmaze shows no number behind its popularity order. Current and recent series rank high.
+  - Score: none shown for popularity (rated 7.5 out of 10 from 215 ratings)
+  - Order: set by the source, read on 2026-12-22.
+  - Warning about this list: TVmaze shows no number behind its popularity order. Current and recent series rank high.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

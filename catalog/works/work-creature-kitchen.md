@@ -7,16 +7,16 @@
 
 - Ranked 3 by rating in Simulation on 2026-12-21 ([ranking](<https://store.steampowered.com/search/?sort_by=Reviews_DESC&tags=599&category1=998&cc=us&l=english>), [entry](<https://store.steampowered.com/app/3097300/>), sampling round `steam-1`)
   - Score: Overwhelmingly Positive, 99% positive of 8,904 reviews
-  - Order: set by the source, read on 2026-12-21
-  - Warning: Steam states that the review score is calculated from reviews written in the visitor's language, here English.
+  - Order: set by the source, read on 2026-12-21. It uses more than the rounded percentage.
+  - Warning about this list: Steam states that the review score is calculated from reviews written in the visitor's language, here English.
 - Ranked 1 by rating in Puzzle on 2026-12-21 ([ranking](<https://store.steampowered.com/search/?sort_by=Reviews_DESC&tags=1664&category1=998&cc=us&l=english>), [entry](<https://store.steampowered.com/app/3097300/>), sampling round `steam-1`)
   - Score: Overwhelmingly Positive, 99% positive of 8,904 reviews
-  - Order: set by the source, read on 2026-12-21
-  - Warning: Steam states that the review score is calculated from reviews written in the visitor's language, here English.
+  - Order: set by the source, read on 2026-12-21. It uses more than the rounded percentage.
+  - Warning about this list: Steam states that the review score is calculated from reviews written in the visitor's language, here English.
 - Ranked 1 by rating in Horror on 2026-12-21 ([ranking](<https://store.steampowered.com/search/?sort_by=Reviews_DESC&tags=1667&category1=998&cc=us&l=english>), [entry](<https://store.steampowered.com/app/3097300/>), sampling round `steam-1`)
   - Score: Overwhelmingly Positive, 99% positive of 8,905 reviews
-  - Order: set by the source, read on 2026-12-21
-  - Warning: Steam states that the review score is calculated from reviews written in the visitor's language, here English.
+  - Order: set by the source, read on 2026-12-21. It uses more than the rounded percentage.
+  - Warning about this list: Steam states that the review score is calculated from reviews written in the visitor's language, here English.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

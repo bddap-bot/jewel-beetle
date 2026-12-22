@@ -7,12 +7,12 @@
 
 - Ranked 3 by rating in Live-action television: Drama on 2026-12-22 ([ranking](<https://www.tvmaze.com/shows?Show%5BshowType_enum%5D=1&Show%5Bgenre%5D=1&Show%5Bsort%5D=7>), [entry](<https://www.tvmaze.com/shows/180/firefly>), sampling round `media-3`)
   - Score: 9 out of 10 from 435 ratings
-  - Order: set by the source, read on 2026-12-22
-  - Warning: Ratings are rounded to one decimal, so the source order alone separates shows with equal ratings.
+  - Order: set by the source, read on 2026-12-22. Only shows with at least 50 ratings count here. This is entry 4 there; entries outside the sampling rules were skipped.
+  - Warning about this list: Ratings are rounded to one decimal, so the source order alone separates shows with equal ratings.
 - Ranked 1 by rating in Live-action television: Science fiction on 2026-12-22 ([ranking](<https://www.tvmaze.com/shows?Show%5BshowType_enum%5D=1&Show%5Bgenre%5D=14&Show%5Bsort%5D=7>), [entry](<https://www.tvmaze.com/shows/180/firefly>), sampling round `media-3`)
   - Score: 9 out of 10 from 435 ratings
-  - Order: set by the source, read on 2026-12-22
-  - Warning: Ratings are rounded to one decimal, so the source order alone separates shows with equal ratings.
+  - Order: set by the source, read on 2026-12-22. Only shows with at least 50 ratings count here.
+  - Warning about this list: Ratings are rounded to one decimal, so the source order alone separates shows with equal ratings.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

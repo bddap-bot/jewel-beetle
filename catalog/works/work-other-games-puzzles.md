@@ -7,10 +7,10 @@
 
 - Ranked 3 by popularity in Activities: Arts, hobbies and games on 2026-12-22 ([source list](<https://cep.lse.ac.uk/pubs/download/dp1932.pdf#page=44>), [entry](<https://cep.lse.ac.uk/pubs/download/dp1932.pdf#page=44>), sampling round `activities-2`)
   - Score: 0.40% of responses
-  - Order: calculated from figures read on 2026-12-22: the survey's table
-  - Warning: 2,234,753 responses from 30,928 UK app users, 2010 to 2016, who chose to take part; mean age 33 and about 80% employed. Discussion paper no. 1932, revised November 2025.
-  - Warning: Respondents ticked every activity under way, about 1.7 on average, so shares add up to more than 100%.
-  - Warning: The share counts moments, not people, and says nothing about preference.
+  - Order: calculated for this catalog from the survey table read on 2026-12-22.
+  - Warning about this list: 2,234,753 responses from 30,928 UK app users, 2010 to 2016, who chose to take part; mean age 33 and about 80% employed. Discussion paper no. 1932, revised November 2025.
+  - Warning about this list: Respondents ticked every activity under way, about 1.7 on average, so shares add up to more than 100%.
+  - Warning about this list: The share counts moments, not people, and says nothing about preference.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

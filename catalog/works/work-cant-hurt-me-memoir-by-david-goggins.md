@@ -7,9 +7,9 @@
 
 - Ranked 1 by popularity in Prose books: Biography on 2026-12-22 ([ranking](<https://openlibrary.org/search.json?q=subject:biography&sort=readinglog&limit=60&fields=key,title,author_name,subject,ratings_average,ratings_count,readinglog_count,first_publish_year>), [entry](<https://openlibrary.org/works/OL18108064W>), sampling round `media-3`)
   - Score: on 8,874 reading logs
-  - Order: set by the source, read on 2026-12-22
-  - Warning: Open Library readers assign the subjects, so some books fit the genre loosely, and one book can appear in several genres.
-  - Warning: The Seven Husbands of Evelyn Hugo is a novel about an invented film star that readers tagged as biography.
+  - Order: set by the source, read on 2026-12-22.
+  - Warning about this list: Open Library readers assign the subjects, so some books fit the genre loosely, and one book can appear in several genres.
+  - Warning about this list: The Seven Husbands of Evelyn Hugo is a novel about an invented film star that readers tagged as biography.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

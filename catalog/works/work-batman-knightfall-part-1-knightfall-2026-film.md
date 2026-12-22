@@ -7,9 +7,9 @@
 
 - Ranked 1 by rating in TMDB movies: Drama on 2026-12-22 ([ranking](<https://www.themoviedb.org/movie/top-rated?with_genres=18>), [entry](<https://www.themoviedb.org/movie/1560520>), sampling round `media-2`)
   - Score: user score 90%
-  - Order: set by the source, read on 2026-12-22
-  - Warning: The chart states a minimum of 300 user votes in its filter panel but shows no vote count per film, so the minimum is the chart's own filter rather than a count read from each entry.
-  - Warning: User scores are rounded to whole percentages. The Shawshank Redemption (third) and The Godfather (fourth) both show 87%; the source order alone separates them.
+  - Order: set by the source, read on 2026-12-22.
+  - Warning about this list: The chart states a minimum of 300 user votes in its filter panel but shows no vote count per film, so the minimum is the chart's own filter rather than a count read from each entry.
+  - Warning about this list: User scores are rounded to whole percentages. The Shawshank Redemption (third) and The Godfather (fourth) both show 87%; the source order alone separates them.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

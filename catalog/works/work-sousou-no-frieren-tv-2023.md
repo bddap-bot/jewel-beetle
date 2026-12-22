@@ -7,8 +7,8 @@
 
 - Ranked 1 by rating in MyAnimeList anime: Drama on 2026-12-22 ([ranking](<https://myanimelist.net/anime/genre/8/Drama>), [entry](<https://myanimelist.net/anime/52991/Sousou_no_Frieren>), sampling round `media-1`)
   - Score: 9.24 out of 10
-  - Order: set by the source, read on 2026-12-22
-  - Warning: Scores are community averages shown to two decimals; equal displayed scores keep the site's order.
+  - Order: set by the source, read on 2026-12-22.
+  - Warning about this list: Scores are community averages shown to two decimals; equal displayed scores keep the site's order.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

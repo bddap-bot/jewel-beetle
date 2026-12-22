@@ -7,9 +7,9 @@
 
 - Ranked 2 by rating in Prose books: Romance on 2026-12-22 ([ranking](<https://openlibrary.org/search.json?q=subject:romance&sort=rating&limit=60&fields=key,title,author_name,subject,ratings_average,ratings_count,readinglog_count,first_publish_year>), [entry](<https://openlibrary.org/works/OL58402W>), sampling round `media-3`)
   - Score: 4.36 out of 5, the average of 94 ratings
-  - Order: set by the source, read on 2026-12-22
-  - Warning: Open Library readers assign the subjects, so some books fit the genre loosely, and one book can appear in several genres.
-  - Warning: Guess How Much I Love You is a picture book about a parent and child that readers tagged with a romance subject.
+  - Order: set by the source, read on 2026-12-22. It places a book lower when it has few ratings. Only books with at least 50 ratings count here. This is entry 6 there; entries outside the sampling rules were skipped.
+  - Warning about this list: Open Library readers assign the subjects, so some books fit the genre loosely, and one book can appear in several genres.
+  - Warning about this list: Guess How Much I Love You is a picture book about a parent and child that readers tagged with a romance subject.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

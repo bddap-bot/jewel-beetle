@@ -7,8 +7,8 @@
 
 - Ranked 3 by popularity in MyAnimeList manga: Horror on 2026-12-22 ([ranking](<https://myanimelist.net/manga/genre/14/Horror>), [entry](<https://myanimelist.net/manga/81117/Tokyo_Ghoul_re>), sampling round `media-1`)
   - Score: 334K members
-  - Order: set by the source, read on 2026-12-22
-  - Warning: Members counts include plan-to-watch or plan-to-read entries.
+  - Order: set by the source, read on 2026-12-22.
+  - Warning about this list: Members counts include plan-to-watch or plan-to-read entries.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

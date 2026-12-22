@@ -7,8 +7,8 @@
 
 - Ranked 2 by popularity in MyAnimeList manga: Comedy on 2026-12-22 ([ranking](<https://myanimelist.net/manga/genre/4/Comedy>), [entry](<https://myanimelist.net/manga/119161/Spy_x_Family>), sampling round `media-1`)
   - Score: 344K members
-  - Order: set by the source, read on 2026-12-22
-  - Warning: Members counts include plan-to-watch or plan-to-read entries.
+  - Order: set by the source, read on 2026-12-22.
+  - Warning about this list: Members counts include plan-to-watch or plan-to-read entries.
 
 Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 

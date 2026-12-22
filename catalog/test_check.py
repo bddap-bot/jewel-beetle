@@ -436,6 +436,8 @@ class CatalogTest(unittest.TestCase):
                          {edge["lever"] for edge in edges
                           if edge["work"] == work})
         self.assertNotRegex(re.sub(r"\[(CHL-[0-9]+)\]\(levers/\1\.md\)", "", trace), "CHL-")
+        for target in re.findall(r"\]\((?!https?:)([^)#]+)", trace):
+            self.assertTrue((root / target).is_file(), target)
 
     def test_guides_cite_current_records(self):
         root = Path(__file__).parent
