@@ -395,16 +395,38 @@ func test_opening(game):
 	assert(again.hand.kind=="words")
 	press(again,"K")
 	assert(not again.hand)
-	# A save beyond the remade boards keeps its place.
-	for place in [[2,0],[12,12]]:
-		again.profile.set_value("progress","next",place[0])
-		again.profile.set_value("best",str(L.INDUCTION),2)
-		again.profile.set_value("best",str(L.RELAY),4)
-		again.returning = true
-		again.hand = Hands.new(again,Hands.OPENING)
-		again.leave_hand()
-		assert(again.level==place[1] and not again.returning)
-		assert(not again.solved(L.INDUCTION) and again.solved(L.RELAY))
+	# Old edits must not compete with runs on the remade boards.
+	for place in [0,2,12]:
+		again.profile.erase_section_key("progress","opened")
+		again.profile.set_value("progress","next",place)
+		again.profile.set_value("best","0",1)
+		if place==12:
+			again.profile.set_value("best",str(L.INDUCTION),2)
+			again.profile.set_value("best",str(L.RELAY),4)
+			again.profile.set_value("best",str(L.ORBIT),4)
+		again.save_profile()
+		if place==12:
+			# A restored profile may have no local attempt history.
+			assert(DirAccess.rename_absolute("user://sessions.jsonl","user://before_restore.jsonl")==OK)
+		again.free()
+		again = launch()
+		press(again,"K")
+		assert(again.level==place and again.returning==(place==12))
+		assert(again.profile.get_value("legacy_edits","0")==1 and not again.profile.has_section_key("best","0"))
+		again.free()
+		again = launch()
+		assert(not again.hand and again.level==place)
+		if place==0:
+			press(again,"A")
+			wire(again,L.SOLVED[0])
+			assert(again.won and again.profile.get_value("best","0")==2)
+			assert(again.profile.get_value("legacy_edits","0")==1)
+		if place==12:
+			assert(again.profile.get_value("best",str(L.ORBIT))==4)
+			assert(again.profile.get_value("legacy_edits",str(L.INDUCTION))==2)
+			assert(not again.profile.has_section_key("best",str(L.INDUCTION)))
+			assert(again.returning and again.profile.get_value("best",str(L.RELAY))==4)
+		again.profile.erase_section("legacy_edits")
 	again.profile.erase_section("best")
 	again.profile.set_value("progress","next",0)
 	again.save_profile()

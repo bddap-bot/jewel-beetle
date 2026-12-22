@@ -67,6 +67,7 @@ func _ready():
 	var status = profile.load("user://best.cfg")
 	if status != OK and status != ERR_FILE_NOT_FOUND:
 		push_error("Cannot load personal scores")
+	returning = solved(L.INDUCTION)
 	read_history()
 	if profile.get_value("progress","opened",false):
 		resume_campaign()
@@ -89,13 +90,12 @@ func leave_hand():
 	hand = null
 	if opening:
 		profile.set_value("progress","opened",true)
-		# The boards below Twin orbit were remade and count runs now.
+		# Scores on the remade boards count runs instead of edits.
 		for n in L.ORBIT:
-			if solved(n):
-				profile.erase_section_key("best",str(n))
-		returning = false
-		if profile.get_value("progress","next",0)<L.ORBIT:
-			profile.set_value("progress","next",0)
+			var key = str(n)
+			if profile.has_section_key("best",key):
+				profile.set_value("legacy_edits",key,profile.get_value("best",key))
+				profile.erase_section_key("best",key)
 		save_profile()
 		resume_campaign()
 
@@ -119,7 +119,7 @@ func enter():
 		hand = Hands.new(self,Hands.INTERLUDE)
 
 func solved(n):
-	return profile.has_section_key("best",str(n))
+	return profile.has_section_key("best",str(n)) or profile.has_section_key("legacy_edits",str(n))
 
 func read_history():
 	if not FileAccess.file_exists(LOG_PATH):
@@ -129,7 +129,6 @@ func read_history():
 		var row = JSON.parse_string(file.get_line())
 		if not row is Dictionary or row.get("event")!="attempt" or not row.has("level"):
 			continue
-		returning = solved(L.INDUCTION)
 		var id = row.get("board","stage-%d"%int(row.level))
 		visits[id] = visits.get(id,0)+1
 
