@@ -516,7 +516,7 @@ Much of a game's pull comes from learning its patterns; once players have absorb
 
 - Sources: [A Theory of Fun for Game Design](<https://www.theoryoffun.com/>); [A Grammar of Gameplay](<https://www.raphkoster.com/games/presentations/a-grammar-of-gameplay/>)
 - Evidence: account
-- Levers: CHL-0107 Looking less as a sight becomes familiar; CHL-0122 Freeing attention as a sequence becomes routine; CHL-0137 Feeling more capable as successes accumulate
+- Levers: CHL-0107 Looking less as a sight becomes familiar; CHL-0108 Staying with a partly predictable sequence; CHL-0504 Growing bored and wanting something else; CHL-0612 Enjoying learning something for its own sake
 - Works: none
 - Check: Where the game relies on mastery to hold players, does it keep giving them new patterns to work out after they have absorbed the early ones?
   - Pass: Players well into the game can still describe something about how it works that they figured out in a recent session.
@@ -528,7 +528,7 @@ Each skill is a chain of action, system response, feedback and updated understan
 
 - Sources: [The Chemistry of Game Design](<https://lostgarden.com/2021/03/13/the-chemistry-of-game-design-2/>); [Building Tight Game Systems of Cause and Effect](<https://lostgarden.com/2012/07/01/building-tight-game-systems-of-cause-and-effect/>); [A Grammar of Gameplay](<https://www.raphkoster.com/games/presentations/a-grammar-of-gameplay/>); [Game Feel: A Game Designer's Guide to Virtual Sensation](<https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282>)
 - Evidence: postmortems
-- Levers: CHL-0121 Joining practiced moves into a unit; CHL-0122 Freeing attention as a sequence becomes routine; CHL-0184 Claiming a movement that matches its predicted effect
+- Levers: CHL-0121 Joining practiced moves into a unit
 - Works: none
 - Check: Can each skill the game asks for be broken into small steps of action, response, feedback and new understanding, each tested alone and then combined?
   - Pass: The team can list the steps behind an advanced move, testers can say what each step taught them, and later situations call for several of those steps together.
@@ -540,7 +540,7 @@ Engagement peaks when difficulty rises with ability, staying beyond comfort with
 
 - Sources: [Flow: The Psychology of Optimal Experience](<https://search.worldcat.org/title/20392741>); [Flow in Games (and Everything Else)](<https://doi.org/10.1145/1232743.1232769>); [GameFlow: A Model for Evaluating Player Enjoyment in Games](<https://doi.org/10.1145/1077246.1077253>); [The Art of Game Design: A Book of Lenses](<https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059>)
 - Evidence: study
-- Levers: CHL-0138 Expecting to succeed on the next attempt; CHL-0191 Aiming to meet a task’s standard; CHL-0195 Seeking another difficult problem after a setback
+- Levers: CHL-0503 Losing track of time in a well-matched challenge; CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: Does difficulty climb as the player's ability grows, in waves that include easier stretches between the peaks?
   - Pass: Later sections would defeat a beginner, yet testers who reach them in order get through with effort, and they describe easier stretches between the peaks where they could breathe.
@@ -552,7 +552,7 @@ Offering explicit options to slow, soften or skip challenges keeps players in pl
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>); [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [Flow in Games (and Everything Else)](<https://doi.org/10.1145/1232743.1232769>)
 - Evidence: postmortems
-- Levers: CHL-0137 Feeling more capable as successes accumulate
+- Levers: CHL-0420 Feeling shame at what others would think less of; CHL-0503 Losing track of time in a well-matched challenge
 - Works: none
 - Check: Can a struggling player openly slow, soften or skip a challenge without being mocked or marked down, while the game still makes clear which experience is the designed one?
   - Pass: The options are easy to find and neutrally worded, testers who use them carry on playing without apologising, and new players can tell which setting is the intended default.
@@ -564,7 +564,7 @@ Outside competition between people, automatic difficulty adjustment works when i
 
 - Sources: [The Case for Dynamic Difficulty Adjustment in Games](<https://doi.org/10.1145/1178477.1178573>)
 - Evidence: study
-- Levers: CHL-0138 Expecting to succeed on the next attempt
+- Levers: CHL-0137 Feeling more capable as successes accumulate; CHL-0503 Losing track of time in a well-matched challenge
 - Works: none
 - Check: Where the game adjusts its own difficulty outside competition between people, are the changes small, held within set limits and unnoticed by the people playing?
   - Pass: The team can state the upper and lower limits of the adjustment, and testers asked afterwards whether the game changed to suit them do not point to it.
@@ -576,7 +576,7 @@ Severe difficulty can be the point when every failure is plainly the player's ow
 
 - Sources: [Learning to QWOPerate](<https://gdcvault.com/play/1015439/Learning-to>); [Making it Matter: Lessons from Real Sports](<https://www.youtube.com/watch?v=5uUPPtBJqR0>); [The Art of Failure: An Essay on the Pain of Playing Video Games](<https://www.penguinrandomhouse.com/books/656618/the-art-of-failure-by-jesper-juul/>)
 - Evidence: account
-- Levers: CHL-0189 Valuing a prize more after working hard for it; CHL-0195 Seeking another difficult problem after a setback; CHL-0367 Imagining a better ending by adding a missed action
+- Levers: CHL-0189 Valuing a prize more after working hard for it; CHL-0195 Seeking another difficult problem after a setback
 - Works: none
 - Check: Where severe difficulty is the point, does every setback look like the player's own doing while the goal they are struggling towards stays in view?
   - Pass: After a painful loss, testers blame their own move, can say what they are still trying to reach, and describe getting past the hard part as meaningful.
@@ -588,7 +588,7 @@ Show clearly why a failure happened and return the player to the attempt quickly
 
 - Sources: [The Art of Failure: An Essay on the Pain of Playing Video Games](<https://www.penguinrandomhouse.com/books/656618/the-art-of-failure-by-jesper-juul/>); [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: postmortems
-- Levers: CHL-0113 Revising a forecast after an unusually large miss; CHL-0128 Replacing a missed answer after seeing the target; CHL-0367 Imagining a better ending by adding a missed action
+- Levers: CHL-0128 Replacing a missed answer after seeing the target; CHL-0367 Imagining a better ending by adding a missed action
 - Works: none
 - Check: After a failure, does the player know what went wrong and get back to the same attempt quickly?
   - Pass: Testers state the cause of a failure without prompting, are soon playing the part that beat them, and change something in their next try.
@@ -600,7 +600,7 @@ Supply explanations when the player needs them and can act on them, not up front
 
 - Sources: [What Video Games Have to Teach Us About Learning and Literacy](<https://us.macmillan.com/books/9781403984531/whatvideogameshavetoteachusaboutlearningandliteracy>); [Video Games and Learning: Teaching and Participatory Culture in the Digital Age](<https://www.tcpress.com/video-games-and-learning-9780807751985>); [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>)
 - Evidence: postmortems
-- Levers: CHL-0122 Freeing attention as a sequence becomes routine
+- Levers: none
 - Works: none
 - Check: Does each explanation arrive when the player needs it and can act on it straight away?
   - Pass: Players use what they have just been told within moments of reading or hearing it. Where planning needs the whole picture, that information is there to consult.
@@ -624,7 +624,7 @@ Give a low floor so newcomers act at once and a high ceiling so experts keep fin
 
 - Sources: [Characteristics of Games](<https://penguinrandomhouse.com/books/655769/characteristics-of-games-by-george-skaff-elias-richard-garfield-and-k-robert-gutschera-foreword-by-eric-zimmerman-and-peter-whitley>); [Masahiro Sakurai on Creating Games](<https://www.youtube.com/@sora_sakurai_en>); [Twenty Years, Twenty Lessons](<https://gdcvault.com/play/1022941/Twenty-Years-Twenty>)
 - Evidence: postmortems
-- Levers: CHL-0121 Joining practiced moves into a unit; CHL-0122 Freeing attention as a sequence becomes routine; CHL-0137 Feeling more capable as successes accumulate
+- Levers: none
 - Works: none
 - Check: Can a complete newcomer take part at once while long-standing players are still finding ways to improve?
   - Pass: First-time players act usefully without instruction, and recordings of experts show techniques that newcomers do not use and that the experts are still refining.
@@ -636,7 +636,7 @@ Get players doing something meaningful within seconds of starting.
 
 - Sources: [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [Masahiro Sakurai on Creating Games](<https://www.youtube.com/@sora_sakurai_en>); [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: postmortems
-- Levers: CHL-0137 Feeling more capable as successes accumulate; CHL-0183 Feeling more in control when selecting a move is easy
+- Levers: none
 - Works: none
 - Check: Unless the game needs deliberate onboarding first, is a new player doing something meaningful within seconds of starting?
   - Pass: Time a first launch: within seconds the player is making an input that matters to the game, such as moving through a space or affecting something in it.
@@ -648,7 +648,7 @@ When a new mechanic or enemy appears, hold everything else familiar and easy, so
 
 - Sources: [Super Mario 3D World's 4 Step Level Design](<https://www.youtube.com/watch?v=dBmIkEvEBtA>); [Integrating Narrative into Game Design: A Portal Post-Mortem](<https://www.youtube.com/watch?v=c2YRVWZupwo>); [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>)
 - Evidence: postmortems
-- Levers: CHL-0122 Freeing attention as a sequence becomes routine; CHL-0137 Feeling more capable as successes accumulate
+- Levers: CHL-0122 Freeing attention as a sequence becomes routine
 - Works: none
 - Check: When a new mechanic or enemy first appears, is everything around it already familiar and easy, unless it makes sense only alongside other new pieces?
   - Pass: In the scene where each element first appears, it is the only unfamiliar thing, and testers who fail there point to it as what they need to understand.
@@ -672,7 +672,7 @@ Challenges draw on distinct skills such as dexterity, timing, memory, reading th
 
 - Sources: [Characteristics of Games](<https://penguinrandomhouse.com/books/655769/characteristics-of-games-by-george-skaff-elias-richard-garfield-and-k-robert-gutschera-foreword-by-eric-zimmerman-and-peter-whitley>); [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>)
 - Evidence: account
-- Levers: CHL-0122 Freeing attention as a sequence becomes routine; CHL-0123 Refining a weak step through targeted practice
+- Levers: none
 - Works: none
 - Check: Can the team name the skill each section tests, and does the game avoid adding a fresh demand on one skill while a fresh demand on another is still new?
   - Pass: The team can name the main skill of each section, such as timing, memory or planning, and testers describe the same one. Where a section makes a new demand on one skill, what it asks of the others is already familiar.
@@ -684,7 +684,7 @@ Let everyone finish the core journey and hide the most demanding challenges in o
 
 - Sources: [Masahiro Sakurai on Creating Games](<https://www.youtube.com/@sora_sakurai_en>); [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: CHL-0191 Aiming to meet a task’s standard; CHL-0192 Trying to outperform one’s earlier self
+- Levers: CHL-0195 Seeking another difficult problem after a setback
 - Works: none
 - Check: Can players finish the core journey without meeting the hardest challenges, which wait in optional places that skilled players can find?
   - Pass: Less skilled testers reach the ending, while skilled ones notice and take on harder optional rooms, collectibles or modes without being told where to look.
@@ -696,7 +696,7 @@ Build difficulty choices into the game's own actions, such as diving deeper, tak
 
 - Sources: [Flow in Games (and Everything Else)](<https://doi.org/10.1145/1232743.1232769>); [Masahiro Sakurai on Creating Games](<https://www.youtube.com/@sora_sakurai_en>); [What Makes Things Fun to Learn? Heuristics for Designing Instructional Computer Games](<https://doi.org/10.1145/800088.802839>)
 - Evidence: postmortems
-- Levers: CHL-0183 Feeling more in control when selecting a move is easy; CHL-0191 Aiming to meet a task’s standard; CHL-0195 Seeking another difficult problem after a setback
+- Levers: CHL-0503 Losing track of time in a well-matched challenge
 - Works: none
 - Check: Can players raise or lower the challenge through what they do in play, such as the route, depth or bet they choose, without opening a menu?
   - Pass: Watch several players in the same stretch: some take the riskier option and others the safer one, and individuals switch between them as their confidence changes.
@@ -708,7 +708,7 @@ Every failure should have been avoidable with information the game had already o
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>); [The Art of Failure: An Essay on the Pain of Playing Video Games](<https://www.penguinrandomhouse.com/books/656618/the-art-of-failure-by-jesper-juul/>); [Into the Breach Design Postmortem](<https://www.youtube.com/watch?v=s_I07Iq_2XM>)
 - Evidence: account
-- Levers: CHL-0113 Revising a forecast after an unusually large miss; CHL-0138 Expecting to succeed on the next attempt
+- Levers: CHL-0367 Imagining a better ending by adding a missed action
 - Works: none
 - Check: Outside surprises the game uses deliberately, could every failure have been avoided with information it had already shown?
   - Pass: Replay a failure and pause before it happens: the hazard, or a sign of it, was already available to the player, and testers can point to what they overlooked.
@@ -720,7 +720,7 @@ The heavier the penalty for failing, the shorter an attempt must be: losing a wh
 
 - Sources: [The Art of Failure: An Essay on the Pain of Playing Video Games](<https://www.penguinrandomhouse.com/books/656618/the-art-of-failure-by-jesper-juul/>); [The Spelunky HD Postmortem](<https://www.youtube.com/watch?v=RiDy6CgBKqs>); [Into the Breach Design Postmortem](<https://www.youtube.com/watch?v=s_I07Iq_2XM>)
 - Evidence: postmortems
-- Levers: CHL-0138 Expecting to succeed on the next attempt; CHL-0195 Seeking another difficult problem after a setback
+- Levers: CHL-0448 Weighing a loss more heavily than an equal gain
 - Works: none
 - Check: Where failing costs a whole attempt, are attempts short, and does anything long have checkpoints just before its hardest parts?
   - Pass: Where failure costs a whole run, runs are short and testers start another; in longer stretches, a failure at a hard part returns them to just before it.
@@ -732,7 +732,7 @@ When a run ends in defeat, give back something that persists, such as a new conv
 
 - Sources: [Breathing Life into Greek Myth: The Dialogue of 'Hades'](<https://www.youtube.com/watch?v=m5KJSAj4afg>)
 - Evidence: account
-- Levers: CHL-0195 Seeking another difficult problem after a setback; CHL-0373 Seeing good emerge from a painful episode
+- Levers: CHL-0448 Weighing a loss more heavily than an equal gain
 - Works: none
 - Check: Where runs end in defeat, does the player come away with something lasting, such as a new scene, a story beat or a resource?
   - Pass: After a lost run, testers can name something that is now different or newly available, and they were still trying to win when they lost.
@@ -744,7 +744,7 @@ Let players practise a demanding move or encounter in isolation, without the cos
 
 - Sources: [Masahiro Sakurai on Creating Games](<https://www.youtube.com/@sora_sakurai_en>); [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: CHL-0123 Refining a weak step through targeted practice; CHL-0121 Joining practiced moves into a unit
+- Levers: CHL-0123 Refining a weak step through targeted practice
 - Works: none
 - Check: Can a player practise a demanding move or encounter on its own, without first replaying what leads up to it?
   - Pass: Players stuck on a hard part go to a practice space or repeatable set-up, work on the one step that fails, and bring it back to the real situation.
@@ -756,7 +756,7 @@ After a failure, show how far the player got or how little remained, so the next
 
 - Sources: [The Art of Failure: An Essay on the Pain of Playing Video Games](<https://www.penguinrandomhouse.com/books/656618/the-art-of-failure-by-jesper-juul/>); [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: CHL-0138 Expecting to succeed on the next attempt; CHL-0196 Speeding up near a reward threshold
+- Levers: CHL-0138 Expecting to succeed on the next attempt; CHL-0196 Speeding up near a reward threshold; CHL-0467 Itching for another go after almost winning
 - Works: none
 - Check: After a failure, does the game show the player how far they got or how little was left?
   - Pass: Following a loss, testers can say how much remained without guessing, and those who came close say that they nearly had it and try again.
@@ -768,7 +768,7 @@ End a teaching section with a situation that cannot be passed without the new sk
 
 - Sources: [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>); [Integrating Narrative into Game Design: A Portal Post-Mortem](<https://www.youtube.com/watch?v=c2YRVWZupwo>); [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>)
 - Evidence: postmortems
-- Levers: CHL-0124 Remembering more after a recall attempt; CHL-0127 Applying a tested principle in a new setting
+- Levers: none
 - Works: none
 - Check: Does each teaching section end in a situation that can be passed only by using the skill it taught?
   - Pass: Try to finish the section without the new skill and it cannot be done, while testers who followed the lesson use the skill there on purpose.
@@ -780,7 +780,7 @@ Make tutorials short, optional or skippable for players who already have the ski
 
 - Sources: [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [Level Up! The Guide to Great Video Game Design](<https://www.wiley.com/en-us/Level+Up!+The+Guide+to+Great+Video+Game+Design%2C+3rd+Edition-p-9781394298761>)
 - Evidence: postmortems
-- Levers: CHL-0183 Feeling more in control when selecting a move is easy
+- Levers: CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: Can a player who already has the skills get past the teaching quickly, by skipping it, declining it or proving what they know?
   - Pass: Experienced testers and players starting a second time reach the real game soon after launch, and the way past the teaching is plain to see.
@@ -792,7 +792,7 @@ Use the controls, symbols and rules players have learned elsewhere, so their exi
 
 - Sources: [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [A Game Design Vocabulary: Exploring the Foundational Principles Behind Good Game Design](<https://www.informit.com/store/game-design-vocabulary-exploring-the-foundational-principles-9780321886927>)
 - Evidence: postmortems
-- Levers: CHL-0127 Applying a tested principle in a new setting; CHL-0183 Feeling more in control when selecting a move is easy
+- Levers: CHL-0127 Applying a tested principle in a new setting
 - Works: none
 - Check: Do the controls, symbols and rules match what players have learned elsewhere, except where breaking the convention is the point?
   - Pass: Players used to similar games guess the basic buttons, icons and rules correctly before being told, and the team can give the purpose of each departure.
@@ -816,7 +816,7 @@ A good hard mode asks for new reading, planning or execution, such as new enemy 
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: CHL-0191 Aiming to meet a task’s standard; CHL-0195 Seeking another difficult problem after a setback
+- Levers: CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: Where the game has harder modes, do they make players read, plan or act differently rather than only face bigger health and damage figures?
   - Pass: Players moving up to a harder mode report changing their tactics, and can name the new behaviour or tighter resource that made them do it.
@@ -828,7 +828,7 @@ Instead of a flat no, let a failed action succeed at a cost or produce a complic
 
 - Sources: [Powered by the Apocalypse](<http://web.archive.org/web/20260614061424/https://apocalypse-world.com/pbta/policy>); [Blades in the Dark](<https://bladesinthedark.com/>)
 - Evidence: postmortems
-- Levers: CHL-0195 Seeking another difficult problem after a setback; CHL-0355 Answering a partner within a shared fiction
+- Levers: none
 - Works: none
 - Check: Where actions can fail, does a failure often lead to a cost or complication that moves play on, instead of a flat no?
   - Pass: After a failed action the situation has changed, and players are soon discussing a new problem while clear successes and clear failures still occur.
@@ -840,7 +840,7 @@ Build enemies and bosses around a readable set of moves that players can learn a
 
 - Sources: [Level Up! The Guide to Great Video Game Design](<https://www.wiley.com/en-us/Level+Up!+The+Guide+to+Great+Video+Game+Design%2C+3rd+Edition-p-9781394298761>); [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: CHL-0108 Staying with a partly predictable sequence; CHL-0113 Revising a forecast after an unusually large miss
+- Levers: CHL-0107 Looking less as a sight becomes familiar; CHL-0108 Staying with a partly predictable sequence
 - Works: none
 - Check: Do opponents use a readable set of moves that players can learn to answer, with enough variation that players must keep watching for which one is coming?
   - Pass: After several tries, testers can list an opponent's moves and their answer to each, yet still wait to see which one it chooses.
@@ -852,7 +852,7 @@ Offer several open challenges or routes at once, so a player blocked by one can 
 
 - Sources: [Change and Constant: Breaking Conventions with 'The Legend of Zelda: Breath of the Wild'](<https://www.youtube.com/watch?v=QyMsF31NdNc>); [What Video Games Have to Teach Us About Learning and Literacy](<https://us.macmillan.com/books/9781403984531/whatvideogameshavetoteachusaboutlearningandliteracy>)
 - Evidence: account
-- Levers: CHL-0106 Trying an unfamiliar option first; CHL-0195 Seeking another difficult problem after a setback
+- Levers: CHL-0567 Going back to finish an interrupted task
 - Works: none
 - Check: Can a player who is blocked at one challenge leave it and make progress on another that is open at the same time?
   - Pass: Testers who get stuck go off to a different challenge or route, and return to the first with more strength or a fresh idea.
@@ -864,7 +864,7 @@ A way to become stronger by playing more, such as gaining levels or gathering up
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>); [Game Mechanics: Advanced Game Design](<https://www.informit.com/store/game-mechanics-advanced-game-design-9780321820273>)
 - Evidence: account
-- Levers: CHL-0137 Feeling more capable as successes accumulate
+- Levers: CHL-0598 Relishing a character growing stronger
 - Works: none
 - Check: Where the game lets characters or equipment grow, can a player who lacks the skill for a challenge get past it by putting in more time?
   - Pass: A tester who keeps losing goes away to gain levels or upgrades and then wins, while more skilled testers get through without that detour.
@@ -876,7 +876,7 @@ Attention and working memory are limited; remove effort that is not the point, s
 
 - Sources: [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [GameFlow: A Model for Evaluating Player Enjoyment in Games](<https://doi.org/10.1145/1077246.1077253>)
 - Evidence: account
-- Levers: CHL-0122 Freeing attention as a sequence becomes routine; CHL-0183 Feeling more in control when selecting a move is easy
+- Levers: none
 - Works: none
 - Check: Is the player's mental effort going into the challenge the game is about, rather than into its interface, controls or bookkeeping?
   - Pass: Ask testers to think aloud: most of what they say concerns the intended problem, and little of it concerns finding a control or keeping track of figures.
@@ -888,7 +888,7 @@ Lower the cost of trying an unfamiliar option, so players explore the system rat
 
 - Sources: [What Video Games Have to Teach Us About Learning and Literacy](<https://us.macmillan.com/books/9781403984531/whatvideogameshavetoteachusaboutlearningandliteracy>); [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>)
 - Evidence: account
-- Levers: CHL-0106 Trying an unfamiliar option first; CHL-0110 Inventing a test to discover a cause
+- Levers: CHL-0106 Trying an unfamiliar option first; CHL-0448 Weighing a loss more heavily than an equal gain
 - Works: none
 - Check: Can players try an unfamiliar option without risking so much that they stay with what already works?
   - Pass: Players try new tools, moves or builds soon after getting them, because a poor choice can be undone or recovered from at little cost.
@@ -900,7 +900,7 @@ After a skill has become routine, present a situation where the habit fails, so 
 
 - Sources: [What Video Games Have to Teach Us About Learning and Literacy](<https://us.macmillan.com/books/9781403984531/whatvideogameshavetoteachusaboutlearningandliteracy>); [A Theory of Fun for Game Design](<https://www.theoryoffun.com/>)
 - Evidence: account
-- Levers: CHL-0113 Revising a forecast after an unusually large miss; CHL-0122 Freeing attention as a sequence becomes routine
+- Levers: CHL-0122 Freeing attention as a sequence becomes routine
 - Works: none
 - Check: Once a skill has become routine, does the game present a signalled situation in which the usual habit fails and has to be adapted?
   - Pass: Testers slip up when their usual response stops working, notice what is different, and then use an adjusted form of the skill with more care.
@@ -912,7 +912,7 @@ Start players in a reduced system that keeps a few key variables and drops the r
 
 - Sources: [What Video Games Have to Teach Us About Learning and Literacy](<https://us.macmillan.com/books/9781403984531/whatvideogameshavetoteachusaboutlearningandliteracy>); [The Chemistry of Game Design](<https://lostgarden.com/2021/03/13/the-chemistry-of-game-design-2/>)
 - Evidence: account
-- Levers: CHL-0122 Freeing attention as a sequence becomes routine; CHL-0127 Applying a tested principle in a new setting
+- Levers: none
 - Works: none
 - Check: Where the full system has many interacting parts, do players begin with a reduced version that keeps a few key variables working together?
   - Pass: In the opening version, testers can explain how the few variables affect one another, and they still use that understanding once the rest arrive.
@@ -924,7 +924,7 @@ Show the obstacle first and supply the means to overcome it later, so the player
 
 - Sources: [What Video Games Have to Teach Us About Learning and Literacy](<https://us.macmillan.com/books/9781403984531/whatvideogameshavetoteachusaboutlearningandliteracy>); [Boss Keys](<https://www.youtube.com/playlist?list=PLc38fcMFcV_ul4D6OChdWhsNsYY3NA5B2>)
 - Evidence: account
-- Levers: CHL-0103 Wanting an answer just beyond reach; CHL-0117 Pleasure when an explanation clicks
+- Levers: CHL-0104 Curiosity about an important unknown; CHL-0383 Having unfinished business intrude after play
 - Works: none
 - Check: Do players run into the obstacle a new tool overcomes before they are given the tool?
   - Pass: On receiving the tool, testers name a place or problem they want to use it on, and head there without being told.
@@ -936,7 +936,7 @@ Hard-to-master input can be the whole game if it is consistent and the difficult
 
 - Sources: [Learning to QWOPerate](<https://gdcvault.com/play/1015439/Learning-to>); [Making it Matter: Lessons from Real Sports](<https://www.youtube.com/watch?v=5uUPPtBJqR0>)
 - Evidence: account
-- Levers: CHL-0121 Joining practiced moves into a unit; CHL-0184 Claiming a movement that matches its predicted effect
+- Levers: CHL-0137 Feeling more capable as successes accumulate; CHL-0609 Enjoying a simple act made awkward on purpose
 - Works: none
 - Check: If the controls are awkward, is that plainly the intended challenge, with the same input always giving the same response?
   - Pass: New players soon understand that handling the controls is the game, and they count each small gain in control as their own achievement.
@@ -948,7 +948,7 @@ After the player beats the game, offer a ladder of harder tiers, each adding one
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: CHL-0192 Trying to outperform one’s earlier self; CHL-0195 Seeking another difficult problem after a setback
+- Levers: CHL-0503 Losing track of time in a well-matched challenge
 - Works: none
 - Check: Where a game can be beaten and replayed, does the first win open a series of harder tiers that each add one new demand?
   - Pass: Players who have won start the next tier, can name the one thing it changes, and use what they learned in earlier wins to meet it.
@@ -960,7 +960,7 @@ Budget complexity by visibility: the pieces every player meets first should be s
 
 - Sources: [Making Magic](<https://magic.wizards.com/en/news/making-magic>); [Twenty Years, Twenty Lessons](<https://gdcvault.com/play/1022941/Twenty-Years-Twenty>)
 - Evidence: postmortems
-- Levers: CHL-0122 Freeing attention as a sequence becomes routine; CHL-0137 Feeling more capable as successes accumulate
+- Levers: none
 - Works: none
 - Check: Are the pieces every newcomer meets first simple, with the complex ones placed where experienced players will look for them?
   - Pass: List the pieces by how often a new player sees them: the most common can be understood at a glance, and the intricate ones turn up in places that experienced players seek out.
@@ -972,7 +972,7 @@ Before the player faces a hazard or tool, let them watch it work on a character 
 
 - Sources: [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>)
 - Evidence: account
-- Levers: CHL-0131 Learning which move goes with a signal by watching
+- Levers: CHL-0132 Choosing by the consequences of someone else’s move
 - Works: none
 - Check: Before a hazard or tool matters to the player, do they get to watch it work on something else?
   - Pass: Testers see the hazard or tool affect another character or object, and can say what it does before they have to face it or use it.
@@ -996,7 +996,7 @@ Generating or reshuffling layouts between attempts stops players memorising one 
 
 - Sources: [The Spelunky HD Postmortem](<https://www.youtube.com/watch?v=RiDy6CgBKqs>); [Hand-Crafted Variance: Designing Hades' Underworld](<https://www.youtube.com/watch?v=qv_vUa7bxks>)
 - Evidence: postmortems
-- Levers: CHL-0127 Applying a tested principle in a new setting; CHL-0108 Staying with a partly predictable sequence
+- Levers: CHL-0127 Applying a tested principle in a new setting
 - Works: none
 - Check: Where players make repeated attempts, do layouts change enough between them that success depends on knowing the rules rather than the route?
   - Pass: Practised players given an arrangement they have never seen do well in it, and explain their choices by how things behave.
@@ -1008,7 +1008,7 @@ Let only a few enemies attack at any moment while the rest reposition or wait, s
 
 - Sources: [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>); [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: postmortems
-- Levers: CHL-0207 Orienting quickly toward a threat; CHL-0215 Picking out broad shapes at the expense of detail under threat
+- Levers: none
 - Works: none
 - Check: Unless being overwhelmed is the point, do only a few enemies in a crowd attack at once while the others move or wait?
   - Pass: Pause a crowded fight at several moments: only a few enemies are attacking, the rest look busy, and testers can say which threat they were answering.
@@ -1020,7 +1020,7 @@ Offer help as several independent settings, such as slower game speed, extra res
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: CHL-0183 Feeling more in control when selecting a move is easy; CHL-0191 Aiming to meet a task’s standard
+- Levers: CHL-0503 Losing track of time in a well-matched challenge
 - Works: none
 - Check: Is help offered as separate settings, so that a player can remove one barrier and keep the rest of the challenge as it was?
   - Pass: A tester who struggles only with speed can slow the game and leave everything else alone, and different testers settle on different settings.
@@ -1032,7 +1032,7 @@ Let players earn shortcuts that cut the distance from a checkpoint to a hard sec
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>); [The Level Design Book](<https://book.leveldesignbook.com/>)
 - Evidence: account
-- Levers: CHL-0137 Feeling more capable as successes accumulate; CHL-0198 Feeling better as progress gains speed
+- Levers: CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: Where failure sends players back over a distance, can they open shortcuts that shorten the return to a hard section as they progress?
   - Pass: Players find and open a shorter way back as they advance, and after their next failure they use it to reach the hard section sooner.
@@ -1044,7 +1044,7 @@ List everything the player must learn and assign each item where it is introduce
 
 - Sources: [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [Integrating Narrative into Game Design: A Portal Post-Mortem](<https://www.youtube.com/watch?v=c2YRVWZupwo>)
 - Evidence: account
-- Levers: CHL-0126 Remembering across breaks in recall practice
+- Levers: CHL-0124 Remembering more after a recall attempt; CHL-0126 Remembering across breaks in recall practice
 - Works: none
 - Check: Does the project keep a plan of where each thing the player must learn is introduced, brought back and confirmed, and revise it after watching play?
   - Pass: The team can show the plan, find any one idea in all three places, and point to changes made to it because of what testers did.
@@ -1070,7 +1070,7 @@ Players enjoy and return to games that make them feel capable, free to choose an
 
 - Sources: [The Motivational Pull of Video Games: A Self-Determination Theory Approach](<https://doi.org/10.1007/s11031-006-9051-8>); [Glued to Games: How Video Games Draw Us In and Hold Us Spellbound](<https://doi.org/10.5040/9798400658105>)
 - Evidence: study
-- Levers: CHL-0137 Feeling more capable as successes accumulate; CHL-0183 Feeling more in control when selecting a move is easy; CHL-0306 Feeling closer after laughing together; CHL-0321 Preferring to accomplish something together
+- Levers: CHL-0137 Feeling more capable as successes accumulate; CHL-0376 Choosing company even without extra fun; CHL-0440 Preferring to have a choice even when it changes nothing
 - Works: none
 - Check: Does play let players feel capable, act on choices of their own and feel connected to someone else?
   - Pass: Asked what they liked, testers mention something they got good at, something they decided for themselves and a person or character they felt close to, though not all in equal measure.
@@ -1082,7 +1082,7 @@ The wait for a possible reward drives more behaviour than the reward itself; unp
 
 - Sources: [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [Why We Play Games: Four Keys to More Emotion Without Story](<https://killscreen.com/content/files/xeodesign_whyweplaygames.pdf>)
 - Evidence: account
-- Levers: CHL-0179 Approaching the signal for a coming reward; CHL-0180 Working to see a reward signal again; CHL-0181 Picking up the pace at a reward cue
+- Levers: CHL-0468 Persisting longer after patchy rewards; CHL-0469 Being drawn in because the payout is uncertain; CHL-0563 Looking forward to a treat that is on its way
 - Works: none
 - Check: Is there a stretch before a possible reward in which players look forward to it without being sure what they will get?
   - Pass: Players lean in, speculate or press on just before a chest, a draw or a drop resolves, and they still play for other reasons when nothing is due.
@@ -1106,7 +1106,7 @@ Extrinsic rewards that feel controlling can crowd out intrinsic interest; frame 
 
 - Sources: [The Motivational Pull of Video Games: A Self-Determination Theory Approach](<https://doi.org/10.1007/s11031-006-9051-8>); [Glued to Games: How Video Games Draw Us In and Hold Us Spellbound](<https://doi.org/10.5040/9798400658105>); [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>)
 - Evidence: study
-- Levers: none
+- Levers: CHL-0137 Feeling more capable as successes accumulate; CHL-0612 Enjoying learning something for its own sake
 - Works: none
 - Check: Where players already enjoy an activity, do the rewards attached to it tell them how well they did rather than pay them to do it?
   - Pass: Rewards on the enjoyable parts mark a particular feat, and players keep doing those parts after the rewards for them have run out.
@@ -1142,7 +1142,7 @@ Challenge, open-ended curiosity, a change in feeling and the company of others a
 
 - Sources: [Why We Play Games: Four Keys to More Emotion Without Story](<https://killscreen.com/content/files/xeodesign_whyweplaygames.pdf>); [How Games Move Us: Emotion by Design](<https://www.penguinrandomhouse.com/books/657456/how-games-move-us-by-katherine-isbister/>)
 - Evidence: account
-- Levers: CHL-0103 Wanting an answer just beyond reach; CHL-0306 Feeling closer after laughing together
+- Levers: none
 - Works: none
 - Check: Does the game give at least two distinct pleasures, such as challenge, curiosity, a change in feeling or company, that its core activity supports?
   - Pass: Testers name different reasons for enjoying the same session, and each reason traces back to the core activity rather than to a separate mode.
@@ -1154,7 +1154,7 @@ A game's goals and constraints only matter while players agree to pursue them by
 
 - Sources: [Rules of Play: Game Design Fundamentals](<https://www.penguinrandomhouse.com/books/655728/rules-of-play-by-katie-salen-and-eric-zimmerman/>); [Games: Agency as Art](<https://www.barnesandnoble.com/w/games-c-thi-nguyen/1134799936>)
 - Evidence: account
-- Levers: CHL-0352 Using one object as another in play; CHL-0353 Acting on an imaginary property; CHL-0355 Answering a partner within a shared fiction
+- Levers: CHL-0609 Enjoying a simple act made awkward on purpose
 - Works: none
 - Check: Do players willingly keep to the goals and rules, with the game acting to protect that agreement when someone breaks it?
   - Pass: Players pursue the goal within the rules without being policed. When cheating, a dispute or griefing occurs, there is a known way to settle it and play continues.
@@ -1166,7 +1166,7 @@ Give each session a satisfying closure while a clear, unresolved goal pulls play
 
 - Sources: [The Art of Game Design: A Book of Lenses](<https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059>); [Level Up! The Guide to Great Video Game Design](<https://www.wiley.com/en-us/Level+Up!+The+Guide+to+Great+Video+Game+Design%2C+3rd+Edition-p-9781394298761>)
 - Evidence: postmortems
-- Levers: CHL-0381 Sensing a break between episodes; CHL-0382 Feeling that the story is complete; CHL-0383 Having unfinished business intrude after play; CHL-0384 Putting a pending goal aside with a plan
+- Levers: CHL-0382 Feeling that the story is complete; CHL-0383 Having unfinished business intrude after play; CHL-0567 Going back to finish an interrupted task
 - Works: none
 - Check: Does a typical session reach a satisfying close while leaving one clear goal still unresolved?
   - Pass: Players stopping for the day can say what they finished and what they mean to do next, and they mention the next thing with interest rather than duty.
@@ -1178,7 +1178,7 @@ Keep something to do in the next minute, the next session and the whole game, ea
 
 - Sources: [Level Up! The Guide to Great Video Game Design](<https://www.wiley.com/en-us/Level+Up!+The+Guide+to+Great+Video+Game+Design%2C+3rd+Edition-p-9781394298761>); [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [The Art of Game Design: A Book of Lenses](<https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059>)
 - Evidence: postmortems
-- Levers: CHL-0196 Speeding up near a reward threshold; CHL-0200 Redirecting effort to a lagging goal; CHL-0384 Putting a pending goal aside with a plan
+- Levers: CHL-0196 Speeding up near a reward threshold; CHL-0603 Feeling satisfied at finishing one job
 - Works: none
 - Check: At any point, can the player name something to do in the next minute, this session and the whole game, with each one helping the next?
   - Pass: Interrupted at random, testers name an immediate task, a session aim and a distant aim, and explain how the first contributes to the others.
@@ -1190,7 +1190,7 @@ A goal motivates when the player can tell what counts as reaching it and how far
 
 - Sources: [What Makes Things Fun to Learn? Heuristics for Designing Instructional Computer Games](<https://doi.org/10.1145/800088.802839>); [GameFlow: A Model for Evaluating Player Enjoyment in Games](<https://doi.org/10.1145/1077246.1077253>); [Flow: The Psychology of Optimal Experience](<https://search.worldcat.org/title/20392741>)
 - Evidence: study
-- Levers: CHL-0191 Aiming to meet a task’s standard
+- Levers: CHL-0191 Aiming to meet a task’s standard; CHL-0196 Speeding up near a reward threshold
 - Works: none
 - Check: For each goal the game sets, can the player say exactly what will count as reaching it and how far off that is?
   - Pass: Before attempting a goal, testers describe the condition that ends it and estimate the distance left, and both match what the game then does.
@@ -1202,7 +1202,7 @@ Goals a player chooses carry more ownership than goals the game assigns; give to
 
 - Sources: [Glued to Games: How Video Games Draw Us In and Hold Us Spellbound](<https://doi.org/10.5040/9798400658105>); [Game Design Workshop: A Playcentric Approach to Creating Innovative Games](<https://www.routledge.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781032607009>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0440 Preferring to have a choice even when it changes nothing; CHL-0445 Liking something more because one picked it
 - Works: none
 - Check: Where the game leaves space for free play, can players form and pursue aims it never assigned, with a suggested first goal for those who want one?
   - Pass: Different players describe different projects that no quest or prompt gave them, and newcomers without an idea take up the suggested goal and get going.
@@ -1214,7 +1214,7 @@ Feeling free comes less from the number of goals than from choosing how to meet 
 
 - Sources: [Glued to Games: How Video Games Draw Us In and Hold Us Spellbound](<https://doi.org/10.5040/9798400658105>); [Change and Constant: Breaking Conventions with 'The Legend of Zelda: Breath of the Wild'](<https://www.youtube.com/watch?v=QyMsF31NdNc>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0440 Preferring to have a choice even when it changes nothing
 - Works: none
 - Check: Can the same objective be met by several approaches that all work well enough to be worth choosing?
   - Pass: Watching several players tackle one objective shows different methods succeeding, and players can explain why they preferred theirs.
@@ -1226,7 +1226,7 @@ Players adapt to a repeated reward until it barely registers; rotate kinds of re
 
 - Sources: [The Art of Game Design: A Book of Lenses](<https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059>); [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>)
 - Evidence: account
-- Levers: CHL-0107 Looking less as a sight becomes familiar
+- Levers: CHL-0107 Looking less as a sight becomes familiar; CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: Over a stretch of play, do successive rewards differ in kind, such as an ability, a story scene, a cosmetic or access to a place?
   - Pass: Listing the rewards from one session shows several kinds in turn, and players still stop to look at or use what they were given late in the session.
@@ -1238,7 +1238,7 @@ Feedback that tells players their skill is growing, such as personal bests and c
 
 - Sources: [The Motivational Pull of Video Games: A Self-Determination Theory Approach](<https://doi.org/10.1007/s11031-006-9051-8>); [Glued to Games: How Video Games Draw Us In and Hold Us Spellbound](<https://doi.org/10.5040/9798400658105>); [GameFlow: A Model for Evaluating Player Enjoyment in Games](<https://doi.org/10.1145/1077246.1077253>)
 - Evidence: account
-- Levers: CHL-0192 Trying to outperform one’s earlier self
+- Levers: CHL-0137 Feeling more capable as successes accumulate; CHL-0192 Trying to outperform one’s earlier self
 - Works: none
 - Check: Does the game show players evidence that their own skill has grown, compared with how they played before?
   - Pass: Players point to a personal best, a faster run or a cleaner attempt and say they have improved, using something the game showed them.
@@ -1262,7 +1262,7 @@ An activity stops teaching once mastered; at that point let the player automate 
 
 - Sources: [The Chemistry of Game Design](<https://lostgarden.com/2021/03/13/the-chemistry-of-game-design-2/>); [A Theory of Fun for Game Design](<https://www.theoryoffun.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0122 Freeing attention as a sequence becomes routine; CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: Once players have mastered a repeated chore, does the game let them automate or skip it?
   - Pass: Players do the chore by hand until they know it, then gain a way to hand it over, and spend the freed time on decisions they have not faced before.
@@ -1286,7 +1286,7 @@ A reward offered as a choice among options asks for a decision about the next st
 
 - Sources: [Hand-Crafted Variance: Designing Hades' Underworld](<https://www.youtube.com/watch?v=qv_vUa7bxks>); [Interesting Decisions](<https://gdcvault.com/play/1015756/Interesting>); [Slay the Spire: Metrics Driven Design and Balance](<https://www.youtube.com/watch?v=7rqfbvnO_H0>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0440 Preferring to have a choice even when it changes nothing
 - Works: none
 - Check: When a reward is given, do players get to pick from a few options that would each change how they play next?
   - Pass: Players pause to compare the options and refer to their plans, and different players, or the same player on another run, take different ones.
@@ -1298,7 +1298,7 @@ A reward that follows its action closely is credited to that action and reinforc
 
 - Sources: [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [GameFlow: A Model for Evaluating Player Enjoyment in Games](<https://doi.org/10.1145/1077246.1077253>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0473 Repeating a move that happened to come before a win
 - Works: none
 - Check: Does each reward, or a mark of partial progress for a long goal, arrive straight after the action that earned it?
   - Pass: Asked at the moment of a reward what it was for, testers name the act they have just performed.
@@ -1310,7 +1310,7 @@ Players driven by achievement want others to see it; give accomplishments a form
 
 - Sources: [Motivations for Play in Online Games](<https://doi.org/10.1089/cpb.2006.9.772>); [Quantic Foundry: The Science of Gamer Motivation](<https://quanticfoundry.com/>)
 - Evidence: account
-- Levers: CHL-0339 Wanting others to hear about an accomplishment
+- Levers: CHL-0338 Anticipating pride in a valued achievement; CHL-0339 Wanting others to hear about an accomplishment
 - Works: none
 - Check: Can players put an accomplishment in front of other people in a form that those people can see or compare?
   - Pass: Players show friends a record, a trophy, a replay or a finished creation from the game, and most find a comparison in which they are not hopelessly behind.
@@ -1322,7 +1322,7 @@ Players will follow the most efficient path even when it is dull, so arrange the
 
 - Sources: [Designer Notes](<https://www.designer-notes.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: Is the most efficient way to make progress also one that players enjoy?
   - Pass: Players trying to advance as fast as they can settle on the play the designers hoped for and say they like it, while other styles still get there more slowly.
@@ -1334,7 +1334,7 @@ The same rule feels generous or punishing depending on whether it is framed as a
 
 - Sources: [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [Designer Notes](<https://www.designer-notes.com/>); [Making Magic](<https://magic.wizards.com/en/news/making-magic>)
 - Evidence: postmortems
-- Levers: none
+- Levers: CHL-0448 Weighing a loss more heavily than an equal gain; CHL-0449 Gambling to dodge a certain loss
 - Works: none
 - Check: Where the game limits players, is the limit presented as something extra they gain rather than something taken from them?
   - Pass: Players describe the rule as a bonus they can collect, and they plan around receiving it.
@@ -1346,7 +1346,7 @@ A fantasy that matches what the player is doing makes the goal matter; one paste
 
 - Sources: [What Makes Things Fun to Learn? Heuristics for Designing Instructional Computer Games](<https://doi.org/10.1145/800088.802839>)
 - Evidence: study
-- Levers: CHL-0354 Acting in an assumed role; CHL-0348 Taking up a character’s aim
+- Levers: CHL-0354 Acting in an assumed role
 - Works: none
 - Check: Does the game's fantasy match what the player spends time doing, so that the theme explains the actions?
   - Pass: Testers describe their actions in the terms of the fantasy without prompting, and they can guess how something works from what it represents.
@@ -1358,7 +1358,7 @@ Pressure, deadlines and commands that feel controlling reduce interest in an act
 
 - Sources: [Glued to Games: How Video Games Draw Us In and Hold Us Spellbound](<https://doi.org/10.5040/9798400658105>); [The Motivational Pull of Video Games: A Self-Determination Theory Approach](<https://doi.org/10.1007/s11031-006-9051-8>); [Change and Constant: Breaking Conventions with 'The Legend of Zelda: Breath of the Wild'](<https://www.youtube.com/watch?v=QyMsF31NdNc>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0439 Wanting an option more once it is forbidden; CHL-0617 Losing patience with someone who keeps hurrying one along
 - Works: none
 - Check: Where pressure is not the point of the game, are goals offered as invitations that players may decline or postpone?
   - Pass: Players know where the suggested goal is, some leave it for later, and the game neither nags nor penalises them for doing so.
@@ -1370,7 +1370,7 @@ A companion who depends on the player gives each action a stake beyond the score
 
 - Sources: [How Games Move Us: Emotion by Design](<https://www.penguinrandomhouse.com/books/657456/how-games-move-us-by-katherine-isbister/>); [Glued to Games: How Video Games Draw Us In and Hold Us Spellbound](<https://doi.org/10.5040/9798400658105>)
 - Evidence: account
-- Levers: CHL-0359 Wanting to ease a character’s suffering
+- Levers: CHL-0359 Wanting to ease a character’s suffering; CHL-0539 Growing attached to a creature that needs looking after
 - Works: none
 - Check: Where the game has a companion, does that companion depend on the player in a way that gives the player's actions a stake beyond the score?
   - Pass: Players take risks or change plans for the companion's sake, and they speak of what might happen to the companion rather than of points lost.
@@ -1382,7 +1382,7 @@ A player who can stop whenever life intrudes is more willing to start a session;
 
 - Sources: [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0448 Weighing a loss more heavily than an equal gain
 - Works: none
 - Check: Can a player quit at any moment and come back to exactly the state they left?
   - Pass: Quitting in the middle of a fight, a puzzle or a conversation and returning later puts the player back at that same point, without giving a free retry.
@@ -1394,7 +1394,7 @@ Give a returning player something waiting rather than something lost; decay, los
 
 - Sources: [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0448 Weighing a loss more heavily than an equal gain
 - Works: none
 - Check: Does a player who has been away come back to something waiting for them, with nothing of value lost because of the absence?
   - Pass: Loading a save after a long gap shows something new or a small gift, with everything the player had earned still theirs.
@@ -1406,7 +1406,7 @@ Customising an avatar, a home or a creation is a motivation in its own right for
 
 - Sources: [Motivations for Play in Online Games](<https://doi.org/10.1089/cpb.2006.9.772>); [How Games Move Us: Emotion by Design](<https://www.penguinrandomhouse.com/books/657456/how-games-move-us-by-katherine-isbister/>)
 - Evidence: study
-- Levers: none
+- Levers: CHL-0452 Treasuring a thing one put together oneself; CHL-0568 Feeling that a customised avatar is one's own self; CHL-0570 Feeling enlivened by making something new
 - Works: none
 - Check: Can players shape an avatar, a home or a creation into something recognisably theirs that then shows up in play?
   - Pass: Two players' versions look clearly different, each can explain the choices behind theirs, and they return to tend it or show it when no task requires that.
@@ -1418,7 +1418,7 @@ A random reward excites because it might come at any time, but a long losing str
 
 - Sources: [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [Uncertainty in Games](<https://www.penguinrandomhouse.com/books/656768/uncertainty-in-games-by-greg-costikyan/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0465 Feeling that the other result is due; CHL-0469 Being drawn in because the payout is uncertain
 - Works: none
 - Check: Where a reward depends on chance, is it guaranteed after enough misses while still being uncertain before then?
   - Pass: The rules or the code set a limit on the number of misses, and play data show that no player goes past it while most receive the reward at varying points before it.
@@ -1430,7 +1430,7 @@ Outcomes matter when something the player cares about can be won or lost; stakes
 
 - Sources: [Making it Matter: Lessons from Real Sports](<https://www.youtube.com/watch?v=5uUPPtBJqR0>); [The Art of Failure: An Essay on the Pain of Playing Video Games](<https://www.penguinrandomhouse.com/books/656618/the-art-of-failure-by-jesper-juul/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0228 Feeling torn between hope and dread; CHL-0448 Weighing a loss more heavily than an equal gain
 - Works: none
 - Check: Can players win or lose something they care about, at a level of risk they have accepted?
   - Pass: Players hesitate, prepare or weigh whether to go on because of what they could lose, and after a loss they are sorry but willing to play again.
@@ -1442,7 +1442,7 @@ Capturing, racing, escaping, aligning, building and outwitting pull players in d
 
 - Sources: [Game Design Workshop: A Playcentric Approach to Creating Innovative Games](<https://www.routledge.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781032607009>)
 - Evidence: account
-- Levers: CHL-0191 Aiming to meet a task’s standard
+- Levers: none
 - Works: none
 - Check: Does the kind of objective, such as capturing, racing, escaping, aligning, building or outwitting, produce the tension the game is meant to have?
   - Pass: The team can say why this kind of objective was chosen over another, and testers describe the intended tension when asked what was on their minds.
@@ -1478,7 +1478,7 @@ Rewards and progression amplify an activity players already enjoy; they cannot k
 
 - Sources: [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [The Chemistry of Game Design](<https://lostgarden.com/2021/03/13/the-chemistry-of-game-design-2/>); [How to Prototype a Game in Under 7 Days](<https://www.gamedeveloper.com/game-platforms/how-to-prototype-a-game-in-under-7-days>)
 - Evidence: postmortems
-- Levers: none
+- Levers: CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: With rewards and progression switched off, do players still enjoy the core action, unless the reward loop is itself the core action?
   - Pass: The team tests a build without unlocks, points or currency, and testers go on playing it or ask for another turn.
@@ -1490,7 +1490,7 @@ A goal with a reason, a consequence for someone or something the player cares ab
 
 - Sources: [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [The Art of Game Design: A Book of Lenses](<https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059>)
 - Evidence: account
-- Levers: CHL-0348 Taking up a character’s aim
+- Levers: CHL-0348 Taking up a character’s aim; CHL-0359 Wanting to ease a character’s suffering
 - Works: none
 - Check: Does each main goal come with a reason that players care about and that the play itself bears out?
   - Pass: Asked why they are doing a task, testers name who or what will be affected by it, and events in the game agree with them.
@@ -1502,7 +1502,7 @@ More visits do not show that a reward for returning helps. Give it to some playe
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: study
-- Levers: none
+- Levers: CHL-0477 Being let down by a reward smaller than the last
 - Works: none
 - Check: Does the team know, from comparable groups with and without it, what its reward for returning does to visits and to time played?
   - Pass: A record shows two random groups over the same weeks, with visits and time played for each, and the decision to keep, change or withdraw the reward follows from it.
@@ -1516,7 +1516,7 @@ In a teaching game, the skill being taught should be the action that wins, not a
 
 - Sources: [Motivating Children to Learn Effectively: Exploring the Value of Intrinsic Integration in Educational Games](<https://doi.org/10.1080/10508406.2010.508029>); [What Video Games Have to Teach Us About Learning and Literacy](<https://us.macmillan.com/books/9781403984531/whatvideogameshavetoteachusaboutlearningandliteracy>); [Foundations of Game-Based Learning](<https://doi.org/10.1080/00461520.2015.1122533>); [Educational Game and Intelligent Tutoring System: A Classroom Study and Comparative Design Analysis](<https://doi.org/10.1145/3057889>)
 - Evidence: study
-- Levers: CHL-0124 Remembering more after a recall attempt; CHL-0127 Applying a tested principle in a new setting
+- Levers: none
 - Works: none
 - Check: In a teaching game, is using the skill being taught the very action that wins?
   - Pass: Listing what a player does to win shows the taught skill at work in the main moves, and a player who improves at the skill wins more.
@@ -1576,7 +1576,7 @@ Have the player commit to what will happen before the system runs; a prediction 
 
 - Sources: [What Video Games Have to Teach Us About Learning and Literacy](<https://us.macmillan.com/books/9781403984531/whatvideogameshavetoteachusaboutlearningandliteracy>); [What Makes Things Fun to Learn? Heuristics for Designing Instructional Computer Games](<https://doi.org/10.1145/800088.802839>)
 - Evidence: account
-- Levers: CHL-0110 Inventing a test to discover a cause; CHL-0113 Revising a forecast after an unusually large miss
+- Levers: CHL-0113 Revising a forecast after an unusually large miss
 - Works: none
 - Check: At key moments, does the player commit to what they expect to happen before the system runs and shows the result?
   - Pass: Players set out or state an expectation first, and when the result differs they go back to the part they had wrong and ask why.
@@ -1624,7 +1624,7 @@ Asking players to make levels or mods for others makes them work through the sub
 
 - Sources: [What Video Games Have to Teach Us About Learning and Literacy](<https://us.macmillan.com/books/9781403984531/whatvideogameshavetoteachusaboutlearningandliteracy>); [Video Games and Learning: Teaching and Participatory Culture in the Digital Age](<https://www.tcpress.com/video-games-and-learning-9780807751985>)
 - Evidence: account
-- Levers: CHL-0133 Learning more when expecting to teach live
+- Levers: none
 - Works: none
 - Check: Can learners make a level or mod for other players that depends on getting the subject's rules right?
   - Pass: Learners test and correct what they built when another player cannot finish it, and they explain the rule that they had to work out.
@@ -1636,7 +1636,7 @@ Early in play, present the subject's most basic elements far more often than the
 
 - Sources: [What Video Games Have to Teach Us About Learning and Literacy](<https://us.macmillan.com/books/9781403984531/whatvideogameshavetoteachusaboutlearningandliteracy>)
 - Evidence: account
-- Levers: CHL-0121 Joining practiced moves into a unit
+- Levers: none
 - Works: none
 - Check: In a teaching game, do the subject's most basic elements appear far more often early on than they would in the full subject?
   - Pass: Counting what appears in the early levels shows the basic elements dominating, rarer cases following once players handle the basics, and the repetition thinning out as they do.
@@ -1660,7 +1660,7 @@ Introduce a term once the player has handled what it names, so the word attaches
 
 - Sources: [What Video Games Have to Teach Us About Learning and Literacy](<https://us.macmillan.com/books/9781403984531/whatvideogameshavetoteachusaboutlearningandliteracy>)
 - Evidence: account
-- Levers: CHL-0117 Pleasure when an explanation clicks
+- Levers: none
 - Works: none
 - Check: Is each new term introduced soon after the player has handled the thing it names?
   - Pass: When a term first appears, testers can point to something they have already done or seen that it refers to, and they start using the word themselves.
@@ -1672,7 +1672,7 @@ Give the player the role, tools and problems of someone working in the subject, 
 
 - Sources: [What Video Games Have to Teach Us About Learning and Literacy](<https://us.macmillan.com/books/9781403984531/whatvideogameshavetoteachusaboutlearningandliteracy>); [Video Games and Learning: Teaching and Participatory Culture in the Digital Age](<https://www.tcpress.com/video-games-and-learning-9780807751985>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0354 Acting in an assumed role
 - Works: none
 - Check: In a teaching game, does the player take the role, tools and problems of someone who works in the subject?
   - Pass: Someone from the field recognises the problems and tools as fair to the work, and players explain their decisions with the kind of reasons a practitioner would give.
@@ -1744,7 +1744,7 @@ Set two situations side by side that are alike except in one feature and turn ou
 
 - Sources: [Designing to Reveal the Nature of the Universe](<https://www.youtube.com/watch?v=OGSeLSmOALU>)
 - Evidence: account
-- Levers: CHL-0139 Spotting a lone contrasting feature
+- Levers: none
 - Works: none
 - Check: When teaching a rule, does the game set side by side two cases that differ only in the feature carrying that rule and turn out differently?
   - Pass: Testers look back and forth between the two cases, point to the one difference and state the rule that it carries.
@@ -1756,7 +1756,7 @@ Give a concept a visible form the player can manipulate, so they can try it by h
 
 - Sources: [Designing to Reveal the Nature of the Universe](<https://www.youtube.com/watch?v=OGSeLSmOALU>)
 - Evidence: account
-- Levers: CHL-0110 Inventing a test to discover a cause
+- Levers: none
 - Works: none
 - Check: Where the subject includes an abstract idea, can players handle a visible form of it before being asked to reason about it in symbols?
   - Pass: Players push, turn or rearrange the form to see what it does, and later refer back to what they did with it when the formal idea comes up.
@@ -1768,7 +1768,7 @@ A teaching game first has to teach its own controls and rules; keep that cost sm
 
 - Sources: [Video Games and Learning: Teaching and Participatory Culture in the Digital Age](<https://www.tcpress.com/video-games-and-learning-9780807751985>); [Digital Games, Design, and Learning: A Systematic Review and Meta-Analysis](<https://doi.org/10.3102/0034654315582065>)
 - Evidence: account
-- Levers: CHL-0122 Freeing attention as a sequence becomes routine
+- Levers: none
 - Works: none
 - Check: In a teaching game, is the time spent learning its controls and rules small beside the time spent on the subject, or are enough sessions planned to repay it?
   - Pass: Timing a new player shows when their attention moves from operating the game to the subject, and the planned sessions leave most of the time after that point.
@@ -1780,7 +1780,7 @@ Real names, places and ideas inside a game send curious players to look them up,
 
 - Sources: [Extra Credits](<https://www.youtube.com/@ExtraCredits>)
 - Evidence: account
-- Levers: CHL-0104 Curiosity about an important unknown
+- Levers: CHL-0104 Curiosity about an important unknown; CHL-0612 Enjoying learning something for its own sake
 - Works: none
 - Check: Does a teaching game use the subject's real names, places and ideas, and point to where players can read more about them?
   - Pass: A curious player can take a name from the game, look it up outside and find the real thing, and some testers do so or say that they mean to.
@@ -1818,7 +1818,7 @@ A turn earns its place when it poses a choice whose best answer is unclear, depe
 
 - Sources: [Interesting Decisions](<https://gdcvault.com/play/1015756/Interesting>); [Characteristics of Games](<https://penguinrandomhouse.com/books/655769/characteristics-of-games-by-george-skaff-elias-richard-garfield-and-k-robert-gutschera-foreword-by-eric-zimmerman-and-peter-whitley>); [Clockwork Game Design](<https://www.routledge.com/Clockwork-Game-Design/Burgun/p/book/9781032771571>)
 - Evidence: postmortems
-- Levers: CHL-0187 Feeling the strain of passing up another activity
+- Levers: CHL-0434 Feeling torn between two equally good options
 - Works: none
 - Check: Does each turn pose a choice whose best answer is unclear, depends on the current situation and changes what happens next?
   - Pass: Asked to think aloud, players weigh at least two options by pointing to the present position, and the same player chooses differently when the position differs.
@@ -1842,7 +1842,7 @@ Repeatable loops build skill and can run indefinitely, while arcs are consumed o
 
 - Sources: [Loops and Arcs](<https://lostgarden.com/2012/04/30/loops-and-arcs/>); [Advanced Game Design: A Systems Approach](<https://www.informit.com/store/advanced-game-design-a-systems-approach-9780134667607>); [Game Mechanics: Advanced Game Design](<https://www.informit.com/store/game-mechanics-advanced-game-design-9780321820273>)
 - Evidence: postmortems
-- Levers: CHL-0108 Staying with a partly predictable sequence; CHL-0381 Sensing a break between episodes
+- Levers: none
 - Works: none
 - Check: Is there a repeatable loop that keeps building skill, paired with one-time content that changes the context in which the loop is played?
   - Pass: Listing what repeats and what is used up gives entries in both columns. Returning players play the loop better than before and mention something new that made this round matter.
@@ -1854,7 +1854,7 @@ When elements follow a few general rules that interact, players invent solutions
 
 - Sources: [Change and Constant: Breaking Conventions with 'The Legend of Zelda: Breath of the Wild'](<https://www.youtube.com/watch?v=QyMsF31NdNc>); [Advanced Game Design: A Systems Approach](<https://www.informit.com/store/advanced-game-design-a-systems-approach-9780134667607>)
 - Evidence: postmortems
-- Levers: CHL-0110 Inventing a test to discover a cause; CHL-0357 Respecting an invented cause when imagining consequences
+- Levers: none
 - Works: none
 - Check: Do the game's elements follow general rules that act on one another everywhere, so that players can reach solutions nobody scripted?
   - Pass: Testers solve a problem in a way the team did not plan, by reasoning that something which worked on one object should work on another, and it does.
@@ -1866,7 +1866,7 @@ Randomness before a decision gives players something to respond to, while random
 
 - Sources: [Uncertainty in Games](<https://www.penguinrandomhouse.com/books/656768/uncertainty-in-games-by-greg-costikyan/>); [Building Blocks of Tabletop Game Design: An Encyclopedia of Mechanisms](<https://www.routledge.com/Building-Blocks-of-Tabletop-Game-Design-An-Encyclopedia-of-Mechanisms/Engelstein-Shalev/p/book/9781032985107>); [Characteristics of Games](<https://penguinrandomhouse.com/books/655769/characteristics-of-games-by-george-skaff-elias-richard-garfield-and-k-robert-gutschera-foreword-by-eric-zimmerman-and-peter-whitley>)
 - Evidence: postmortems
-- Levers: CHL-0228 Feeling torn between hope and dread; CHL-0231 Feeling tension stretch while the answer is delayed
+- Levers: none
 - Works: none
 - Check: For each random element, can the team say whether it falls before or after the player's decision, and why that kind and amount suit the game?
   - Pass: A list of the random elements marks each as something to respond to or something that settles a result, with a reason, and players' accounts of their wins and losses fit those reasons.
@@ -1878,7 +1878,7 @@ Feedback that slows the leader keeps games tense to the end, but strong catch-up
 
 - Sources: [Characteristics of Games](<https://penguinrandomhouse.com/books/655769/characteristics-of-games-by-george-skaff-elias-richard-garfield-and-k-robert-gutschera-foreword-by-eric-zimmerman-and-peter-whitley>); [Building Blocks of Tabletop Game Design: An Encyclopedia of Mechanisms](<https://www.routledge.com/Building-Blocks-of-Tabletop-Game-Design-An-Encyclopedia-of-Mechanisms/Engelstein-Shalev/p/book/9781032985107>); [Machinations](<https://machinations.io/>); [Engineering Emergence: Applied Theory for Game Design](<https://eprints.illc.uva.nl/id/eprint/2118/>)
 - Evidence: postmortems
-- Levers: CHL-0199 Easing off after getting ahead; CHL-0259 Paying to reduce another person’s lead; CHL-0331 Competing more intensely near first place
+- Levers: CHL-0199 Easing off after getting ahead; CHL-0228 Feeling torn between hope and dread
 - Works: none
 - Check: Where players compete, does help for those behind keep the finish tense while a lead earned by good play is still worth having?
   - Pass: Trailing players still try to win late in the match, and play records show that those who were ahead earlier win more often than those who were behind.
@@ -1890,7 +1890,7 @@ Represent resources as sources, sinks and converters with feedback loops; positi
 
 - Sources: [Machinations](<https://machinations.io/>); [Engineering Emergence: Applied Theory for Game Design](<https://eprints.illc.uva.nl/id/eprint/2118/>); [Game Mechanics: Advanced Game Design](<https://www.informit.com/store/game-mechanics-advanced-game-design-9780321820273>); [Advanced Game Design: A Systems Approach](<https://www.informit.com/store/advanced-game-design-a-systems-approach-9780134667607>)
 - Evidence: postmortems
-- Levers: CHL-0199 Easing off after getting ahead
+- Levers: none
 - Works: none
 - Check: Has every resource been mapped from where it enters to where it is converted or leaves, with each feedback loop marked as snowballing or stabilising?
   - Pass: The team can show a diagram of the flows, point to the loops that speed up or slow down a leader, and say which of them play has confirmed.
@@ -1914,7 +1914,7 @@ Tie the most valuable gains to the most dangerous choices so players weigh greed
 
 - Sources: [Masahiro Sakurai on Creating Games](<https://www.youtube.com/@sora_sakurai_en>); [Characteristics of Games](<https://penguinrandomhouse.com/books/655769/characteristics-of-games-by-george-skaff-elias-richard-garfield-and-k-robert-gutschera-foreword-by-eric-zimmerman-and-peter-whitley>); [Level Up! The Guide to Great Video Game Design](<https://www.wiley.com/en-us/Level+Up!+The+Guide+to+Great+Video+Game+Design%2C+3rd+Edition-p-9781394298761>)
 - Evidence: postmortems
-- Levers: CHL-0182 Favoring the action that earns the anticipated prize; CHL-0216 Choosing when to break away from an approaching threat
+- Levers: CHL-0448 Weighing a loss more heavily than an equal gain
 - Works: none
 - Check: Do the most valuable gains lie behind the most dangerous choices, so that players must weigh greed against safety?
   - Pass: Testers pause at the dangerous prize and compare it with their present state, and some take it while others, or the same players at another time, walk away.
@@ -1926,7 +1926,7 @@ Speedrunning and challenge communities show how deep a ruleset is; consistent ph
 
 - Sources: [Speedrun.com](<https://www.speedrun.com/>); [TASVideos](<https://tasvideos.org/>); [GDQ VODs](<https://gdqvods.com/>)
 - Evidence: postmortems
-- Levers: CHL-0192 Trying to outperform one’s earlier self; CHL-0339 Wanting others to hear about an accomplishment; CHL-0121 Joining practiced moves into a unit
+- Levers: CHL-0192 Trying to outperform one’s earlier self; CHL-0599 Tinkering with a plan to make it work better
 - Works: none
 - Check: Can practised players keep improving on their best runs with techniques the team never planned, which work the same way every time?
   - Pass: Repeating the same inputs in the same conditions gives the same result, and practised players show one another routes or tricks that the team had not seen.
@@ -1950,7 +1950,7 @@ The more luck decides outcomes, the more often weaker players win, which keeps m
 
 - Sources: [Characteristics of Games](<https://penguinrandomhouse.com/books/655769/characteristics-of-games-by-george-skaff-elias-richard-garfield-and-k-robert-gutschera-foreword-by-eric-zimmerman-and-peter-whitley>); [Uncertainty in Games](<https://www.penguinrandomhouse.com/books/656768/uncertainty-in-games-by-greg-costikyan/>)
 - Evidence: postmortems
-- Levers: CHL-0138 Expecting to succeed on the next attempt; CHL-0192 Trying to outperform one’s earlier self
+- Levers: none
 - Works: none
 - Check: Where players of different ability compete, does the mix of luck and skill let weaker players win as often as the intended audience needs?
   - Pass: The team has said how often a newcomer should beat a regular, and results from matches between unequal players come out close to that intention.
@@ -1974,7 +1974,7 @@ Hold back a choice that shapes the whole game until the player has met the situa
 
 - Sources: [Designer Notes](<https://www.designer-notes.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0441 Kicking oneself after skipping the better option; CHL-0442 Choosing so as not to regret it later
 - Works: none
 - Check: Is a choice that shapes the whole game asked for only after players have met the situations it will affect?
   - Pass: New players explain their lasting choice by referring to something that has already happened to them in play, and few later say they would choose otherwise.
@@ -1986,7 +1986,7 @@ A short supply of workers, points or slots turns a list of benefits into a decis
 
 - Sources: [Lostgarden](<https://lostgarden.com/>); [Game Mechanics: Advanced Game Design](<https://www.informit.com/store/game-mechanics-advanced-game-design-9780321820273>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0434 Feeling torn between two equally good options
 - Works: none
 - Check: When players assign their workers, points or slots, are there more worthwhile uses than they can afford?
   - Pass: Players can name something good that they had to leave out, and different players leave out different things.
@@ -1998,7 +1998,7 @@ Each extra option adds time, doubt and regret as well as freedom; offer only as 
 
 - Sources: [Designer Notes](<https://www.designer-notes.com/>); [Building Tight Game Systems of Cause and Effect](<https://lostgarden.com/2012/07/01/building-tight-game-systems-of-cause-and-effect/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0435 Putting off a pick when there are too many options; CHL-0441 Kicking oneself after skipping the better option
 - Works: none
 - Check: Are there few enough options open at any one moment for a player to compare them all?
   - Pass: Asked what they could do now, players name most of the available options and give a reason for rejecting the ones they did not take.
@@ -2010,7 +2010,7 @@ Offer a changing part of the player's own tools, so that a plan has to be built 
 
 - Sources: [Designer Notes](<https://www.designer-notes.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: Where a game is meant to be replayed, does a changing part of the player's own tools force a fresh plan each time?
   - Pass: Across several games by one player, the final builds differ, and the player can point to the item or offer that sent each plan in its direction.
@@ -2022,7 +2022,7 @@ A decision that is interesting once may not be the tenth time; weigh what it add
 
 - Sources: [Designer Notes](<https://www.designer-notes.com/>); [Interesting Decisions](<https://gdcvault.com/play/1015756/Interesting>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: Is each repeated decision still worth the minutes it takes by the tenth time players meet it?
   - Pass: Timing a full session shows the longest pauses at decisions players discuss or change their minds about, while trivial ones are settled by the game itself.
@@ -2034,7 +2034,7 @@ Two absorbing systems in one game compete for attention; make one the centre and
 
 - Sources: [Designer Notes](<https://www.designer-notes.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0187 Feeling the strain of passing up another activity
 - Works: none
 - Check: Where a game has two absorbing systems, is one clearly the centre, with the other kept short or in its service?
   - Pass: Players and the team name the same system as the main one, and players returning from the other remember what they were doing and bring back something it needs.
@@ -2178,7 +2178,7 @@ Shortage makes players search and hoard, and plenty lets them relax and experime
 
 - Sources: [Lostgarden](<https://lostgarden.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0454 Saving a scarce item and never using it
 - Works: none
 - Check: Do supplies swing between shortage and plenty over the course of play, with something that draws them down and time to recover afterwards?
   - Pass: A plot of what players hold shows falls and recoveries rather than one steady line, and players hoard in the lean stretches and try things out in the rich ones.
@@ -2202,7 +2202,7 @@ Players save an item that is gone for good for an emergency that never comes; a 
 
 - Sources: [The Bottom Feeder](<https://bottomfeeder.substack.com/>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0454 Saving a scarce item and never using it
 - Works: none
 - Check: Do limited tools that players are meant to use refill at intervals instead of being gone for good?
   - Pass: Players spend the tool during ordinary difficulties, and their remarks are about whether to use it now or later in this stretch.
@@ -2214,7 +2214,7 @@ Allow the same resource to buy growth or strength now, so players must judge how
 
 - Sources: [Engineering Emergence: Applied Theory for Game Design](<https://eprints.illc.uva.nl/id/eprint/2118/>); [Interesting Decisions](<https://gdcvault.com/play/1015756/Interesting>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0446 Taking a little now over more later
 - Works: none
 - Check: Can the same resource buy either later growth or strength now, with enough pressure that both are sometimes right?
   - Pass: Players split early spending in different ways, and some lose through expanding too greedily while others lose through arming too soon.
@@ -2226,7 +2226,7 @@ When the winner is plain long before the finish, the turns left are empty for ev
 
 - Sources: [Designer Notes](<https://www.designer-notes.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0228 Feeling torn between hope and dread; CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: Where there is a winner, does the game end while the result is still open or very soon after it becomes plain?
   - Pass: Asked at intervals who will win, players still disagree close to the finish, and the ending arrives through a race or limit they saw drawing near.
@@ -2238,7 +2238,7 @@ People misjudge probability, so give the exact chance before they take it; they 
 
 - Sources: [Designer Notes](<https://www.designer-notes.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0475 Avoiding a bet with unknown odds
 - Works: none
 - Check: When a choice rests on chance, are players given the exact odds before they commit to it?
   - Pass: The chance is on screen or printed at the moment of choosing, and players quote it when they explain why they took the risk or held back.
@@ -2250,7 +2250,7 @@ Drawing outcomes without putting them back keeps the order uncertain while fixin
 
 - Sources: [Keith Burgun](<https://keithburgun.net/>); [Designer Notes](<https://www.designer-notes.com/>); [Lostgarden](<https://lostgarden.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0465 Feeling that the other result is due
 - Works: none
 - Check: Where runs of bad luck spoil play, are outcomes drawn without replacement so that each comes up a known number of times?
   - Pass: Logging the results over a full set shows every outcome appearing as often as it should, while players still cannot say which one comes next.
@@ -2298,7 +2298,7 @@ Design pieces whose effects interact, and let players discover the pairings; a t
 
 - Sources: [Twenty Years, Twenty Lessons](<https://gdcvault.com/play/1022941/Twenty-Years-Twenty>); [Gameplay Design Patterns wiki (with Patterns in Game Design)](<https://gameplaydesignpatterns.org/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0117 Pleasure when an explanation clicks
 - Works: none
 - Check: Are there pieces whose effects work together in ways the game leaves players to find for themselves?
   - Pass: Testers put two pieces together, are pleased to see what happens, and tell others about it as a trick of their own, though nothing in the game had suggested it.
@@ -2322,7 +2322,7 @@ Players judge fairness by what they can see; help a computer opponent through sm
 
 - Sources: [Designer Notes](<https://www.designer-notes.com/>)
 - Evidence: account
-- Levers: CHL-0242 Reading hostile intent into ambiguous harm
+- Levers: none
 - Works: none
 - Check: Where the computer opponent gets help, does it come through small, steady or openly stated advantages and never as a sudden event the player could not have?
   - Pass: Players who lose to the computer can describe the help it receives, treat it as part of the setting they chose, and look to their own play for the reason.
@@ -2358,7 +2358,7 @@ Give two or three goals that pull against each other in the same turn, so player
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [Into the Breach Design Postmortem](<https://www.youtube.com/watch?v=s_I07Iq_2XM>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0434 Feeling torn between two equally good options
 - Works: none
 - Check: Do players regularly face two or three goals in the same turn that cannot all be met?
   - Pass: Players say which goal they are giving up this turn and why, and the goal they sacrifice changes as the situation does.
@@ -2394,7 +2394,7 @@ When players lean on a loophole, ask whether it crowds out other ways to play or
 
 - Sources: [Designer Notes](<https://www.designer-notes.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: When players lean on a loophole, does the team decide its fate by whether it crowds out other play or becomes a chore?
   - Pass: For each known loophole there is a note of who uses it and what they stopped doing because of it, and the harmless tricks have been left in.
@@ -2418,7 +2418,7 @@ Hide something that matters but let each move give a clue to it, so players can 
 
 - Sources: [Gameplay Design Patterns wiki (with Patterns in Game Design)](<https://gameplaydesignpatterns.org/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0578 Feeling pleased that a trick was believed
 - Works: none
 - Check: Where players compete with hidden information, does each move give others a clue to it that may also be a deception?
   - Pass: Players say what they think a rival holds and cite the move that made them think so, and now and then somebody is fooled on purpose.
@@ -2442,7 +2442,7 @@ When two unequal sides drift apart, first look for something to give the side th
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0448 Weighing a loss more heavily than an equal gain; CHL-0571 Feeling powerful
 - Works: none
 - Check: When two unequal sides drift apart, does the team first look for something to give the one that is behind?
   - Pass: The record of balance changes shows additions for the weaker side being tried before cuts to the stronger, and players of both sides describe their own as powerful.
@@ -2504,7 +2504,7 @@ Low latency and a clear, consistent response to every input are the floor of con
 
 - Sources: [Game Feel: A Game Designer's Guide to Virtual Sensation](<https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282>); [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>)
 - Evidence: postmortems
-- Levers: CHL-0183 Feeling more in control when selecting a move is easy; CHL-0184 Claiming a movement that matches its predicted effect; CHL-0186 Perceiving a voluntary act and its outcome closer in time
+- Levers: CHL-0184 Claiming a movement that matches its predicted effect; CHL-0485 Enjoying a crisp, lively response to one's own action
 - Works: none
 - Check: Does every input the game accepts produce a prompt, visible or audible response that is the same each time it is given in the same situation?
   - Pass: Going through the inputs one by one in an empty room, a reviewer sees each answered straight away, and a new player can soon predict what each will do.
@@ -2516,7 +2516,7 @@ Sound, screen motion, particles and animation make an action feel powerful; scal
 
 - Sources: [Juice it or lose it](<https://www.youtube.com/watch?v=Fy0aCDmgnxg>); [The art of screenshake](<https://www.youtube.com/watch?v=AJdEqssNZ-U>); [Game Feel: A Game Designer's Guide to Virtual Sensation](<https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282>)
 - Evidence: postmortems
-- Levers: CHL-0018 Precise alignment to a sharp attack; CHL-0068 Distinguishing a sudden strike from a gradual swell; CHL-0072 Inferring stiffness from how quickly an impact dies away; CHL-0181 Picking up the pace at a reward cue
+- Levers: CHL-0485 Enjoying a crisp, lively response to one's own action
 - Works: none
 - Check: Do important actions get several kinds of feedback at once, with more layers for weighty events than for trivial ones?
   - Pass: Listing the sound, motion, particles and animation attached to each event shows the fullest sets on the events that matter most, and watchers can pick out the big moments.
@@ -2528,7 +2528,7 @@ Small forgiveness windows such as jumping just after leaving a ledge or bufferin
 
 - Sources: [Celeste & Forgiveness](<https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html>); [Game Feel: A Game Designer's Guide to Virtual Sensation](<https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282>); [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: postmortems
-- Levers: CHL-0183 Feeling more in control when selecting a move is easy; CHL-0184 Claiming a movement that matches its predicted effect
+- Levers: CHL-0184 Claiming a movement that matches its predicted effect
 - Works: none
 - Check: Does the game accept inputs that are slightly early or late when the player's intention is plain, as with a jump pressed just past a ledge?
   - Pass: Frame-by-frame recordings show some slightly mistimed presses being honoured, while testers simply report that the move worked and still fail when they are clearly wrong.
@@ -2540,7 +2540,7 @@ Give a readable warning before an attack, long enough to react and consistent en
 
 - Sources: [Into the Breach Design Postmortem](<https://www.youtube.com/watch?v=s_I07Iq_2XM>); [Masahiro Sakurai on Creating Games](<https://www.youtube.com/@sora_sakurai_en>); [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: postmortems
-- Levers: CHL-0206 Scanning for trouble before anything appears; CHL-0210 Staying on edge between warnings; CHL-0212 Feeling more afraid as danger gets close; CHL-0216 Choosing when to break away from an approaching threat; CHL-0234 Recognizing which signal means safety
+- Levers: CHL-0234 Recognizing which signal means safety
 - Works: none
 - Check: Does every attack give a warning that a player can read, react to in time and recognise the next time it comes?
   - Pass: After meeting an attack a few times, testers begin to dodge or block during its warning, and they can say which sign told them it was coming.
@@ -2552,7 +2552,7 @@ A brief freeze on contact, synchronised with sound, makes hits feel heavy and re
 
 - Sources: [Masahiro Sakurai on Creating Games](<https://www.youtube.com/@sora_sakurai_en>); [The art of screenshake](<https://www.youtube.com/watch?v=AJdEqssNZ-U>)
 - Evidence: postmortems
-- Levers: CHL-0018 Precise alignment to a sharp attack; CHL-0072 Inferring stiffness from how quickly an impact dies away
+- Levers: CHL-0485 Enjoying a crisp, lively response to one's own action
 - Works: none
 - Check: Where blows are meant to feel heavy, does the action hold still for a brief moment on contact, in time with the sound of the hit?
   - Pass: Stepping through a recording shows a short hold starting on the contact frame together with the impact sound, and testers call the blow solid without mentioning a pause.
@@ -2564,7 +2564,7 @@ Under stress players see shapes, contrast and motion before details; make silhou
 
 - Sources: [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [Stylization with a Purpose: The Illustrative World of Team Fortress 2](<https://cdn.steamstatic.com/apps/valve/2008/GDC2008_StylizationWithAPurpose_TF2.pdf>)
 - Evidence: postmortems
-- Levers: CHL-0139 Spotting a lone contrasting feature; CHL-0140 Searching selectively by a known feature; CHL-0141 Being drawn to an irrelevant standout; CHL-0148 Losing a peripheral symbol among close neighbors; CHL-0215 Picking out broad shapes at the expense of detail under threat
+- Levers: CHL-0139 Spotting a lone contrasting feature; CHL-0140 Searching selectively by a known feature; CHL-0215 Picking out broad shapes at the expense of detail under threat; CHL-0613 Noticing something because it starts to move
 - Works: Team Fortress 2
 - Check: Can players tell critical things apart by outline, colour contrast or movement alone, at the distance and pace at which they meet them in play?
   - Pass: Shown a brief glimpse or a blacked-out outline of a busy scene, testers name the threats and roles correctly without needing any surface detail.
@@ -2576,7 +2576,7 @@ How long a character takes to reach full speed and to come to rest decides much 
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>); [Game Developer - Design](<https://www.gamedeveloper.com/design>); [Game Feel: A Game Designer's Guide to Virtual Sensation](<https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0485 Enjoying a crisp, lively response to one's own action
 - Works: none
 - Check: Have speeding up, coming to rest and turning round each been given their own tuning to suit how the character is meant to feel?
   - Pass: The team can point to a separate setting for each of the three and say why it was chosen, and testers describe the movement in the words the team intended.
@@ -2636,7 +2636,7 @@ Count every frame between a press and its result on screen and set a limit for t
 
 - Sources: [CHI PLAY: ACM SIGCHI Annual Symposium on Computer-Human Interaction in Play](<https://chiplay.acm.org/>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: study
-- Levers: none
+- Levers: CHL-0184 Claiming a movement that matches its predicted effect; CHL-0485 Enjoying a crisp, lively response to one's own action
 - Works: none
 - Check: Where quick reactions matter, has the team counted the whole delay from press to visible result and kept it within a limit it has set?
   - Pass: The team can show a recent count of frames from press to picture, split between input, logic, animation and drawing, beside the limit it must stay under.
@@ -2648,7 +2648,7 @@ For each action, choose the moment from which another command can cut it short; 
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0485 Enjoying a crisp, lively response to one's own action
 - Works: none
 - Check: Has each action been given a deliberate moment from which another command may cut it short, chosen for how much it should commit the player?
   - Pass: The team can name that moment for any action and give a reason, and practised players know which moves they can escape from and which they must see through.
@@ -2660,7 +2660,7 @@ Keep the player's own wind-up very short and put the sense of weight into what f
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: CHL-0184 Claiming a movement that matches its predicted effect
+- Levers: CHL-0184 Claiming a movement that matches its predicted effect; CHL-0485 Enjoying a crisp, lively response to one's own action
 - Works: none
 - Check: Unless a slow wind-up is a deliberate risk, do the player's own actions take effect almost at the press, with their weight shown in what follows?
   - Pass: Stepping through a heavy action shows a very short preparation before it takes effect, then a longer recoil, landing or held pose, and testers call it both quick and weighty.
@@ -2696,7 +2696,7 @@ Before building levels, make a small space of varied shapes and gaps and adjust 
 
 - Sources: [Game Feel: A Game Designer's Guide to Virtual Sensation](<https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282>); [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0485 Enjoying a crisp, lively response to one's own action
 - Works: none
 - Check: Did the team tune movement in a small space of varied shapes and gaps, until moving about was enjoyable without a goal, before building levels?
   - Pass: The project has a playable test space older than its levels, and people handed it with no task carry on running, jumping and exploring for their own amusement.
@@ -2708,7 +2708,7 @@ Players judge speed by how fast things stream past; texture, roadside objects an
 
 - Sources: [Game Feel: A Game Designer's Guide to Virtual Sensation](<https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0157 Feeling carried through space by background movement
 - Works: none
 - Check: Where the game wants players to feel fast, is there enough texture and nearby scenery streaming past to make the speed visible?
   - Pass: Testers comparing the same speed in the finished setting and in a bare one say that the finished setting feels faster, and they can still see what is coming.
@@ -2732,7 +2732,7 @@ Realistic pictures make players expect realistic contact; if objects react in si
 
 - Sources: [Game Feel: A Game Designer's Guide to Virtual Sensation](<https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0178 Feeling that simulated events are really happening
 - Works: none
 - Check: Do objects react to contact as fully as the realism of their appearance leads players to expect?
   - Pass: Shown a still picture, testers say what should happen when things are struck or pushed, and what they then find in play matches or seems right for the style.
@@ -2744,7 +2744,7 @@ An identical sound or animation wears out with repetition; vary pitch, timing or
 
 - Sources: [Game Feel: A Game Designer's Guide to Virtual Sensation](<https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282>); [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0107 Looking less as a sight becomes familiar
 - Works: none
 - Check: Do the sounds and animations that players trigger most often differ slightly each time, except where sameness carries information?
   - Pass: Triggering a common action many times in a row gives small differences in pitch, timing or pose, while warnings and other informative cues stay identical.
@@ -2756,7 +2756,7 @@ Beginners spend much of their time failing, so put care into what a crash or mis
 
 - Sources: [Game Feel: A Game Designer's Guide to Virtual Sensation](<https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0406 Laughing at someone’s clumsy mishap
 - Works: none
 - Check: Where failure is not meant to hurt, is a crash or miss entertaining to see and hear in its own right?
   - Pass: Beginners and onlookers laugh at, talk about or deliberately repeat a failure, and then start the next try without having been kept waiting.
@@ -2768,7 +2768,7 @@ Raise the pitch of a repeated sound as a run of successes grows, so players hear
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0137 Feeling more capable as successes accumulate; CHL-0485 Enjoying a crisp, lively response to one's own action
 - Works: none
 - Check: Where players build a run of successes, does the repeated sound rise in pitch as the run grows?
   - Pass: With the counter covered, testers can tell by ear that a run is growing and roughly how far it has gone, and the rise levels off before it becomes unpleasant.
@@ -2792,7 +2792,7 @@ Choose effects by what the player is trying to do: kick and shake suit a game ab
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0141 Being drawn to an irrelevant standout; CHL-0485 Enjoying a crisp, lively response to one's own action
 - Works: none
 - Check: Do the effects on each action suit the skill it calls for, with force where power is the point and a calm view where precision is?
   - Pass: During precise jumps or careful aiming the view stays still and the cues are small and brief, while actions about power visibly kick or shake.
@@ -2804,7 +2804,7 @@ Extra visual effects reliably make a game look better but only sometimes make pl
 
 - Sources: [CHI PLAY: ACM SIGCHI Annual Symposium on Computer-Human Interaction in Play](<https://chiplay.acm.org/>)
 - Evidence: study
-- Levers: none
+- Levers: CHL-0137 Feeling more capable as successes accumulate; CHL-0485 Enjoying a crisp, lively response to one's own action
 - Works: none
 - Check: When play feels late, badly tuned or aimless, does the team mend that cause itself rather than add visual effects to cover it?
   - Pass: Reports of poor control or confusion lead to changes in response, tuning or goals, and the team checks these with the decorative effects switched off.
@@ -2816,7 +2816,7 @@ Sound and motion change how crisp or heavy an action seems, so add placeholder v
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [Game Feel: A Game Designer's Guide to Virtual Sensation](<https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282>)
 - Evidence: account
-- Levers: CHL-0186 Perceiving a voluntary act and its outcome closer in time
+- Levers: CHL-0485 Enjoying a crisp, lively response to one's own action
 - Works: none
 - Check: Does the team add placeholder sound and motion to an action before judging its feel and changing its control values?
   - Pass: Early builds carry rough sounds and simple movement on the main actions, and notes on feel come from those builds, with a separate check of the bare controls for delay.
@@ -2828,7 +2828,7 @@ Give each important actor and action its own sound, place it in space and make f
 
 - Sources: [GDC (YouTube channel, now GDC Festival of Gaming)](<https://www.youtube.com/@GDCFestivalofGaming>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: CHL-0093 Locating a sound by the level difference between ears
+- Levers: CHL-0092 Locating a sound by which ear hears it first; CHL-0093 Locating a sound by the level difference between ears
 - Works: none
 - Check: Can players tell from sound alone who is acting, where they are and whether they are friend or foe?
   - Pass: With their eyes closed, testers hear an important actor out of view, name it, point towards it and say which side it is on.
@@ -2840,7 +2840,7 @@ When many sounds compete, raise the one the player most needs and lower the rest
 
 - Sources: [GDC (YouTube channel, now GDC Festival of Gaming)](<https://www.youtube.com/@GDCFestivalofGaming>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0087 Hearing a tone as quieter in noise
 - Works: none
 - Check: When many sounds play at once, does the mix favour the one the player most needs at that moment and lower the others?
   - Pass: In the busiest scene, testers can say which danger was most pressing from what they heard, and a recording shows lesser sounds giving way to it smoothly.
@@ -2852,7 +2852,7 @@ Anything the player must know should reach them in more than one way, such as so
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0505 Missing something obvious while attending elsewhere
 - Works: none
 - Check: Does every signal that would change a player's decision reach them through at least two senses?
   - Pass: Playing once with the sound off and once without looking at the relevant sign, testers still receive each vital signal and act on it.
@@ -2864,7 +2864,7 @@ People tolerate shake, bobbing, blur, vibration and a narrow view very different
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>); [GDC (YouTube channel, now GDC Festival of Gaming)](<https://www.youtube.com/@GDCFestivalofGaming>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0488 Feeling sick when seen and felt motion disagree
 - Works: none
 - Check: Does each of shake, bobbing, blur, vibration and narrowness of view that the game uses have its own setting, with nothing players need lost when it is eased?
   - Pass: The options list a separate control for each such effect the game uses, and a tester who has eased all of them, widening the view included, can finish the game and miss no information.
@@ -2912,7 +2912,7 @@ Sudden changes in the view's speed or direction jar and can cause sickness; spee
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [GDC (YouTube channel, now GDC Festival of Gaming)](<https://www.youtube.com/@GDCFestivalofGaming>)
 - Evidence: postmortems
-- Levers: none
+- Levers: CHL-0488 Feeling sick when seen and felt motion disagree
 - Works: none
 - Check: Does the camera gather and lose speed gradually whenever it starts, stops, turns or reaches a limit?
   - Pass: Watching the background alone during starts, stops and arrivals at the edge of an area, a reviewer sees no jolt, and the view still keeps up with the character.
@@ -2996,7 +2996,7 @@ Have whatever is struck react in its own body, by flinching, being pushed back o
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>); [The art of screenshake](<https://www.youtube.com/watch?v=AJdEqssNZ-U>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0485 Enjoying a crisp, lively response to one's own action
 - Works: none
 - Check: Does whatever is struck react in its own body, in a way that shows both that the blow landed and how hard it was?
   - Pass: With damage numbers, health bars and sound removed, testers can tell from the target's movement which blows landed and which were the heavier ones.
@@ -3020,7 +3020,7 @@ Where a stick or touch screen makes aiming clumsy, slow the sight or draw it gen
 
 - Sources: [CHI PLAY: ACM SIGCHI Annual Symposium on Computer-Human Interaction in Play](<https://chiplay.acm.org/>); [GDC Vault (free content)](<https://www.gdcvault.com/free>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: study
-- Levers: CHL-0137 Feeling more capable as successes accumulate
+- Levers: CHL-0184 Claiming a movement that matches its predicted effect
 - Works: none
 - Check: Where players aim with a stick or touch screen, does the game gently slow or draw the sight near a target while leaving the choice of target to them?
   - Pass: Shots go where testers say they meant them to, more often than with the help switched off, and testers can still sweep past one target to reach another.
@@ -3044,8 +3044,8 @@ Tie the score to what is happening, so that it rises as danger grows and settles
 
 - Sources: [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: postmortems
-- Levers: CHL-0233 Enjoying a scare of just the right intensity
-- Works: Left 4 Dead 2
+- Levers: CHL-0525 Settling down to slow music and pauses
+- Works: none
 - Check: Where the game has a score, does the music rise as danger grows and settle when it passes, without an audible break?
   - Pass: Listening to a recording without the picture, a reviewer can tell when danger built and when it passed, and the changes arrive by layers, on a bar line or through a linking phrase.
   - Fail: Tense music plays on over an empty, safe area or calm music over a desperate fight, or one piece cuts off mid-phrase, and testers remark on it or stop heeding the score.
@@ -3070,7 +3070,7 @@ Progress can be gated by what the player understands rather than items or stats,
 
 - Sources: [Outer Wilds: A Game of Curiosity-Driven Space Exploration](<https://sbekumod.github.io/Assets/OWtesi.pdf>); [Curiosity-driven exploration in Outer Wilds (MEGA+MIGS 2019)](<https://www.youtube.com/watch?v=LUsEPztTrq8>); [Sparking Curiosity-Driven Exploration Through Narrative in 'Outer Wilds'](<https://www.youtube.com/watch?v=QaGu9tGCNbI>); [The Making of Outer Wilds - Documentary](<https://www.youtube.com/watch?v=LbY0mBXKKT0>)
 - Evidence: account
-- Levers: CHL-0103 Wanting an answer just beyond reach; CHL-0104 Curiosity about an important unknown; CHL-0116 A solution appearing all at once; CHL-0117 Pleasure when an explanation clicks
+- Levers: CHL-0103 Wanting an answer just beyond reach; CHL-0104 Curiosity about an important unknown; CHL-0117 Pleasure when an explanation clicks
 - Works: none
 - Check: Where understanding is meant to be the progression, could a player who already knew what the game teaches go straight through its gates with no added item or stat?
   - Pass: On a fresh save, someone who has finished the game passes a gate that stopped them the first time, using only what they learned, and new players name something they want to find out next.
@@ -3082,7 +3082,7 @@ Curiosity grows when players can see that something is there and roughly what it
 
 - Sources: [Outer Wilds: A Game of Curiosity-Driven Space Exploration](<https://sbekumod.github.io/Assets/OWtesi.pdf>); [What Makes Things Fun to Learn? Heuristics for Designing Instructional Computer Games](<https://doi.org/10.1145/800088.802839>); [Why We Play Games: Four Keys to More Emotion Without Story](<https://killscreen.com/content/files/xeodesign_whyweplaygames.pdf>)
 - Evidence: account
-- Levers: CHL-0103 Wanting an answer just beyond reach; CHL-0104 Curiosity about an important unknown; CHL-0596 Roaming open terrain to see what is there
+- Levers: CHL-0103 Wanting an answer just beyond reach; CHL-0510 Wanting to see around the bend; CHL-0596 Roaming open terrain to see what is there
 - Works: Hollow Knight
 - Check: Can players see that something undiscovered is there, and roughly what sort of thing it is, before they learn the answer?
   - Pass: Asked what they have not yet found, testers point to a gap, a silhouette or an unfinished edge and offer a guess about it, without being able to say for certain.
@@ -3094,7 +3094,7 @@ A satisfying puzzle turns on a single realisation that recasts the situation; st
 
 - Sources: [Designing to Reveal the Nature of the Universe](<https://www.youtube.com/watch?v=OGSeLSmOALU>); [Truth in Game Design](<https://gdcvault.com/play/1014982/Truth-in-Game>)
 - Evidence: account
-- Levers: CHL-0116 A solution appearing all at once; CHL-0117 Pleasure when an explanation clicks; CHL-0118 Feeling certain on finding an explanation
+- Levers: CHL-0116 A solution appearing all at once; CHL-0117 Pleasure when an explanation clicks
 - Works: none
 - Check: Can the solution to each puzzle be traced to one realisation that recasts the situation, with no clutter in the way of reaching it?
   - Pass: Solvers asked what cracked the puzzle give the same single sentence, and once they have had that thought the remaining steps follow quickly.
@@ -3106,7 +3106,7 @@ Instead of inventing puzzles, explore what a rule system implies and present its
 
 - Sources: [Designing to Reveal the Nature of the Universe](<https://www.youtube.com/watch?v=OGSeLSmOALU>); [Truth in Game Design](<https://gdcvault.com/play/1014982/Truth-in-Game>)
 - Evidence: account
-- Levers: CHL-0110 Inventing a test to discover a cause; CHL-0117 Pleasure when an explanation clicks
+- Levers: none
 - Works: none
 - Check: Does each puzzle show a surprising consequence of rules the game already has, rather than something invented for that puzzle alone?
   - Pass: For any puzzle, the designer can state which existing rules produce its effect, and the same effect can be reproduced with those rules elsewhere in the game.
@@ -3118,7 +3118,7 @@ Open solution spaces with visible metrics invite players to improve their own so
 
 - Sources: [Open-Ended Puzzle Design at Zachtronics](<https://www.youtube.com/watch?v=U4uH1ynH3Rs>); [Ahead of the Curve: The SpaceChem Postmortem](<https://www.youtube.com/watch?v=lH7gL3ivgFA>)
 - Evidence: account
-- Levers: CHL-0192 Trying to outperform one’s earlier self; CHL-0331 Competing more intensely near first place; CHL-0338 Anticipating pride in a valued achievement; CHL-0339 Wanting others to hear about an accomplishment
+- Levers: CHL-0192 Trying to outperform one’s earlier self; CHL-0599 Tinkering with a plan to make it work better; CHL-0618 Comparing one's own choices with everyone else's
 - Works: none
 - Check: Where puzzles accept many solutions, can players see measures of their own solution and compare them with other people's?
   - Pass: Some players return to a puzzle they have already solved to better one of its figures, and their solutions differ from one another in visible ways.
@@ -3130,7 +3130,7 @@ Every deduction the game requires should be reachable through more than one inde
 
 - Sources: [Three Clue Rule](<https://thealexandrian.net/wordpress/1118/roleplaying-games/three-clue-rule>); [Node-Based Scenario Design](<https://thealexandrian.net/wordpress/7949/roleplaying-games/node-based-scenario-design-part-1-the-inverted-three-clue-rule>); [Outer Wilds: A Game of Curiosity-Driven Space Exploration](<https://sbekumod.github.io/Assets/OWtesi.pdf>)
 - Evidence: postmortems
-- Levers: CHL-0111 Choosing a question with distinguishable answers; CHL-0112 Investigating longer when clues sound alike
+- Levers: none
 - Works: none
 - Check: For every deduction the game requires, is there at least one other independent clue that leads to it if a player misses the first?
   - Pass: Testers who reached the same required conclusion cite different clues for it, and hiding any one of those clues still leaves the conclusion within reach.
@@ -3142,7 +3142,7 @@ If the way forward depends on solving something, make it look different from ord
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [Designing to Reveal the Nature of the Universe](<https://www.youtube.com/watch?v=OGSeLSmOALU>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0139 Spotting a lone contrasting feature
 - Works: none
 - Check: Can a player tell on sight that a required puzzle is a puzzle, and not scenery or an ordinary lock?
   - Pass: New players shown the spot say that there is something to solve here before they know how, and their first attempts are at the solution itself.
@@ -3166,7 +3166,7 @@ Once players know the answer, let them enter it quickly and without precision; r
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: postmortems
-- Levers: none
+- Levers: CHL-0117 Pleasure when an explanation clicks
 - Works: none
 - Check: Where the thinking is the challenge, can a player who knows the answer enter it quickly and without needing precision?
   - Pass: Testers who say aloud what they are going to do then do it on the first try, and little time passes between having the idea and seeing it work.
@@ -3190,7 +3190,7 @@ When players submit deductions, tell them that a group is right, or nearly right
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0137 Feeling more capable as successes accumulate
 - Works: none
 - Check: Where players submit deductions, does the game confirm them as a group, so that no single answer can be tested on its own?
   - Pass: Players submit a set they have reasoned out and are pleased when it is accepted, and changing one entry at a time does not reveal which entries are right.
@@ -3202,7 +3202,7 @@ Let evidence arrive through many channels, leave the thinking to the player and 
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0117 Pleasure when an explanation clicks
 - Works: none
 - Check: In a game of deduction, is the player asked only for the conclusion, in one simple form that offers many plausible entries?
   - Pass: Players gather evidence from several kinds of source, connect it in their own heads or notes, and always give their answer in the same place, where the list of choices does not suggest it.
@@ -3214,7 +3214,7 @@ People enjoy not knowing for as long as they believe they can find out, so let a
 
 - Sources: [DiGRA Digital Library](<https://dl.digra.org/>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: CHL-0103 Wanting an answer just beyond reach
+- Levers: CHL-0103 Wanting an answer just beyond reach; CHL-0138 Expecting to succeed on the next attempt; CHL-0196 Speeding up near a reward threshold
 - Works: none
 - Check: Does a failed or incomplete attempt still show the solver something new or mark part of the way as done?
   - Pass: Between attempts, testers who have not solved the puzzle can say what they have ruled out or settled, and their next try differs because of it.
@@ -3250,7 +3250,7 @@ Give each puzzle a new consequence of the rules or a new use of them, and cut th
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0107 Looking less as a sight becomes familiar; CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: Does each puzzle show a new consequence or a new use of the rules, compared with those before it?
   - Pass: The designer can write beside each puzzle what it adds that no earlier one did, and testers describe neighbouring puzzles by different ideas.
@@ -3262,7 +3262,7 @@ Let players see a principle at work in a harmless or different setting some time
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0117 Pleasure when an explanation clicks; CHL-0127 Applying a tested principle in a new setting
 - Works: none
 - Check: Has the player already seen the idea a puzzle depends on at work, in a harmless or different setting, some time before needing it?
   - Pass: On solving the puzzle, testers mention the earlier scene unprompted, and few of them suspected at the time that it would matter later.
@@ -3310,7 +3310,7 @@ A player who learns the solution should be able to see which clues pointed to it
 
 - Sources: [The Designer's Notebook](<https://designersnotebook.com/Columns/columns.htm>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0117 Pleasure when an explanation clicks; CHL-0554 Seeing earlier scenes differently after a reveal
 - Works: none
 - Check: Once they know the solution, can players point to the clues that led to it?
   - Pass: Testers who failed and were told the answer go back and find the signs for themselves, with a remark such as having had it in front of them the whole time.
@@ -3334,7 +3334,7 @@ Offer help as a sequence that starts by pointing at the relevant place or clue a
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: postmortems
-- Levers: none
+- Levers: CHL-0117 Pleasure when an explanation clicks
 - Works: none
 - Check: Where the game gives hints, do they come in steps that begin with where to look and reach the solution only at the end?
   - Pass: Stuck testers take a step or two, stop of their own accord, and finish the puzzle themselves with later hints still unread.
@@ -3346,7 +3346,7 @@ Give a hint when the player asks for one, since help that arrives unasked can ta
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [GDC Vault (free content)](<https://www.gdcvault.com/free>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0117 Pleasure when an explanation clicks
 - Works: none
 - Check: While a player still has something to try, does the game hold back hints until asked?
   - Pass: Testers who are thinking quietly are left to think, and those who want help know how to call for it and receive it when they do.
@@ -3382,8 +3382,8 @@ When a puzzle system meets an odd case, choose the behaviour that follows most n
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [Truth in Game Design](<https://gdcvault.com/play/1014982/Truth-in-Game>)
 - Evidence: account
-- Levers: CHL-0127 Applying a tested principle in a new setting
-- Works: Patrick's Parabox
+- Levers: none
+- Works: none
 - Check: Can players predict what happens in an odd case from the ordinary rules, without having to learn an exception?
   - Pass: Shown an unusual arrangement and asked what will happen, testers who know the basic rules answer correctly, and the full rules can be stated without a list of special cases.
   - Fail: Testers are caught out by a behaviour they then have to memorise, and explaining the system to someone keeps needing the word except.
@@ -3394,7 +3394,7 @@ Hard puzzles tire people, and so does repeating one kind. Mix logic, observation
 
 - Sources: [GDC Vault (free content)](<https://www.gdcvault.com/free>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0187 Feeling the strain of passing up another activity; CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: Does the sequence of puzzles change the kind of thinking it asks for, with easy, flowing ones set between the hard ones?
   - Pass: Labelling each puzzle in order by its kind and difficulty shows both varying, and testers go from a hard one to something lighter without putting the game down.
@@ -3406,7 +3406,7 @@ A strange event stands out only against something known; let players settle into
 
 - Sources: [Outer Wilds: A Game of Curiosity-Driven Space Exploration](<https://sbekumod.github.io/Assets/OWtesi.pdf>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0107 Looking less as a sight becomes familiar
 - Works: none
 - Check: Do players know what is normal in the first place before the strange event they are meant to wonder about occurs there?
   - Pass: When the event happens testers stop and remark that it does not belong, and later they bring it up themselves as something they want explained.
@@ -3418,7 +3418,7 @@ Let a character, picture or exhibit mention somewhere remarkable and leave it th
 
 - Sources: [Outer Wilds: A Game of Curiosity-Driven Space Exploration](<https://sbekumod.github.io/Assets/OWtesi.pdf>)
 - Evidence: account
-- Levers: CHL-0596 Roaming open terrain to see what is there
+- Levers: CHL-0103 Wanting an answer just beyond reach
 - Works: none
 - Check: Does the game mention remarkable places, through a character, picture or exhibit, without telling the player to go there?
   - Pass: Some testers set out for a place they have only heard of or seen pictured, and explain the trip as their own wish to see it, with no task recorded for it.
@@ -3442,7 +3442,7 @@ Distinctive peaks, paths and openings draw players and raise an expectation of f
 
 - Sources: [CHI PLAY: ACM SIGCHI Annual Symposium on Computer-Human Interaction in Play](<https://chiplay.acm.org/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0477 Being let down by a reward smaller than the last; CHL-0596 Roaming open terrain to see what is there
 - Works: none
 - Check: When players go to a distinctive peak, path or opening because it looks promising, does the game acknowledge that they came?
   - Pass: Listing the spots that testers head for on their own shows that each holds something, if only a view or a small find, and testers keep making such detours.
@@ -3454,7 +3454,7 @@ A stated objective can make players explore less of the space around it, so in p
 
 - Sources: [CHI PLAY: ACM SIGCHI Annual Symposium on Computer-Human Interaction in Play](<https://chiplay.acm.org/>); [Outer Wilds: A Game of Curiosity-Driven Space Exploration](<https://sbekumod.github.io/Assets/OWtesi.pdf>)
 - Evidence: study
-- Levers: none
+- Levers: CHL-0596 Roaming open terrain to see what is there
 - Works: none
 - Check: In places meant for exploring, is the player given only one broad aim, or none, instead of a specific objective?
   - Pass: Paths traced from a playtest spread across the area and differ from tester to tester, and people stop to look at things unconnected with any aim.
@@ -3466,7 +3466,7 @@ Locked doors and unexplained symbols can pile up in a player's mind; introduce t
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0383 Having unfinished business intrude after play
 - Works: none
 - Check: Are locked doors and unexplained signs introduced gradually, with some kept out of sight until the player can do something about them?
   - Pass: Asked partway through what they are still wondering about, testers can recall their open questions and are eager to return to them.
@@ -3490,7 +3490,7 @@ Hide a possibility that was present from the start, so that finding it once make
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: CHL-0117 Pleasure when an explanation clicks
+- Levers: CHL-0554 Seeing earlier scenes differently after a reveal
 - Works: none
 - Check: Is there a possibility, present from the start, whose discovery makes players look again at places they have already passed?
   - Pass: On making the discovery, testers turn back of their own accord to familiar places with a new idea of what to look for, and there they find more of it.
@@ -3514,7 +3514,7 @@ When every cave holds the same kind of room and reward, players know the answer 
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: CHL-0103 Wanting an answer just beyond reach
+- Levers: CHL-0107 Looking less as a sight becomes familiar; CHL-0108 Staying with a partly predictable sequence
 - Works: none
 - Check: Once the game has established a pattern in its places or rewards, does it now and then betray that pattern?
   - Pass: Stopped at the entrance to a familiar kind of place, testers make a confident guess that is usually right, and they can recall an occasion when it was wrong.
@@ -3526,7 +3526,7 @@ Let players mark and annotate the map themselves, recording what they found and 
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: CHL-0384 Putting a pending goal aside with a plan
+- Levers: CHL-0384 Putting a pending goal aside with a plan; CHL-0616 Being reminded of a goal by a cue linked to it
 - Works: none
 - Check: Where the game has a map, can players add their own marks and notes to it for what they found and where they mean to return?
   - Pass: Testers' maps come to differ from one another, and a tester picking the game up again reads their own marks to decide where to go.
@@ -3550,7 +3550,7 @@ People poke at objects simply to see what they do; give levers, wheels and odd d
 
 - Sources: [DiGRA Digital Library](<https://dl.digra.org/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0485 Enjoying a crisp, lively response to one's own action
 - Works: none
 - Check: Do levers, wheels and odd devices respond richly enough that players enjoy handling them before knowing what they are for?
   - Pass: Testers work a device several times over simply to watch and hear what it does, before they have linked it to any goal.
@@ -3562,7 +3562,7 @@ A world that moves without the player makes the time of a visit matter as well a
 
 - Sources: [Outer Wilds: A Game of Curiosity-Driven Space Exploration](<https://sbekumod.github.io/Assets/OWtesi.pdf>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0107 Looking less as a sight becomes familiar
 - Works: none
 - Check: Do some places change with time whether or not the player is there, so that when they visit matters as well as where?
   - Pass: Testers who visit the same spot at different times report different things there, and some plan a return for a particular moment.
@@ -3574,7 +3574,7 @@ Searching every corner for the one object that matters is seldom interesting; sh
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: Unless careful looking is the skill being tested, can players easily see what may be examined, so that the difficulty lies in what the evidence means?
   - Pass: Testers soon have the evidence in hand and spend their time discussing what it implies, and those who go wrong do so by misreading a clue they had found.
@@ -3586,7 +3586,7 @@ When testers get stuck, find out what they lacked, then show them the answer. Re
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0117 Pleasure when an explanation clicks
 - Works: none
 - Check: For each puzzle that stops testers, has the team found out whether they lacked information or disliked the answer, and dropped those whose answer disappoints?
   - Pass: Notes for each troubled puzzle say what testers tried, what they thought of the answer and what each change did; those kept have improved from round to round, and the rest are gone.
@@ -3600,7 +3600,7 @@ Alternate tension and release, open with a hook, and build to a climax; peaks re
 
 - Sources: [The Art of Game Design: A Book of Lenses](<https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059>); [Level Up! The Guide to Great Video Game Design](<https://www.wiley.com/en-us/Level+Up!+The+Guide+to+Great+Video+Game+Design%2C+3rd+Edition-p-9781394298761>)
 - Evidence: postmortems
-- Levers: CHL-0061 Feeling tension ease at a phrase ending; CHL-0201 Feeling better when an ongoing discomfort ends; CHL-0210 Staying on edge between warnings; CHL-0231 Feeling tension stretch while the answer is delayed
+- Levers: CHL-0201 Feeling better when an ongoing discomfort ends; CHL-0565 Remembering an event by its high point and its ending
 - Works: Left 4 Dead 2
 - Check: Does the level open with a hook, alternate tense stretches with calmer ones, and rise to a climax near its end?
   - Pass: Asked to draw how tense they felt over time, testers sketch a line with an early rise, uneven peaks and dips, and its highest point close to the end.
@@ -3612,7 +3612,7 @@ Introduce a mechanic where failure is safe, develop it, twist it and finally com
 
 - Sources: [Super Mario 3D World's 4 Step Level Design](<https://www.youtube.com/watch?v=dBmIkEvEBtA>); [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>); [Level Up! The Guide to Great Video Game Design](<https://www.wiley.com/en-us/Level+Up!+The+Guide+to+Great+Video+Game+Design%2C+3rd+Edition-p-9781394298761>); [The Level Design Book](<https://book.leveldesignbook.com/>)
 - Evidence: postmortems
-- Levers: CHL-0122 Freeing attention as a sequence becomes routine; CHL-0127 Applying a tested principle in a new setting; CHL-0131 Learning which move goes with a signal by watching
+- Levers: none
 - Works: none
 - Check: Does each new mechanic appear first where a mistake costs little, then grow harder, take a twist and finally join with other mechanics?
   - Pass: On the level plan you can point to the safe first use, the development, the twist and the combination, and new players succeed at the last without having needed a text prompt.
@@ -3624,7 +3624,7 @@ Things players can use, climb or pass, things that harm and things that only dec
 
 - Sources: [The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design](<https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9780367638184>); [The Level Design Book](<https://book.leveldesignbook.com/>); [An Architectural Approach to Level Design](<https://www.routledge.com/An-Architectural-Approach-to-Level-Design/Totten/p/book/9781003863205>); [Game Developer - Design](<https://www.gamedeveloper.com/design>); [CHI PLAY: ACM SIGCHI Annual Symposium on Computer-Human Interaction in Play](<https://chiplay.acm.org/>)
 - Evidence: postmortems
-- Levers: CHL-0139 Spotting a lone contrasting feature; CHL-0140 Searching selectively by a known feature; CHL-0141 Being drawn to an irrelevant standout
+- Levers: CHL-0140 Searching selectively by a known feature
 - Works: none
 - Check: Can players tell by look alone what they can use or pass, what is dangerous and what is decoration, with each signal keeping one meaning throughout?
   - Pass: Shown still images from different parts of the game, testers sort objects and openings correctly into usable, harmful and scenery; a list of every use of each signal shows a single meaning; and whatever testers misread was checked again once the final art was in.
@@ -3636,7 +3636,7 @@ A distant, distinctive landmark gives players a goal and a way to orient without
 
 - Sources: [An Architectural Approach to Level Design](<https://www.routledge.com/An-Architectural-Approach-to-Level-Design/Totten/p/book/9781003863205>); [The Level Design Book](<https://book.leveldesignbook.com/>); [Change and Constant: Breaking Conventions with 'The Legend of Zelda: Breath of the Wild'](<https://www.youtube.com/watch?v=QyMsF31NdNc>)
 - Evidence: postmortems
-- Levers: CHL-0142 Grasping the kind of scene at a glance; CHL-0596 Roaming open terrain to see what is there
+- Levers: CHL-0596 Roaming open terrain to see what is there; CHL-0614 Recognising which part of a place one is in
 - Works: none
 - Check: In open spaces, can players pick out a distinctive distant landmark and use it to choose a goal and find their bearings?
   - Pass: With map and arrows turned off, testers name something on the horizon they are heading for, and after being turned around they use it to point the right way.
@@ -3648,7 +3648,7 @@ Fear needs relief to remain potent; safe spaces and clear safety signals make th
 
 - Sources: [The Art of Game Design: A Book of Lenses](<https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059>); [An Architectural Approach to Level Design](<https://www.routledge.com/An-Architectural-Approach-to-Level-Design/Totten/p/book/9781003863205>); [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: postmortems
-- Levers: CHL-0210 Staying on edge between warnings; CHL-0233 Enjoying a scare of just the right intensity; CHL-0234 Recognizing which signal means safety; CHL-0235 Letting a safety signal override a warning
+- Levers: CHL-0201 Feeling better when an ongoing discomfort ends; CHL-0210 Staying on edge between warnings; CHL-0234 Recognizing which signal means safety
 - Works: none
 - Check: Where the game means to frighten, do players get places or signals of safety between threats?
   - Pass: Testers visibly relax on reaching a refuge or hearing the danger pass, and they still flinch or slow down when the next threat arrives.
@@ -3672,7 +3672,7 @@ Use hills, bends and buildings to hide part of what lies ahead, so that only a f
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0510 Wanting to see around the bend; CHL-0596 Roaming open terrain to see what is there
 - Works: none
 - Check: In an open landscape, does the terrain hide part of what lies ahead, so that walking on keeps bringing new things into view?
   - Pass: From any one spot testers mention only a few places that tempt them, and as they round a bend or crest a hill they remark on something they had not seen before.
@@ -3684,7 +3684,7 @@ One chain of dominant landmarks turns an open world into a corridor; offer many 
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0596 Roaming open terrain to see what is there
 - Works: none
 - Check: In an open world, are there enough kinds of attraction, each with its own use, for players with different needs to take different routes?
   - Pass: Recorded paths spread across the map, and testers give different reasons for their detours, such as needing supplies, wanting a fight or being curious.
@@ -3708,7 +3708,7 @@ When players must notice something, let something near it move, such as birds, s
 
 - Sources: [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: postmortems
-- Levers: none
+- Levers: CHL-0505 Missing something obvious while attending elsewhere; CHL-0613 Noticing something because it starts to move
 - Works: none
 - Check: Where players must notice a particular thing, does something on or near it move to catch their eye?
   - Pass: In recordings, testers turn the camera towards the thing soon after the movement starts, without a prompt or a hint from the observer.
@@ -3744,7 +3744,7 @@ When a switch, key or solved puzzle changes something elsewhere, let players see
 
 - Sources: [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>); [The Level Design Book](<https://book.leveldesignbook.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0616 Being reminded of a goal by a cue linked to it
 - Works: none
 - Check: When a switch, key or solved puzzle changes something elsewhere, do players see, hear or walk past the result?
   - Pass: After using the switch, testers can say what it changed, or they come upon the opened way soon afterwards on their natural route.
@@ -3768,7 +3768,7 @@ Players who reach a summit tend to stay there, probably to look round; use that 
 
 - Sources: [CHI PLAY: ACM SIGCHI Annual Symposium on Computer-Human Interaction in Play](<https://chiplay.acm.org/>); [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>)
 - Evidence: study
-- Levers: none
+- Levers: CHL-0596 Roaming open terrain to see what is there
 - Works: none
 - Check: Where players can climb to a high place, does the top give them a wide view with several places to go next?
   - Pass: Testers stop at the summit and look round, and when asked they name more than one place below that they are thinking of visiting.
@@ -3780,7 +3780,7 @@ An object that plainly does not belong tends to attract new and practised player
 
 - Sources: [CHI PLAY: ACM SIGCHI Annual Symposium on Computer-Human Interaction in Play](<https://chiplay.acm.org/>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: study
-- Levers: none
+- Levers: CHL-0141 Being drawn to an irrelevant standout; CHL-0596 Roaming open terrain to see what is there
 - Works: none
 - Check: Where everyone, newcomers included, should look, is there an object that plainly does not belong in its surroundings and has a purpose?
   - Pass: Both first-time and practised players go over to the odd object unprompted, and they find something there that repays the visit.
@@ -3804,7 +3804,7 @@ On a long stretch where the destination is out of sight, bring it back through a
 
 - Sources: [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0616 Being reminded of a goal by a cue linked to it
 - Works: none
 - Check: On long stretches where the destination is out of sight, does a sound, glimpse or short scene bring it back to mind?
   - Pass: Stopped halfway through such a stretch, testers can say where they are heading, and often mention the last time they saw or heard it.
@@ -3816,7 +3816,7 @@ Give parts of a level different colours, shapes, materials or landmarks, so that
 
 - Sources: [Stylization with a Purpose: The Illustrative World of Team Fortress 2](<https://cdn.steamstatic.com/apps/valve/2008/GDC2008_StylizationWithAPurpose_TF2.pdf>); [Game Developer - Design](<https://www.gamedeveloper.com/design>); [The Level Design Book](<https://book.leveldesignbook.com/>)
 - Evidence: postmortems
-- Levers: none
+- Levers: CHL-0614 Recognising which part of a place one is in
 - Works: none
 - Check: Does each part of the level have colours, shapes, materials or landmarks of its own, so that one glance tells players where they are?
   - Pass: Shown a screenshot from any part of the level they have played, testers can name the area or point to it on a plan.
@@ -3876,7 +3876,7 @@ When a side branch is finished, let its far end open near the main route, by a d
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [The Level Design Book](<https://book.leveldesignbook.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: When players finish a side branch, does its far end let them out near the main route?
   - Pass: After the last room of a branch, testers take a door, drop or lift and are back on the main route without crossing the rooms they have cleared.
@@ -3888,7 +3888,7 @@ Reusing a space works when the return differs from the first visit, through new 
 
 - Sources: [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>); [Game Developer - Design](<https://www.gamedeveloper.com/design>); [The Level Design Book](<https://book.leveldesignbook.com/>)
 - Evidence: postmortems
-- Levers: none
+- Levers: CHL-0107 Looking less as a sight becomes familiar; CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: When players are sent back through a place, has something changed, such as their tools, the enemies or the direction of travel?
   - Pass: Testers can say what was different on the return, and they use what they remember of the layout to plan their way through it.
@@ -3960,7 +3960,7 @@ A position with height, cover and a wide view needs a blind side or several entr
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [The Level Design Book](<https://book.leveldesignbook.com/>)
 - Evidence: postmortems
-- Levers: none
+- Levers: CHL-0206 Scanning for trouble before anything appears
 - Works: none
 - Check: Does every position with height, cover and a wide view also have a blind side or several entrances?
   - Pass: In matches, players who hold the position keep turning to check their weak side, and attackers sometimes drive them out by using it.
@@ -4020,7 +4020,7 @@ Players judge the size of a space against the one they have just left; put a low
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0508 Feeling awe at something vast; CHL-0615 Judging a room as larger after a cramped one
 - Works: none
 - Check: Is a place that should feel vast entered from a noticeably lower or narrower one?
   - Pass: Testers slow down, look up or comment on the size as they come out of the tight passage into the large space.
@@ -4032,7 +4032,7 @@ Label each minute of a level by its activity, such as fighting, exploring, puzzl
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [The Level Design Book](<https://book.leveldesignbook.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: Has the team charted the level minute by minute by activity, and dealt with long runs of one kind that it did not intend?
   - Pass: The team can show a chart that labels each minute as fighting, exploring, puzzle, talk or similar, and explain why each long run was kept or broken up.
@@ -4044,8 +4044,8 @@ Effort adds up even when each part is good on its own; if testers flag late in a
 
 - Sources: [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: postmortems
-- Levers: CHL-0381 Sensing a break between episodes
-- Works: Portal 2
+- Levers: CHL-0187 Feeling the strain of passing up another activity
+- Works: none
 - Check: When testers tire in a stretch whose parts they enjoy separately, does the team try adding a rest before making the parts easier?
   - Pass: Test notes compare how the parts fare alone and in sequence, and show a calm ride, view or pause being added and tested before any difficulty was cut.
   - Fail: The team keeps weakening a challenge that testers liked when they met it fresh, and testers still flag at the same point in the stretch.
@@ -4056,7 +4056,7 @@ When a scene depends on speed, leave one obvious way forward; a fork makes playe
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0581 Enjoying being chased
 - Works: none
 - Check: In a scene that depends on speed, is there only one obvious way forward at every moment?
   - Pass: Testers run through the chase without stopping to look about, and afterwards none of them mentions having wondered which way to go.
@@ -4152,7 +4152,7 @@ Do not ask for the same movement or direction many times in a row; break a long 
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: Along ledges, climbs and similar routes, does the movement asked of players change before it becomes repetitive?
   - Pass: Written out as a list of moves, the route shows different actions and directions following one another, apart from any movement that testers enjoy for its own sake.
@@ -4188,7 +4188,7 @@ Before a new enemy or hazard is used in earnest, let players meet it in a few sh
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0127 Applying a tested principle in a new setting
 - Works: none
 - Check: Before a new enemy or hazard is used in earnest, do players meet it in a few short, mild layouts that change how it behaves?
   - Pass: The first encounters differ in their walls and gaps and pass quickly, and testers then adapt their response when the danger appears in a new setting.
@@ -4212,7 +4212,7 @@ In a game of running and jumping, space the obstacles so that the presses fall i
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0007 Strength of pulse at different tempi; CHL-0013 Surprise at a syncopated accent
 - Works: none
 - Check: In running and jumping sections, do the obstacles make the button presses fall into a steady rhythm that is later varied or broken to raise difficulty?
   - Pass: Listening only to the button presses of a practised player, you can tap along with them, and the harder sections are where the beat shifts.
@@ -4226,7 +4226,7 @@ What a game asks the player to do says something; when the rules contradict the 
 
 - Sources: [Ludonarrative Dissonance in Bioshock](<https://www.clicknothing.com/click_nothing/2007/10/ludonarrative-d.html>); [Persuasive Games: The Expressive Power of Videogames](<https://www.penguin.com.au/books/persuasive-games-9780262514880>); [A Game Design Vocabulary: Exploring the Foundational Principles Behind Good Game Design](<https://www.informit.com/store/game-design-vocabulary-exploring-the-foundational-principles-9780321886927>); [System Does Matter](<http://web.archive.org/web/20261119234146/http://www.indie-rpgs.com/_articles/system_does_matter.html>); [Powered by the Apocalypse](<http://web.archive.org/web/20260614061424/https://apocalypse-world.com/pbta/policy>); [Blades in the Dark](<https://bladesinthedark.com/>)
 - Evidence: postmortems
-- Levers: CHL-0348 Taking up a character’s aim; CHL-0349 Judging events by a character’s standards; CHL-0357 Respecting an invented cause when imagining consequences; CHL-0355 Answering a partner within a shared fiction; CHL-0356 Stepping out of character to settle the fiction
+- Levers: none
 - Works: none
 - Check: With the script or setting text set aside, do the things the rules ask for and reward bring about the experience and meaning the game intends?
   - Pass: The designer can name the experience each main rule is there to bring about, and testers who describe what the game made them do, without quoting any dialogue, arrive at a meaning that fits.
@@ -4238,7 +4238,7 @@ Systems that generate memorable incidents create stories players own and tell ot
 
 - Sources: [Advanced Game Design: A Systems Approach](<https://www.informit.com/store/advanced-game-design-a-systems-approach-9780134667607>); [Rules of Play: Game Design Fundamentals](<https://www.penguinrandomhouse.com/books/655728/rules-of-play-by-katie-salen-and-eric-zimmerman/>); [Postmortems (Game Developer / Gamasutra archive)](<https://www.gamedeveloper.com/keyword/postmortems>)
 - Evidence: postmortems
-- Levers: CHL-0339 Wanting others to hear about an accomplishment; CHL-0391 Remembering more later after hearing a recap; CHL-0396 Enjoying a happy moment again in memory
+- Levers: CHL-0339 Wanting others to hear about an accomplishment
 - Works: none
 - Check: Do the game's systems produce incidents that players retell as their own, and does the game help them record and share those incidents?
   - Pass: Asked about their session, players tell different stories with characters, stakes and a turn of events that nobody scripted, and they use the game's own tools to save or show them.
@@ -4262,7 +4262,7 @@ Let what characters do in the story decide which rule applies, so rules follow t
 
 - Sources: [Powered by the Apocalypse](<http://web.archive.org/web/20260614061424/https://apocalypse-world.com/pbta/policy>); [Blades in the Dark](<https://bladesinthedark.com/>)
 - Evidence: postmortems
-- Levers: CHL-0355 Answering a partner within a shared fiction; CHL-0357 Respecting an invented cause when imagining consequences
+- Levers: CHL-0354 Acting in an assumed role
 - Works: none
 - Check: When a rule comes into play, is it because of what a character has just done in the story?
   - Pass: At the table, players describe what their characters do first, and the group then recognises which rule that action calls for.
@@ -4310,7 +4310,7 @@ Arrange objects as the people who used them would have left them after something
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [Integrating Narrative into Game Design: A Portal Post-Mortem](<https://www.youtube.com/watch?v=c2YRVWZupwo>)
 - Evidence: account
-- Levers: CHL-0117 Pleasure when an explanation clicks
+- Levers: CHL-0117 Pleasure when an explanation clicks; CHL-0552 Wanting to know what already happened in a story
 - Works: none
 - Check: Are there places where the objects lie as people would have left them after an event, so that players can work out what happened there?
   - Pass: A tester who stops to look around a room offers an account of who was there and what took place, pointing to particular objects as evidence.
@@ -4322,7 +4322,7 @@ When a scene must explain a lot, trim it, then split what remains into short par
 
 - Sources: [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>)
 - Evidence: account
-- Levers: CHL-0381 Sensing a break between episodes
+- Levers: CHL-0381 Sensing a break between episodes; CHL-0504 Growing bored and wanting something else
 - Works: Portal 2
 - Check: Where a lot must be explained, has the explanation been trimmed and then divided into short parts with something for the player to do between them?
   - Pass: Following one long explanation through the game shows brief passages separated by real activity, and testers can still connect the parts.
@@ -4334,7 +4334,7 @@ Tell players what they need for the present scene, and leave the background of t
 
 - Sources: [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: CHL-0104 Curiosity about an important unknown; CHL-0552 Wanting to know what already happened in a story
+- Levers: CHL-0552 Wanting to know what already happened in a story
 - Works: Hollow Knight
 - Check: Can a player follow the present scene without the world's background, while a curious one can find that background in optional places?
   - Pass: Testers who open no records and hold no side conversations still understand what is going on, and those who do explore come back with history the others never heard.
@@ -4346,7 +4346,7 @@ Keep a companion willing to go at whatever speed the player chooses; hurrying an
 
 - Sources: [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0617 Losing patience with someone who keeps hurrying one along
 - Works: none
 - Check: Where a companion travels with the player, do they go along willingly at whatever speed the player chooses?
   - Pass: Try running, dawdling and stopping to look at things: the companion keeps up, slows down or finds something of their own to do, without nagging.
@@ -4358,7 +4358,7 @@ A companion who gives away a hiding place or needs constant rescue is blamed for
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0241 Turning on someone who blocks an expected payoff
 - Works: none
 - Check: Unless looking after them is the point of the game, is the player spared any cost for a companion's mistakes?
   - Pass: When the companion blunders into view or into a fight, the player's hiding place, progress and supplies are unaffected, and testers do not blame the companion for a failure.
@@ -4370,7 +4370,7 @@ Let other characters' trust, worry and pleasure tell players who they are in the
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: CHL-0358 Working out how an event feels to someone else
+- Levers: CHL-0354 Acting in an assumed role
 - Works: The Walking Dead
 - Check: Do players learn who the hero is from the way other characters trust, worry about or take pleasure in them?
   - Pass: Asked what sort of person the hero is, testers answer by citing how particular characters treat them, and that treatment has grounds in what has happened.
@@ -4394,7 +4394,7 @@ Characters with only useful numbers are treated as resources; a past, a face and
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0359 Wanting to ease a character’s suffering
 - Works: none
 - Check: If players are not meant to treat characters as expendable, do the past, face and habits the game gives each one make players hesitate to use them up?
   - Pass: Testers call these characters by name, mention something about their lives, and hesitate or look for another way before sending one into danger.
@@ -4406,7 +4406,7 @@ Labels in menus are part of the story; a word the characters would use reminds p
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0349 Judging events by a character’s standards
 - Works: none
 - Check: Do the labels in the menus use words the characters themselves would use, while still making clear what each one does?
   - Pass: Read aloud, the labels sound as if they belong to the people in the story, and a new player still picks the right one on the first try.
@@ -4442,7 +4442,7 @@ Write each side of a story decision so that a thoughtful player could choose it,
 
 - Sources: [Postmortems (Game Developer / Gamasutra archive)](<https://www.gamedeveloper.com/keyword/postmortems>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0434 Feeling torn between two equally good options
 - Works: none
 - Check: In each story decision, could a thoughtful player choose any of the options and be led somewhere interesting?
   - Pass: Testers pause and give good reasons for different options, and whichever one they pick leads to a scene worth having.
@@ -4454,7 +4454,7 @@ Remember trivial decisions and let someone mention them later; a brief remark pe
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [Breathing Life into Greek Myth: The Dialogue of 'Hades'](<https://www.youtube.com/watch?v=m5KJSAj4afg>)
 - Evidence: postmortems
-- Levers: none
+- Levers: CHL-0178 Feeling that simulated events are really happening
 - Works: none
 - Check: Does the game remember some trivial decisions and have a character mention them later?
   - Pass: Make a minor choice, such as what to wear or whom to greet, and play on: someone eventually remarks on it, and testers react with surprise or delight at being noticed.
@@ -4478,7 +4478,7 @@ Let the way a player solves problems, whether gently, violently or wastefully, c
 
 - Sources: [Emily Short's Interactive Storytelling](<https://emshort.blog/>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0178 Feeling that simulated events are really happening
 - Works: none
 - Check: Does the way a player solves problems change how the story describes and answers them, in a manner they can connect to their own conduct?
   - Pass: Two testers who finish the same section by different methods hear or see different responses, and each can say which of their habits brought theirs about.
@@ -4526,7 +4526,7 @@ Mix events that wait for the player with events that happen regardless; a world 
 
 - Sources: [The Designer's Notebook](<https://designersnotebook.com/Columns/columns.htm>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0178 Feeling that simulated events are really happening
 - Works: none
 - Check: Does the story mix events that wait for the player with events that happen whether or not the player is there?
   - Pass: Stand idle for a while and some things in the world move on, while other events hold until the player acts, and testers who were away can still find their footing.
@@ -4538,7 +4538,7 @@ Check every line that says to hurry against what happens if the player waits; en
 
 - Sources: [The Designer's Notebook](<https://designersnotebook.com/Columns/columns.htm>); [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0236 Growing calm around a warning that has stopped predicting harm
 - Works: none
 - Check: Wherever the game tells the player to hurry, does something happen if they do not?
   - Pass: Test each urgent line by waiting: the deadline takes effect as the words promised, or the line has been rewritten so that it no longer claims there is one.
@@ -4598,7 +4598,7 @@ Aim a simulation meant to produce stories at survival, love, family and rivalry;
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0351 Sharing a character’s emotion
 - Works: none
 - Check: If a simulation is meant to produce stories, is it built around needs that everyone recognises, such as survival, love, family and rivalry?
   - Pass: Testers retelling an unscripted incident explain it in terms of hunger, jealousy, kinship or the like, and supply feelings that the game never stated.
@@ -4622,7 +4622,7 @@ At a break in the story, show the main decisions and how others made them; it st
 
 - Sources: [Postmortems (Game Developer / Gamasutra archive)](<https://www.gamedeveloper.com/keyword/postmortems>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0443 Checking what the unpicked box held; CHL-0618 Comparing one's own choices with everyone else's
 - Works: none
 - Check: At a break in the story, can players see their main decisions set beside those that others made?
   - Pass: Players stop at the comparison, talk about where they differed from other people, and ask what would have happened on a path they did not take.
@@ -4670,7 +4670,7 @@ Attach a new rule to something players already know from the world or from stori
 
 - Sources: [Making Magic](<https://magic.wizards.com/en/news/making-magic>)
 - Evidence: account
-- Levers: CHL-0357 Respecting an invented cause when imagining consequences
+- Levers: CHL-0127 Applying a tested principle in a new setting
 - Works: none
 - Check: Can someone who knows the fiction but has not read the rule guess roughly how it works?
   - Pass: Show newcomers only the name and picture of a new rule and ask what it does, and most of their guesses come close to the truth.
@@ -4694,7 +4694,7 @@ Give each important character something they want or fear and a way of going aft
 
 - Sources: [Emily Short's Interactive Storytelling](<https://emshort.blog/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0348 Taking up a character’s aim
 - Works: none
 - Check: Do the main events of the plot happen because important characters want or fear something and act on it?
   - Pass: Take each major event and ask why it happened: the answer names a character, what they were after and what they did about it.
@@ -4706,7 +4706,7 @@ Players soon spot who exists to hand out a task or sell goods; give such charact
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0588 Wanting to know about other people's private lives
 - Works: none
 - Check: Do characters who hand out tasks or sell goods have opinions and history that serve no quest?
   - Pass: Once their errand is finished, these characters still have something of their own to say, and testers describe them by personality before mentioning what they provide.
@@ -4742,7 +4742,7 @@ Bring the world's conflicts into overheard talk as everyday trouble, such as a l
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0588 Wanting to know about other people's private lives
 - Works: none
 - Check: Do the world's great conflicts turn up in overheard talk as everyday trouble for ordinary people?
   - Pass: Stand in a public place and listen: people grumble or worry about something in their own day, and testers can link it to the larger events.
@@ -4754,7 +4754,7 @@ A remark players will hear many times should be plain and have several versions;
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [Emily Short's Interactive Storytelling](<https://emshort.blog/>); [Integrating Narrative into Game Design: A Portal Post-Mortem](<https://www.youtube.com/watch?v=c2YRVWZupwo>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: Are the lines that players will hear many times plain in wording and recorded or written in several versions?
   - Pass: After a long session, testers have not noticed the repeated lines or do not mind them, and the game's boldest jokes and outbursts are kept for moments that come once.
@@ -4766,7 +4766,7 @@ Players grow attached for different reasons, such as a character's skill in play
 
 - Sources: [CHI PLAY: ACM SIGCHI Annual Symposium on Computer-Human Interaction in Play](<https://chiplay.acm.org/>)
 - Evidence: study
-- Levers: none
+- Levers: CHL-0359 Wanting to ease a character’s suffering; CHL-0542 Feeling close to someone who does not know you; CHL-0561 Admiring a skilled performance
 - Works: none
 - Check: Across the cast, is there someone to value for skill in play, someone to admire and someone to worry about?
   - Pass: Asked for their favourite and why, testers name different characters and give different kinds of reason, and the team can match each reason to someone in the cast.
@@ -4778,7 +4778,7 @@ Players who care about a character change how they play to keep them close, safe
 
 - Sources: [Game Studies: the international journal of computer game research](<https://gamestudies.org/>)
 - Evidence: study
-- Levers: none
+- Levers: CHL-0359 Wanting to ease a character’s suffering; CHL-0542 Feeling close to someone who does not know you
 - Works: none
 - Check: Where players grow fond of characters, can they choose who comes along, and does the team check what players have built around a character before removing them?
   - Pass: Players rearrange their party, equipment or plans to keep a favourite near or safe, and the team looked at such habits before writing anyone out.
@@ -4828,7 +4828,7 @@ Competition motivates when outcomes clearly follow from skill and a rematch is o
 
 - Sources: [Characteristics of Games](<https://penguinrandomhouse.com/books/655769/characteristics-of-games-by-george-skaff-elias-richard-garfield-and-k-robert-gutschera-foreword-by-eric-zimmerman-and-peter-whitley>); [Masahiro Sakurai on Creating Games](<https://www.youtube.com/@sora_sakurai_en>)
 - Evidence: postmortems
-- Levers: CHL-0329 Feeling a personal rivalry grow through rematches; CHL-0330 Pushing harder when a rival competes; CHL-0331 Competing more intensely near first place
+- Levers: CHL-0329 Feeling a personal rivalry grow through rematches; CHL-0330 Pushing harder when a rival competes
 - Works: none
 - Check: Where players compete head to head, can a loser see which play beat them and start another match against the same rival at once?
   - Pass: Asked straight after a loss, testers name the exchange that decided it, and pairs press the rematch option and are playing again without passing through menus.
@@ -4840,7 +4840,7 @@ Hidden information, simultaneous action or time pressure keeps each player's dec
 
 - Sources: [Building Blocks of Tabletop Game Design: An Encyclopedia of Mechanisms](<https://www.routledge.com/Building-Blocks-of-Tabletop-Game-Design-An-Encyclopedia-of-Mechanisms/Engelstein-Shalev/p/book/9781032985107>); [BoardGameGeek News: Design Diaries](<https://boardgamegeek.com/blogcategory/3708/design-diaries>); [Ludology](<https://ludology.libsyn.com/>)
 - Evidence: postmortems
-- Levers: CHL-0321 Preferring to accomplish something together; CHL-0322 Feeling bound to a teammate by an agreement; CHL-0323 Wanting to point out what someone else needs
+- Levers: none
 - Works: none
 - Check: In a cooperative game, does something in the rules stop the most confident player from making everyone else's decisions?
   - Pass: In a recorded session each player makes choices nobody dictated, because the others lack their information or the time to direct them, and the group still plans together.
@@ -4852,7 +4852,7 @@ Many games succeed as occasions for shared attention and talk; design for watchi
 
 - Sources: [How Games Move Us: Emotion by Design](<https://www.penguinrandomhouse.com/books/657456/how-games-move-us-by-katherine-isbister/>); [Why We Play Games: Four Keys to More Emotion Without Story](<https://killscreen.com/content/files/xeodesign_whyweplaygames.pdf>)
 - Evidence: postmortems
-- Levers: CHL-0306 Feeling closer after laughing together; CHL-0375 Enjoying a moment more when the group attends together; CHL-0378 Finding it easier to start talking through a shared task; CHL-0379 Feeling included at the table
+- Levers: CHL-0306 Feeling closer after laughing together; CHL-0375 Enjoying a moment more when the group attends together; CHL-0376 Choosing company even without extra fun; CHL-0378 Finding it easier to start talking through a shared task
 - Works: none
 - Check: If the game is meant for company, does it give the people in the room things to watch, joke about and take turns at, whoever is winning?
   - Pass: Watch the group and not the screen: people look up at the same thing, laugh at one another's turns, and stay involved when they are losing or waiting.
@@ -4864,7 +4864,7 @@ Limited, expressive actions such as a chime or a gesture can carry rich cooperat
 
 - Sources: [How Games Move Us: Emotion by Design](<https://www.penguinrandomhouse.com/books/657456/how-games-move-us-by-katherine-isbister/>)
 - Evidence: account
-- Levers: CHL-0306 Feeling closer after laughing together; CHL-0321 Preferring to accomplish something together
+- Levers: CHL-0323 Wanting to point out what someone else needs
 - Works: none
 - Check: Where strangers cannot talk, do they have a few expressive actions with which they can actually cooperate?
   - Pass: Pair testers who cannot speak or type: they use the available gesture or sound to call, warn and agree, and each can tell you what the other meant.
@@ -4876,7 +4876,7 @@ Open formats and editors let a community add content, extending the game's life 
 
 - Sources: [Doomworld](<https://www.doomworld.com/>); ['Doom:' A Classic Game Postmortem](<https://www.youtube.com/watch?v=NnkCujnYNSo>); [PuzzleScript Gallery](<https://www.puzzlescript.net/Gallery/>)
 - Evidence: postmortems
-- Levers: CHL-0338 Anticipating pride in a valued achievement; CHL-0339 Wanting others to hear about an accomplishment
+- Levers: CHL-0570 Feeling enlivened by making something new
 - Works: none
 - Check: Can players make and share their own content with tools and file formats the team has released?
   - Pass: Someone outside the team, using only the released editor and its documentation, builds a piece of content that another player can load and play.
@@ -4888,7 +4888,7 @@ Rivals can block, outbid or outrun one another without destroying what the other
 
 - Sources: [Designer Notes](<https://www.designer-notes.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0448 Weighing a loss more heavily than an equal gain; CHL-0452 Treasuring a thing one put together oneself
 - Works: none
 - Check: Where players build something while competing, can they hinder one another without tearing down what a rival has made?
   - Pass: Rivals take spots, prices or places the others wanted and change their plans, yet at the end the loser can still point to what they built.
@@ -4900,7 +4900,7 @@ Split an optional mystery so that no player has all of it; pooling evidence and 
 
 - Sources: [Game Maker's Toolkit](<https://www.youtube.com/@GMTK>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0321 Preferring to accomplish something together
 - Works: none
 - Check: Is there an optional secret whose pieces are spread so that no single player can hold them all?
   - Pass: Players post fragments and theories, ask others for what they lack, and reach the answer together, while someone who ignores the mystery can still finish the game.
@@ -4924,7 +4924,7 @@ A team that has found its routine stops talking; change the space or the task mi
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0378 Finding it easier to start talking through a shared task
 - Works: none
 - Check: Once a team has settled into a routine, does the space or the task change midway so that they must agree on roles again?
   - Pass: Talk picks up just after the change as players reassign jobs, and the new arrangement lasts long enough for them to benefit from it.
@@ -4936,7 +4936,7 @@ When neither partner can finish alone, people talk more, and that talk is what b
 
 - Sources: [CHI PLAY: ACM SIGCHI Annual Symposium on Computer-Human Interaction in Play](<https://chiplay.acm.org/>); [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>)
 - Evidence: study
-- Levers: CHL-0378 Finding it easier to start talking through a shared task
+- Levers: CHL-0321 Preferring to accomplish something together; CHL-0378 Finding it easier to start talking through a shared task
 - Works: Portal 2
 - Check: In a game for partners, does finishing the task need a contribution from each of them that the other cannot supply?
   - Pass: Ask one partner to stop playing and the task cannot be completed; with both active they ask, explain and thank one another as they go.
@@ -5008,7 +5008,7 @@ Friendships grow in conversation, and busy hands leave no room for it; put safe,
 
 - Sources: [Lostgarden](<https://lostgarden.com/>); [Raph Koster - Game designer, author, speaker](<https://www.raphkoster.com/>); [Developer commentary (Combine OverWiki)](<https://combineoverwiki.net/wiki/Developer_commentary>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: postmortems
-- Levers: CHL-0378 Finding it easier to start talking through a shared task
+- Levers: CHL-0380 Becoming friends beyond the game
 - Works: none
 - Check: Between the demanding stretches of shared play, are there safe, slow moments in which players have time to talk?
   - Pass: Session recordings show conversation turning to things other than the task during the lulls, and a group with nothing to say can move on.
@@ -5032,7 +5032,7 @@ Among friends, being able to bump into or block a teammate forces players to not
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: CHL-0306 Feeling closer after laughing together
+- Levers: CHL-0306 Feeling closer after laughing together; CHL-0405 Laughing at a wrong that seems harmless; CHL-0406 Laughing at someone’s clumsy mishap
 - Works: none
 - Check: In a game meant for friends, can teammates bump into or block one another in a lively way that costs them little?
   - Pass: Friends collide, laugh or tease each other about it, and start making room for one another, while the lost moment is quickly recovered.
@@ -5044,7 +5044,7 @@ Before writing rules against bad conduct, look at what players are able to do to
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [Lostgarden](<https://lostgarden.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0271 Taking pleasure in having caused suffering
 - Works: none
 - Check: Has the team listed what strangers can do to one another and removed the actions whose main use is to harm?
   - Pass: The team can show the list with the use strangers made of each action in playtests, and any action used mostly for hurting has gone from play between strangers.
@@ -5068,7 +5068,7 @@ If a player can come out ahead at a teammate's cost, some will; count what the t
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: postmortems
-- Levers: none
+- Levers: CHL-0245 Choosing harm as a means to a payoff
 - Works: none
 - Check: In team play, does the game reward what the team achieved without letting anyone profit at a teammate's expense?
   - Pass: The result that counts belongs to the whole team, and testers pass up personal gains to help it; any individual tally is a light aside.
@@ -5092,7 +5092,7 @@ A group holds more ideas and more will to try once more, so it can enjoy a probl
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: CHL-0321 Preferring to accomplish something together
+- Levers: none
 - Works: none
 - Check: Are the problems set for a group harder than those set for one player?
   - Pass: A group problem that lone testers give up on keeps a group trading ideas and trying again, with suggestions coming from more than one person.
@@ -5104,7 +5104,7 @@ For friends who meet to laugh, give them tools that can go wrong through haste o
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: CHL-0306 Feeling closer after laughing together
+- Levers: CHL-0306 Feeling closer after laughing together; CHL-0406 Laughing at someone’s clumsy mishap
 - Works: none
 - Check: If friends come to the game to laugh, do they have tools that can go wrong through their own haste or misjudgement while the others watch?
   - Pass: Friends laugh loudest at a slip one of them made, can see exactly how it happened, and retell it after the session.
@@ -5128,7 +5128,7 @@ Experiments with two cooperative games found that playing with a human teammate 
 
 - Sources: [CHI PLAY: ACM SIGCHI Annual Symposium on Computer-Human Interaction in Play](<https://chiplay.acm.org/>); [Lostgarden](<https://lostgarden.com/>)
 - Evidence: study
-- Levers: CHL-0321 Preferring to accomplish something together
+- Levers: CHL-0321 Preferring to accomplish something together; CHL-0376 Choosing company even without extra fun
 - Works: Left 4 Dead 2
 - Check: In cooperative play, does the game look for a human teammate first and use a computer one only where nobody is available?
   - Pass: Queue while other people are looking for a game: the free places go to them, plainly labelled bots fill only what is left, and a person who arrives later can take over from one.
@@ -5152,7 +5152,7 @@ If rivals act while a player is away, do not let them undo hours of work before 
 
 - Sources: [Designer Notes](<https://www.designer-notes.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0448 Weighing a loss more heavily than an equal gain
 - Works: none
 - Check: If rivals can act while a player is away, is that player safe from losing hours of work before they can respond?
   - Pass: A player who returns after being attacked finds a loss they can recover from and most of their work standing, and the attacker still gained something.
@@ -5188,7 +5188,7 @@ A place far down a worldwide list tells most players only that they are behind; 
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: CHL-0330 Pushing harder when a rival competes; CHL-0331 Competing more intensely near first place
+- Levers: CHL-0196 Speeding up near a reward threshold; CHL-0330 Pushing harder when a rival competes
 - Works: none
 - Check: Where the game ranks its players, does it compare them with people they know and show a next place they could reach?
   - Pass: Asked about their rank, players name the friend, neighbour or group member just above them and what it would take to pass that person.
@@ -5212,7 +5212,7 @@ With three or more players, an effect whose target is chosen opens promises, thr
 
 - Sources: [Making Magic](<https://magic.wizards.com/en/news/making-magic>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0246 Using a threat to obtain compliance
 - Works: none
 - Check: With three or more players, are there effects that let a player choose who is helped or harmed?
   - Pass: Before such an effect is used, others at the table make offers, threats or pleas, and the player using it weighs them.
@@ -5296,7 +5296,7 @@ Waiting is easier to bear with a known end and something to do; show the most it
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0504 Growing bored and wanting something else
 - Works: none
 - Check: While players wait for a match, are they told the longest it can take and given something to do until then?
   - Pass: Waiting testers can say how much longer it may be, spend the time practising, watching or fooling about, and get warning before the match interrupts them.
@@ -5320,7 +5320,7 @@ People can only build on a past meeting if they know who they met; give each pla
 
 - Sources: [Lostgarden](<https://lostgarden.com/>)
 - Evidence: account
-- Levers: CHL-0311 Learning to rely on a partner who returns favors
+- Levers: CHL-0311 Learning to rely on a partner who returns favors; CHL-0380 Becoming friends beyond the game
 - Works: none
 - Check: Where players may meet again, can they recognise one another at a glance by a stable name and a distinct look?
   - Pass: Shown a busy scene, testers pick out someone they played with earlier, and they greet or refer to that player by name.
@@ -5332,7 +5332,7 @@ Make the first exchange between strangers cost almost nothing, and let it go una
 
 - Sources: [Lostgarden](<https://lostgarden.com/>)
 - Evidence: account
-- Levers: CHL-0311 Learning to rely on a partner who returns favors
+- Levers: CHL-0550 Hurting at being left out of the group
 - Works: none
 - Check: Can a stranger make a first approach that costs almost nothing and causes no embarrassment if it is ignored?
   - Pass: Players who have never met wave, follow, wait or make a sound at each other unprompted, and those who get no reply simply carry on and try with someone else.
@@ -5356,7 +5356,7 @@ Another person arriving uninvited can feel like a threat; let players decide whe
 
 - Sources: [Lostgarden](<https://lostgarden.com/>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: postmortems
-- Levers: none
+- Levers: CHL-0573 Wanting outsiders kept out of a place that feels ours
 - Works: none
 - Check: Unless dread of intruders is the point, can players decide whether and when a stranger may enter their game?
   - Pass: Testers find the setting before a stranger appears, can say who is able to come in, and are left alone once they have refused.
@@ -5380,7 +5380,7 @@ If one side can take the goods and leave, distrust spreads to everyone; have bot
 
 - Sources: [Lostgarden](<https://lostgarden.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0549 Feeling betrayed by someone trusted
 - Works: none
 - Check: Where strangers trade and treachery is not the point, must both sides confirm the same exchange before the game carries it out?
   - Pass: Each trader sees both offers, nothing moves until both accept, and changing or withdrawing an offer leaves nobody out of pocket.
@@ -5440,7 +5440,7 @@ A game for several people is only as easy to start as its hardest purchase; let 
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: CHL-0376 Choosing company even without extra fun
+- Levers: none
 - Works: none
 - Check: If the game is for several people, can one owner get the rest of the group playing without each of them buying it?
   - Pass: Starting from one purchased copy, a tester brings in friends who own nothing, through a shared screen, a shared copy or a free pass, and they play the same evening.
@@ -5452,7 +5452,7 @@ Bad conduct often follows from what a system pays for; trace what players gain b
 
 - Sources: [Lostgarden](<https://lostgarden.com/>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0245 Choosing harm as a means to a payoff
 - Works: none
 - Check: When players behave badly, does the team trace what the rules let them gain by it and change that before anything else?
   - Pass: For a recent conduct problem the team can name the reward behind it, show the rule it altered, and show what happened to the behaviour afterwards.
@@ -5464,7 +5464,7 @@ Newcomers copy what they see others do, more than what the rules say; feature ge
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>); [Lostgarden](<https://lostgarden.com/>)
 - Evidence: account
-- Levers: CHL-0361 Feeling moved to kindness by witnessed virtue
+- Levers: CHL-0361 Feeling moved to kindness by witnessed virtue; CHL-0426 Choosing what many others have chosen
 - Works: none
 - Check: Does a newcomer see generous and patient play being honoured, and little abuse, in the first hours with the community?
   - Pass: Go through a new account's early sessions: considerate players are visibly featured, abuse rarely appears, and newcomers begin to copy the courtesies they saw.
@@ -5488,7 +5488,7 @@ A penalty with its reasons attached reforms more people than a bare one; send th
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: study
-- Levers: none
+- Levers: CHL-0421 Wanting to make amends after causing harm
 - Works: none
 - Check: When a player is penalised, do they promptly receive the reasons and the evidence of what they did?
   - Pass: The notice arrives with the penalty and shows the actual conduct, such as the messages sent, and the team compares how penalised players behave afterwards.
@@ -5500,7 +5500,7 @@ One player's bad evening spreads to those who hear it; let each person close the
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: study
-- Levers: none
+- Levers: CHL-0243 Taking an earlier provocation out on someone else
 - Works: none
 - Check: Can a player who is being abused close the channel it comes through during play and carry on with the game?
   - Pass: A tester receiving unwelcome messages finds the control mid-match, the messages stop at once, and the rest of the game works as before.
@@ -5512,7 +5512,7 @@ People who help run a community want to know that it mattered; show each of them
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: study
-- Levers: none
+- Levers: CHL-0572 Wanting to have an effect on other people
 - Works: none
 - Check: Where volunteers help run the community, is each one shown what their own contribution changed?
   - Pass: A volunteer can look up or is sent the results of their own work, such as problems prevented, and mentions those results when asked why they continue.
@@ -5548,7 +5548,7 @@ Some players leave a team match without knowing that it spoils the match for eve
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: study
-- Levers: none
+- Levers: CHL-0421 Wanting to make amends after causing harm
 - Works: none
 - Check: When a player tries to leave a team match, does the game tell them then what it will cost the others?
   - Pass: The message appears as they try to quit, new players can repeat what it said, some choose to stay, and anyone who must go can still leave.
@@ -5608,7 +5608,7 @@ Once a rank is on show, a player who cares about it risks something in every mat
 
 - Sources: [Raph Koster - Game designer, author, speaker](<https://www.raphkoster.com/>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0194 Trying to preserve a previous level of performance; CHL-0448 Weighing a loss more heavily than an equal gain
 - Works: none
 - Check: If players have a visible rank, can they play another match without fearing that one result will cost them much of it?
   - Pass: Players can explain why their rank moved, keep queuing and trying new things after losses, know in advance about any restart, and still find the rank a fair measure of skill.
@@ -5778,7 +5778,7 @@ Give an unproven idea a small team and fixed dates on which someone plays it and
 
 - Sources: [Lostgarden](<https://lostgarden.com/>); [How to Prototype a Game in Under 7 Days](<https://www.gamedeveloper.com/game-platforms/how-to-prototype-a-game-in-under-7-days>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0453 Pressing on because so much is already spent
 - Works: none
 - Check: Does each unproven idea have a small team and fixed dates on which someone plays it and decides whether it goes on?
   - Pass: The calendar shows the dates, the decision after each one refers to how the game played, and people have been moved off an idea that was still not enjoyable.
@@ -5838,7 +5838,7 @@ If testers stay bored after several rounds of changes, doubt the basic idea and 
 
 - Sources: [Postmortems (Game Developer / Gamasutra archive)](<https://www.gamedeveloper.com/keyword/postmortems>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: postmortems
-- Levers: none
+- Levers: CHL-0453 Pressing on because so much is already spent
 - Works: none
 - Check: When testers stayed bored after several rounds of changes, did the team question the basic idea and rebuild around the parts they liked?
   - Pass: The record shows tuning being stopped, the underlying idea named as the problem, and a new version built from what testers had enjoyed.
@@ -6162,7 +6162,7 @@ When the work clearly will not fit, drop whole features at once; a cut made late
 
 - Sources: [Postmortems (Game Developer / Gamasutra archive)](<https://www.gamedeveloper.com/keyword/postmortems>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: postmortems
-- Levers: none
+- Levers: CHL-0453 Pressing on because so much is already spent
 - Works: none
 - Check: Once it is clear that the work will not fit, does the team drop whole features straight away?
   - Pass: Soon after an estimate shows too much work, named features are gone from the plan and the people on them have moved to what remains.
@@ -6222,7 +6222,7 @@ At each milestone ask whether the idea the project began with is still its best;
 
 - Sources: [Designer Notes](<https://www.designer-notes.com/>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0453 Pressing on because so much is already spent
 - Works: none
 - Check: At each milestone, does the team ask whether its original idea is still the strongest one in the game, and openly decide what to do about the answer?
   - Pass: Milestone notes name the strongest idea at that point and record a decision to stay or to move towards a newer one, with reasons.
@@ -6282,7 +6282,7 @@ Show people what the game does now and keep hopes to yourself; a promise you can
 
 - Sources: [Postmortems (Game Developer / Gamasutra archive)](<https://www.gamedeveloper.com/keyword/postmortems>); [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: postmortems
-- Levers: none
+- Levers: CHL-0477 Being let down by a reward smaller than the last
 - Works: none
 - Check: Does everything the team promises in public already work in the game?
   - Pass: Each feature named in a trailer, page or interview can be shown running in the current version, and any talk of direction is plainly marked as not promised.
@@ -6318,7 +6318,7 @@ Ask each person to write down and rank what helped and what hurt before anyone s
 
 - Sources: [Game Developer - Design](<https://www.gamedeveloper.com/design>)
 - Evidence: account
-- Levers: none
+- Levers: CHL-0425 Agreeing with a group against one’s own eyes; CHL-0590 Revealing more when nobody can identify you
 - Works: none
 - Check: Before a review is discussed aloud, does each person write down and rank what helped and what hurt, with the choice to stay unnamed?
   - Pass: Written answers from everyone are in before the talking starts, and points first raised by junior or quiet people appear in what is discussed.
