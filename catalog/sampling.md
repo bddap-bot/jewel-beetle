@@ -85,7 +85,7 @@ both source IDs. Leave ambiguous matches separate with a note for review.
 Two surveys supply separate rounds. In the first, people reconstructed the
 previous day episode by episode, under 16 broad activities. In the second, a
 smartphone app asked people at random moments what they were doing, from a
-list of 40 that includes arts, hobbies, gardening, music, spectator sport
+list of 42 that includes arts, hobbies, gardening, music, spectator sport
 and games.
 
 ### Day reconstruction survey
@@ -291,8 +291,8 @@ catalog work of that source's kind.
     catalog's relaxing, not napping. Working includes studying, and housework
     includes DIY.
   * The people who answered are app users in the UK who volunteered from
-    2010 to 2016, 33 years old on average, and answered while awake. The
-    coefficients describe happiness at the time, not a lasting benefit.
+    2010 to 2016, 33 years old on average. The coefficients describe
+    happiness at the time, not a lasting benefit.
 
 List each selection in a round, one line per work, list and rank (here
 `steam-1`; the media sample is `media-1` and `media-2`, and the ranked

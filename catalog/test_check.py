@@ -219,16 +219,16 @@ class CatalogTest(unittest.TestCase):
             (drm, "popularity", [(3, "1.00"), (10, "0.90"), (2, "0.90")]), (drm, "popularity", [(17, "1.00"), (2, "0.90")]),
             (drm, "popularity", [(2, "0.90"), (3, "0.90")]), (drm, "popularity", [(3, "1.01"), (2, "0.80")]),
             (drm, "rating", [(3, "6.01"), (2, "5.00")]), (drm, "popularity", [(3, "0.901"), (2, "0.80")]),
-            (drm, "rating", [(3, "10.90"), (2, "5.00")]), (drm, "popularity", [(3, "0001"), (2, "0.80")]),
+            (drm, "rating", [(3, "10.90"), (2, "5.00")]), (drm, "popularity", [(3, "1_00"), (2, "0.80")]), (drm, "popularity", [(3, "0001"), (2, "0.80")]),
             (drm, "popularity", [(3, ".90"), (2, "0.80")]), (drm, "popularity", [(3, None), (2, "0.80")]),
-            (drm, "rating", [(3, "5.001"), (2, "5.00")]), (drm, "rating", [(3, "5x00"), (2, "5.00")]),
+            (drm, "rating", [(3, "5.001"), (2, "5.00")]), (drm, "rating", [(3, "5_00"), (2, "5.00")]),
             (app, "popularity", [(3, "9.00%"), (2, "10.00%")]), (app, "popularity", [(41, "2.00%"), (2, "1.00%")]),
             (app, "popularity", [(3, "2.00"), (2, "1.00")]), (app, "popularity", [(3, "100.01%"), (2, "1.00%")]),
             (app, "popularity", [(3, "2.00%"), (2, "-1.00%")]), (app, "popularity", [(3, "02.00%"), (2, "1.00%")]),
-            (app, "popularity", [(3, "2.001%"), (2, "1.00%")]), (app, "popularity", [(3, "2x00%"), (2, "1.00%")]),
+            (app, "popularity", [(3, "2.001%"), (2, "1.00%")]), (app, "popularity", [(3, "2_00%"), (2, "1.00%")]),
             (app, "rating", [(3, "-2.00"), (2, "-1.00")]), (app, "rating", [(3, "2.00***"), (2, "1.00")]),
             (app, "rating", [(3, "100.01"), (2, "1.00")]), (app, "rating", [(3, "02.00"), (2, "1.00")]),
-            (app, "rating", [(3, "2.001"), (2, "1.00")]), (app, "rating", [(3, "2x00"), (2, "1.00")]),
+            (app, "rating", [(3, "2.001"), (2, "1.00")]), (app, "rating", [(3, "2_00"), (2, "1.00")]),
         ]:
             self.survey(source, metric, values)
             with self.subTest(source=source, metric=metric, values=values), self.assertRaises(ValueError):
