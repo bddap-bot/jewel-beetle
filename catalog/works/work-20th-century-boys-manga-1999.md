@@ -6,9 +6,15 @@
 ## Why it is in the map
 
 - Ranked 1 by popularity in MyAnimeList manga: Science fiction on 2026-12-22 ([ranking](<https://myanimelist.net/manga/genre/24/Sci-Fi>), [entry](<https://myanimelist.net/manga/3/20th_Century_Boys>), sampling round `media-1`)
+  - Score: 322K members
+  - Order: set by the source, read on 2026-12-22
+  - Warning: Members counts include plan-to-watch or plan-to-read entries.
 - Ranked 1 by rating in MyAnimeList manga: Science fiction on 2026-12-22 ([ranking](<https://myanimelist.net/manga/genre/24/Sci-Fi>), [entry](<https://myanimelist.net/manga/3/20th_Century_Boys>), sampling round `media-1`)
+  - Score: 8.93 out of 10
+  - Order: set by the source, read on 2026-12-22
+  - Warning: Scores are community averages shown to two decimals; equal displayed scores keep the site's order.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (8)
 

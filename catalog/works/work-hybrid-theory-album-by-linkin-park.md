@@ -5,9 +5,13 @@
 
 ## Why it is in the map
 
-- Ranked 3 by popularity in Music albums: Rock on 2026-12-22 ([ranking](<https://api.listenbrainz.org/1/stats/sitewide/release-groups?range=all_time&count=1000>), [entry](<https://musicbrainz.org/release-group/b5b4bb4b-8ba5-3acf-88cb-4cae2699d8da>), sampling round `media-3`)
+- Ranked 3 by popularity in Music albums: Rock on 2026-12-22 ([source list](<https://api.listenbrainz.org/1/stats/sitewide/release-groups?range=all_time&count=1000>), [entry](<https://musicbrainz.org/release-group/b5b4bb4b-8ba5-3acf-88cb-4cae2699d8da>), sampling round `media-3`)
+  - Score: 1,153,846 listens
+  - Order: calculated from figures read on 2026-12-22: the listen counts in the source list, among albums of this genre
+  - Warning: ListenBrainz users send in their own listening. They are self-selected, and the counts cover listens they recorded since 2002.
+  - Warning: MusicBrainz genre votes come from its editors, few per album. Eight of the 1,000 albums have no MusicBrainz ID and so no genre; the most played of them is 243rd. One album is listed twice, and its higher entry counts.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (8)
 

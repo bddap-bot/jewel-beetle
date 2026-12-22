@@ -6,8 +6,11 @@
 ## Why it is in the map
 
 - Ranked 1 by rating in Prose books: Biography on 2026-12-22 ([ranking](<https://openlibrary.org/search.json?q=subject:biography&sort=rating&limit=60&fields=key,title,author_name,subject,ratings_average,ratings_count,readinglog_count,first_publish_year>), [entry](<https://openlibrary.org/works/OL17824318W>), sampling round `media-3`)
+  - Score: 4.56 out of 5, the average of 72 ratings
+  - Order: set by the source, read on 2026-12-22
+  - Warning: Open Library readers assign the subjects, so some books fit the genre loosely, and one book can appear in several genres.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (8)
 

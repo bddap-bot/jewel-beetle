@@ -6,8 +6,11 @@
 ## Why it is in the map
 
 - Ranked 2 by popularity in Podcasts: Fiction on 2026-12-22 ([ranking](<https://podcasts.apple.com/us/charts/shows?l=en-US&genre=1483>), [entry](<https://podcasts.apple.com/us/podcast/id947899573>), sampling round `media-3`)
+  - Score: the source shows none for this order; rated 4.90 out of 5, the mean of 35,672 ratings
+  - Order: set by the source, read on 2026-12-22
+  - Warning: Apple does not say how it orders the chart, which changes daily and can favour recent activity.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (9)
 

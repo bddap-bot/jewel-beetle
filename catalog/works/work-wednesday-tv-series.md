@@ -6,8 +6,11 @@
 ## Why it is in the map
 
 - Ranked 3 by popularity in Live-action television: Comedy on 2026-12-22 ([ranking](<https://www.tvmaze.com/shows?Show%5BshowType_enum%5D=1&Show%5Bgenre%5D=2&Show%5Bsort%5D=1>), [entry](<https://www.tvmaze.com/shows/53647/wednesday>), sampling round `media-3`)
+  - Score: the source shows none for this order; rated 7.9 out of 10 from 329 ratings
+  - Order: set by the source, read on 2026-12-22
+  - Warning: TVmaze shows no number behind its popularity order. Current and recent series rank high.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (10)
 

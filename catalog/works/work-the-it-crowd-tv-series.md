@@ -6,8 +6,11 @@
 ## Why it is in the map
 
 - Ranked 1 by rating in Live-action television: Comedy on 2026-12-22 ([ranking](<https://www.tvmaze.com/shows?Show%5BshowType_enum%5D=1&Show%5Bgenre%5D=2&Show%5Bsort%5D=7>), [entry](<https://www.tvmaze.com/shows/539/the-it-crowd>), sampling round `media-3`)
+  - Score: 8.7 out of 10 from 174 ratings
+  - Order: set by the source, read on 2026-12-22
+  - Warning: Ratings are rounded to one decimal, so the source order alone separates shows with equal ratings.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (12)
 

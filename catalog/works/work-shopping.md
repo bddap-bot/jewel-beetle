@@ -5,10 +5,20 @@
 
 ## Why it is in the map
 
-- Ranked 2 by rating in Activities: Food and household on 2026-12-22 ([ranking](<https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3>), [entry](<https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3>), sampling round `activities-1`)
-- Ranked 3 by rating in Activities: Work, chores and care on 2026-12-22 ([ranking](<https://cep.lse.ac.uk/pubs/download/dp1932.pdf#page=44>), [entry](<https://cep.lse.ac.uk/pubs/download/dp1932.pdf#page=44>), sampling round `activities-2`)
+- Ranked 2 by rating in Activities: Food and household on 2026-12-22 ([source list](<https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3>), [entry](<https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3>), sampling round `activities-1`)
+  - Score: mean positive affect 3.95, from 0 to 6
+  - Order: calculated from figures read on 2026-12-22: the survey's table
+  - Warning: The 909 employed women who had worked on the day they reconstructed, from a convenience sample of 1,018; published 3 December 2004.
+  - Warning: An episode reported with several activities counts toward each of them.
+  - Warning: Each mean covers only the episodes respondents reported for that activity.
+- Ranked 3 by rating in Activities: Work, chores and care on 2026-12-22 ([source list](<https://cep.lse.ac.uk/pubs/download/dp1932.pdf#page=44>), [entry](<https://cep.lse.ac.uk/pubs/download/dp1932.pdf#page=44>), sampling round `activities-2`)
+  - Score: estimated difference in happiness 0.71, on a 0 to 100 scale
+  - Order: calculated from figures read on 2026-12-22: the survey's table
+  - Warning: 2,234,753 responses from 30,928 UK app users, 2010 to 2016, who chose to take part; mean age 33 and about 80% employed. Discussion paper no. 1932, revised November 2025.
+  - Warning: Respondents ticked every activity under way, about 1.7 on average, so shares add up to more than 100%.
+  - Warning: The coefficient is an adjusted difference in happiness on a 0 to 100 scale, not a score people gave the activity.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (9)
 

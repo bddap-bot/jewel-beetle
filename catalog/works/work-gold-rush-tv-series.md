@@ -6,9 +6,15 @@
 ## Why it is in the map
 
 - Ranked 3 by popularity in Live-action television: Reality on 2026-12-22 ([ranking](<https://www.tvmaze.com/shows?Show%5BshowType_enum%5D=3&Show%5Bgenre%5D=&Show%5Bsort%5D=1>), [entry](<https://www.tvmaze.com/shows/702/gold-rush>), sampling round `media-3`)
+  - Score: the source shows none for this order; rated 8 out of 10 from 82 ratings
+  - Order: set by the source, read on 2026-12-22
+  - Warning: TVmaze shows no number behind its popularity order. Current and recent series rank high.
 - Ranked 2 by rating in Live-action television: Reality on 2026-12-22 ([ranking](<https://www.tvmaze.com/shows?Show%5BshowType_enum%5D=3&Show%5Bgenre%5D=&Show%5Bsort%5D=7>), [entry](<https://www.tvmaze.com/shows/702/gold-rush>), sampling round `media-3`)
+  - Score: 8 out of 10 from 82 ratings
+  - Order: set by the source, read on 2026-12-22
+  - Warning: Ratings are rounded to one decimal, so the source order alone separates shows with equal ratings.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (8)
 

@@ -6,9 +6,15 @@
 ## Why it is in the map
 
 - Ranked 1 by rating in RPG on 2026-12-21 ([ranking](<https://store.steampowered.com/search/?sort_by=Reviews_DESC&tags=122&category1=998&cc=us&l=english>), [entry](<https://store.steampowered.com/app/2220360/>), sampling round `steam-1`)
+  - Score: Overwhelmingly Positive, 98% positive of 4,943 reviews
+  - Order: set by the source, read on 2026-12-21
+  - Warning: Steam states that the review score is calculated from reviews written in the visitor's language, here English.
 - Ranked 3 by rating in Horror on 2026-12-21 ([ranking](<https://store.steampowered.com/search/?sort_by=Reviews_DESC&tags=1667&category1=998&cc=us&l=english>), [entry](<https://store.steampowered.com/app/2220360/>), sampling round `steam-1`)
+  - Score: Overwhelmingly Positive, 98% positive of 4,943 reviews
+  - Order: set by the source, read on 2026-12-21
+  - Warning: Steam states that the review score is calculated from reviews written in the visitor's language, here English.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (8)
 

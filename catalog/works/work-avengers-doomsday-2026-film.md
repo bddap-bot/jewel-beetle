@@ -6,9 +6,15 @@
 ## Why it is in the map
 
 - Ranked 1 by popularity in TMDB movies: Science fiction on 2026-12-22 ([ranking](<https://www.themoviedb.org/genre/878-science-fiction/movie?sort_by=popularity.desc>), [entry](<https://www.themoviedb.org/movie/1003596>), sampling round `media-1`)
+  - Score: the source shows none for this order; user score 66%
+  - Order: set by the source, read on 2026-12-22
+  - Warning: TMDB popularity reflects recent activity on the site, so recent releases rank near long-standing titles.
 - Ranked 1 by popularity in TMDB movies: Science fiction on 2026-12-22 ([ranking](<https://www.themoviedb.org/genre/878-science-fiction/movie?sort_by=popularity.desc>), [entry](<https://www.themoviedb.org/movie/1003596>), sampling round `media-2`)
+  - Score: the source shows none for this order; user score 66%
+  - Order: set by the source, read on 2026-12-22
+  - Warning: TMDB popularity reflects recent activity on the site, so recent releases rank near long-standing titles.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (7)
 

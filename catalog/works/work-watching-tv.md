@@ -5,10 +5,20 @@
 
 ## Why it is in the map
 
-- Ranked 2 by popularity in Activities: Rest and reflection on 2026-12-22 ([ranking](<https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3>), [entry](<https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3>), sampling round `activities-1`)
-- Ranked 3 by rating in Activities: Rest and reflection on 2026-12-22 ([ranking](<https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3>), [entry](<https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3>), sampling round `activities-1`)
+- Ranked 2 by popularity in Activities: Rest and reflection on 2026-12-22 ([source list](<https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3>), [entry](<https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3>), sampling round `activities-1`)
+  - Score: 0.75 of respondents, as a proportion from 0 to 1
+  - Order: calculated from figures read on 2026-12-22: the survey's table
+  - Warning: The 909 employed women who had worked on the day they reconstructed, from a convenience sample of 1,018; published 3 December 2004.
+  - Warning: An episode reported with several activities counts toward each of them.
+  - Warning: Participation includes obligations and says nothing about preference.
+- Ranked 3 by rating in Activities: Rest and reflection on 2026-12-22 ([source list](<https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3>), [entry](<https://pdodds.w3.uvm.edu/files/papers/others/everything/kahneman2004a.pdf#page=3>), sampling round `activities-1`)
+  - Score: mean positive affect 4.19, from 0 to 6
+  - Order: calculated from figures read on 2026-12-22: the survey's table
+  - Warning: The 909 employed women who had worked on the day they reconstructed, from a convenience sample of 1,018; published 3 December 2004.
+  - Warning: An episode reported with several activities counts toward each of them.
+  - Warning: Each mean covers only the episodes respondents reported for that activity.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (15)
 

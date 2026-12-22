@@ -6,8 +6,11 @@
 ## Why it is in the map
 
 - Ranked 1 by popularity in MyAnimeList anime: Comedy on 2026-12-22 ([ranking](<https://myanimelist.net/anime/genre/4/Comedy>), [entry](<https://myanimelist.net/anime/30276/One_Punch_Man>), sampling round `media-1`)
+  - Score: 3.6M members
+  - Order: set by the source, read on 2026-12-22
+  - Warning: Members counts include plan-to-watch or plan-to-read entries.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (7)
 

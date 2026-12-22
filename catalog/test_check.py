@@ -435,6 +435,7 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(set(re.findall(r"CHL-[0-9]{4,}", trace)),
                          {edge["lever"] for edge in edges
                           if edge["work"] == work})
+        self.assertNotRegex(re.sub(r"\[(CHL-[0-9]+)\]\(levers/\1\.md\)", "", trace), "CHL-")
 
     def test_guides_cite_current_records(self):
         root = Path(__file__).parent

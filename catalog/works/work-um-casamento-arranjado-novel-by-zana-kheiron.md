@@ -6,8 +6,12 @@
 ## Why it is in the map
 
 - Ranked 2 by popularity in Prose books: Romance on 2026-12-22 ([ranking](<https://openlibrary.org/search.json?q=subject:romance&sort=readinglog&limit=60&fields=key,title,author_name,subject,ratings_average,ratings_count,readinglog_count,first_publish_year>), [entry](<https://openlibrary.org/works/OL35351151W>), sampling round `media-3`)
+  - Score: on 23,671 reading logs
+  - Order: set by the source, read on 2026-12-22
+  - Warning: Open Library readers assign the subjects, so some books fit the genre loosely, and one book can appear in several genres.
+  - Warning: Um casamento arranjado has 15 edition records with differing publishers and little public documentation, so its high counts may not reflect one published book.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (6)
 

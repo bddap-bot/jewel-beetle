@@ -6,8 +6,11 @@
 ## Why it is in the map
 
 - Ranked 3 by rating in MyAnimeList anime: Comedy on 2026-12-22 ([ranking](<https://myanimelist.net/anime/genre/4/Comedy>), [entry](<https://myanimelist.net/anime/9969/Gintama>), sampling round `media-1`)
+  - Score: 9.02 out of 10
+  - Order: set by the source, read on 2026-12-22
+  - Warning: Scores are community averages shown to two decimals; equal displayed scores keep the site's order.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (7)
 

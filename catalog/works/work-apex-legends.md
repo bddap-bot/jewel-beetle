@@ -5,10 +5,16 @@
 
 ## Why it is in the map
 
-- Ranked 3 by popularity in Free to Play on 2026-12-21 ([ranking](<https://steamspy.com/tag/Free+to+Play>), [entry](<https://steamspy.com/app/1172470>), sampling round `steam-1`)
-- Ranked 1 by popularity in Horror on 2026-12-21 ([ranking](<https://steamspy.com/tag/Horror>), [entry](<https://steamspy.com/app/1172470>), sampling round `steam-1`)
+- Ranked 3 by popularity in Free to Play on 2026-12-21 ([source list](<https://steamspy.com/tag/Free+to+Play>), [entry](<https://steamspy.com/app/1172470>), sampling round `steam-1`)
+  - Score: 100,000,000 to 200,000,000 owners, estimated
+  - Order: calculated from figures read on 2026-12-21: the ownership estimates in the source list
+  - Warning: Data recovery in progress. Ownership estimates from 7 June 2025 to 9 November 2026 may repeat older values. Fresh estimates are being rebuilt; coverage varies by game.
+- Ranked 1 by popularity in Horror on 2026-12-21 ([source list](<https://steamspy.com/tag/Horror>), [entry](<https://steamspy.com/app/1172470>), sampling round `steam-1`)
+  - Score: 100,000,000 to 200,000,000 owners, estimated
+  - Order: calculated from figures read on 2026-12-21: the ownership estimates in the source list
+  - Warning: Data recovery in progress. Ownership estimates from 7 June 2025 to 9 November 2026 may repeat older values. Fresh estimates are being rebuilt; coverage varies by game.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (14)
 

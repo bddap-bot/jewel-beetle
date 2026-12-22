@@ -5,9 +5,12 @@
 
 ## Why it is in the map
 
-- Ranked 2 by popularity in Platformer on 2026-12-21 ([ranking](<https://steamspy.com/tag/Platformer>), [entry](<https://steamspy.com/app/291550>), sampling round `steam-1`)
+- Ranked 2 by popularity in Platformer on 2026-12-21 ([source list](<https://steamspy.com/tag/Platformer>), [entry](<https://steamspy.com/app/291550>), sampling round `steam-1`)
+  - Score: 20,000,000 to 50,000,000 owners, estimated
+  - Order: calculated from figures read on 2026-12-21: the ownership estimates in the source list
+  - Warning: Data recovery in progress. Ownership estimates from 7 June 2025 to 9 November 2026 may repeat older values. Fresh estimates are being rebuilt; coverage varies by game.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (8)
 

@@ -6,10 +6,19 @@
 ## Why it is in the map
 
 - Ranked 3 by rating in MyAnimeList anime: Drama on 2026-12-22 ([ranking](<https://myanimelist.net/anime/genre/8/Drama>), [entry](<https://myanimelist.net/anime/9253/Steins_Gate>), sampling round `media-1`)
+  - Score: 9.07 out of 10
+  - Order: set by the source, read on 2026-12-22
+  - Warning: Scores are community averages shown to two decimals; equal displayed scores keep the site's order.
 - Ranked 1 by popularity in MyAnimeList anime: Science fiction on 2026-12-22 ([ranking](<https://myanimelist.net/anime/genre/24/Sci-Fi>), [entry](<https://myanimelist.net/anime/9253/Steins_Gate>), sampling round `media-1`)
+  - Score: 2.9M members
+  - Order: set by the source, read on 2026-12-22
+  - Warning: Members counts include plan-to-watch or plan-to-read entries.
 - Ranked 1 by rating in MyAnimeList anime: Science fiction on 2026-12-22 ([ranking](<https://myanimelist.net/anime/genre/24/Sci-Fi>), [entry](<https://myanimelist.net/anime/9253/Steins_Gate>), sampling round `media-1`)
+  - Score: 9.07 out of 10
+  - Order: set by the source, read on 2026-12-22
+  - Warning: Scores are community averages shown to two decimals; equal displayed scores keep the site's order.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (11)
 

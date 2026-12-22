@@ -30,7 +30,7 @@ Without a clone, read any file here under
 | `edges.jsonl` | Every link between a work and a lever |
 | `samples.jsonl` | The rankings the works were selected from |
 | `levers/<lever ID>.md` | One lever with its sources and examples, or for a retired ID the lever it was merged into |
-| `works/<work ID>.md` | One work with the rankings that selected it and its levers |
+| `works/<work ID>.md` | One work with the rankings that selected it, their scores and warnings, and its levers |
 
 With a clone, search from the repository root with [jq](https://jqlang.org/):
 

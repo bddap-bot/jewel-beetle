@@ -6,8 +6,12 @@
 ## Why it is in the map
 
 - Ranked 3 by rating in TMDB movies: Comedy on 2026-12-22 ([ranking](<https://www.themoviedb.org/movie/top-rated?with_genres=35>), [entry](<https://www.themoviedb.org/movie/19404>), sampling round `media-2`)
+  - Score: user score 85%
+  - Order: set by the source, read on 2026-12-22
+  - Warning: The chart states a minimum of 300 user votes in its filter panel but shows no vote count per film, so the minimum is the chart's own filter rather than a count read from each entry.
+  - Warning: User scores are rounded to whole percentages. Dilwale Dulhania Le Jayenge (third) and Parasite (fourth) both show 85%; the source order alone separates them.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (11)
 

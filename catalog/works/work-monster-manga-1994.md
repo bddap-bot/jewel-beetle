@@ -6,8 +6,11 @@
 ## Why it is in the map
 
 - Ranked 2 by rating in MyAnimeList manga: Drama on 2026-12-22 ([ranking](<https://myanimelist.net/manga/genre/8/Drama>), [entry](<https://myanimelist.net/manga/1/Monster>), sampling round `media-1`)
+  - Score: 9.16 out of 10
+  - Order: set by the source, read on 2026-12-22
+  - Warning: Scores are community averages shown to two decimals; equal displayed scores keep the site's order.
 
-Ranks come from the [recorded samples](../samples.jsonl), which note each ranking's limits. The [sampling guide](../sampling.md) has the rules.
+Ranks, scores and warnings come from the [recorded samples](../samples.jsonl). The [sampling guide](../sampling.md) has the rules and the gaps in each round.
 
 ## Levers (16)
 
