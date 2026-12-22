@@ -9,9 +9,18 @@ from catalog import check as catalog  # noqa: E402
 TYPES = ("book", "talk", "postmortem", "essay", "blog", "paper", "framework", "patterns",
          "video", "course", "thesis", "community", "commentary", "wiki")
 ACCESS = ("free", "paid", "talk-video", "paper")
-CHAPTERS = ("difficulty-learning", "motivation", "teaching", "decisions-systems", "feel",
-            "exploration-puzzles", "level-design", "narrative-fiction", "social-multiplayer",
-            "process")
+CHAPTERS = {
+    "difficulty-learning": "Difficulty and learning",
+    "motivation": "Motivation",
+    "teaching": "Teaching",
+    "decisions-systems": "Decisions and systems",
+    "feel": "Feel",
+    "exploration-puzzles": "Exploration and puzzles",
+    "level-design": "Level design",
+    "narrative-fiction": "Narrative and fiction",
+    "social-multiplayer": "Social and multiplayer",
+    "process": "Process",
+}
 EVIDENCE = ("study", "postmortems", "account")
 
 
@@ -101,7 +110,7 @@ def check(root, catalog_root):
         for item, name in games.items():
             catalog.require(item in listed or not name.search(example),
                             f"example of {row['id']} names {item}, missing from works")
-        catalog.require(row["chapter"] in CHAPTERS, f"invalid chapter {row['chapter']!r}")
+        catalog.require(row["chapter"] in list(CHAPTERS), f"invalid chapter {row['chapter']!r}")
         catalog.require(row["evidence"] in EVIDENCE, f"invalid evidence {row['evidence']!r}")
         catalog.fields(row["check"], "question pass fail")
         for key, value in row["check"].items():

@@ -6,9 +6,13 @@ from it. Each principle names the levers it works through: entries in the
 design can evoke, identified by a `CHL-NNNN` ID. It also names the works in
 the catalog that evoke those levers, by their `work-` IDs.
 
+Read the principles by chapter in [index.md](index.md), each with its sources,
+evidence grade, levers, works and check. After changing a principle, a source
+or the catalog, run `python3 manual/index.py` and commit the regenerated
+index with the change; `./build` fails while the committed one differs.
+
 From the repository root, list the sources in rank order with
-`jq -c '{rank,id,title}' manual/sources.jsonl` and the principles with
-`jq -c '{id,name}' manual/principles.jsonl`. Run `python3 manual/check.py`
+`jq -c '{rank,id,title}' manual/sources.jsonl`. Run `python3 manual/check.py`
 to check the files and their links to the catalog offline and print the
 principle counts per chapter and per evidence grade, or `./build` for the
 complete suite.
@@ -28,8 +32,9 @@ When two principles say the same thing, merge them into the one with the
 lower ID, keep what only the other said, and record the retired ID in
 `redirects.jsonl`, pointing earlier redirects at the survivor too. Give a
 new principle the next integer above every current and retired ID; the
-checker reports a skipped or unrecorded one. Any principle ID mentioned in a
-principle's text must be a current one.
+checker reports a skipped or unrecorded one. Only `example`
+and `fails` may mention a principle's ID, and it must be a current one: the
+index shows the other fields, and each ID appears there once.
 
 `check` turns the principle into a test of one level or game, or of the team
 making it. `question` is worded so that yes means the principle is met,

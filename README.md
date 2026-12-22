@@ -82,4 +82,6 @@ The catalog checks require Python 3.
 Run `python3 icons.py` with `rsvg-convert` on PATH to rebuild the PNGs from `logo.svg`.
 
 See the [Common Human Levers catalog](catalog/) for design examples and sources.
+The [game design manual](manual/index.md) lists design principles by chapter,
+each with a check to apply to a level or a game.
 See [LICENSE](LICENSE) for the MIT license.

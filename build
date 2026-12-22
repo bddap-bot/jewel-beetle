@@ -4,6 +4,8 @@ python3 -B catalog/test_check.py
 python3 catalog/check.py
 python3 -B manual/test_check.py
 python3 manual/check.py
+python3 -B manual/test_index.py
+python3 -B manual/index.py
 export XDG_DATA_HOME
 XDG_DATA_HOME=$(mktemp -d)
 trap 'rm -rf "$XDG_DATA_HOME"' EXIT
@@ -18,3 +20,7 @@ for mode in --quit '--script tests.gd'; do
 done
 grep -q '256 unseen successor tags recovered' "$XDG_DATA_HOME/output"
 grep -q 'Return, replay, retry and resubmission distinguished' "$XDG_DATA_HOME/output"
+git show HEAD:manual/index.md | cmp - manual/index.md || {
+    echo 'manual/index.md is out of date: commit the regenerated file' >&2
+    exit 1
+}
