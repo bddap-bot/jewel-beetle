@@ -436,19 +436,28 @@ class CatalogTest(unittest.TestCase):
                          {edge["lever"] for edge in edges
                           if edge["work"] == work})
         self.assertNotRegex(re.sub(r"\[(CHL-[0-9]+)\]\(levers/\1\.md\)", "", trace), "CHL-")
-        for target in re.findall(r"\]\((?!https?:)([^)#]+)", trace):
-            self.assertTrue((root / target).is_file(), target)
 
-    def test_guides_cite_current_records(self):
+    def test_guides_cite_and_link_what_exists(self):
         root = Path(__file__).parent
         current = {json.loads(line)["id"] for table in ("levers", "works")
                    for line in (root / (table + ".jsonl")).read_text(encoding="utf-8").splitlines()}
-        for guide in [*(set(root.glob("*.md")) - {root / "index.md"}), root.parent / "CONTRIBUTING.md",
-                      root.parent / "manual/README.md"]:
-            cited = re.findall(r"\bCHL-[0-9]+|(?<=`)work-[a-z0-9-]+(?=`)",
-                               guide.read_text(encoding="utf-8"))
+        def resolves(guide, link):
+            name, _, fragment = link.partition("#")
+            path = guide.parent / name if name else guide
+            if not path.is_file():
+                return False
+            headings = re.findall(r"^#+ (.+)$", path.read_text(encoding="utf-8"), re.M) if fragment else []
+            return not fragment or fragment in {re.sub(r"[^\w -]", "", heading.lower()).replace(" ", "-")
+                                                for heading in headings}
+
+        for guide in [*(set(root.glob("*.md")) - {root / "index.md"}), root.parent / "README.md",
+                      root.parent / "CONTRIBUTING.md", root.parent / "manual/README.md"]:
+            text = guide.read_text(encoding="utf-8")
+            cited = re.findall(r"\bCHL-[0-9]+|(?<=`)work-[a-z0-9-]+(?=`)", text)
+            links = re.findall(r"\]\((?!https?:)([^)]+)\)", text)
             with self.subTest(guide=str(guide)):
                 self.assertEqual(set(cited) - current, set())
+                self.assertEqual([link for link in links if not resolves(guide, link)], [])
 
     def test_map_faults(self):
         def add(table, **changes):

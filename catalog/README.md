@@ -64,8 +64,8 @@ Run `python3 catalog/check.py` to check the map offline. After changing a JSONL
 file, run `python3 catalog/index.py` and `python3 manual/index.py`, and commit the
 regenerated pages with the change. `catalog/index.py` deletes any other page in `levers/`
 and `works/`. It fails if a link on the pages is broken, or if one entry links to another
-that does not link back. `./build` runs the complete suite, and fails while the committed
-pages differ.
+that does not link back. `./build` runs the complete suite, which also checks the links in
+the hand-written guides, and fails while the committed pages differ.
 
 ## Schema
 
