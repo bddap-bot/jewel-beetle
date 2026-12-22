@@ -24,10 +24,11 @@ const ENCODER_WIRES = [[T,S,G],[T,S,G],[T,S,G],[P,C,O]]
 const SHARE = 0.49
 const MIX = [[1.0,0.0],[0.5,0.5],[0.0,1.0]]
 const TITLES = ["First contact","Cargo swap","Find the mark","Echo chamber","Future leak","Delay line","Induction","Black box","Twin orbit","Split relay","Lifeline","Spark gap","Steady pulse","Twin currents","Switchboard","Echo loom","Full circuit"]
-const GOALS = ["Match the probe token to a past token.","Return the tag on the matching token.",
-	"Find the token marked with the probe token.","Use the probe tag to find a past token. Read its tag.",
-	"Read the prior match’s tag. Cut out self and future.","Read the token two slots back at every probe.",
-	"Copy what followed this token last time.","Return the tag of the earlier match’s successor.",
+# Each goal states the problem and leaves the setting to the player.
+const GOALS = ["It looks for the wrong gem.","It finds the match and brings back the wrong gem.",
+	"The match now hangs in the tag row.","Every stop is wrong. Set all three.",
+	"It finds itself, and gems yet to come.","No match to find. Take the gem two places back.",
+	"What followed this gem last time? You did this one by hand.","Everything is loose. Bring the tag of what came next.",
 	"Pull the token two slots left of Q on every deal.",
 	"Aim at opposite neighbors of Q. Project the clues into target order.",
 	"Keep Q’s token when you add the two projected clues.",
@@ -40,14 +41,15 @@ const GOALS = ["Match the probe token to a past token.","Return the tag on the m
 const CHOICES = [
 	[[S],[T],[G,T],[T],[T],[P]],
 	[[S],[T],[T],[T],[T,G],[P]],
-	[[S],[T],[G,T,S],[T,G],[T,G],[P]],
-	[[S],[T],[T,G,S],[G,T],[T,G],[P]],
-	[[S],[T],[G,T],[T,G],[T,G],[O,C,P]],
-	[[S],[T],[S,B,D,T],[T,S,G],[G,T],[C,P]],
-	[[S,D,B],[T],[T,G],[T,G,R],[T,G],[P]],
+	[[S],[T],[G,T],[T,G],[T],[P]],
+	[[S],[T],[T,G],[G,T],[T,G],[P]],
+	[[S],[T],[T],[T],[T,G],[O,C,P]],
+	[[S],[T],[S,B,D],[T,S],[G,T],[P]],
+	[[S,D,B],[T],[T],[T,G,R],[T],[P]],
 	[[S,B,D],[G,T],[G,T,S],[G,T,S,R],[T,G],[O,C,P]]
 ]
-const PAR = [1,1,2,3,3,4,2,6,4,4,5,3,4,4,4,4,5]
+# Boards before Twin orbit count runs, not edits.
+const PAR = [1,1,1,1,1,1,1,1,4,4,5,3,4,4,4,4,5]
 const DATA = [
 	[["BACDA","DCEAB",4,"A"]],
 	[["CEADC","BAEDD",4,"B"],["DBACB","ECAAD",4,"C"]],
@@ -57,6 +59,59 @@ const DATA = [
 	[["BDAECE","CBAABD",4,"A"],["ABCEDD","BAABBA",5,"E"],["DEBDC","ACBDC",3,"E"]],
 	[["CABDEC","DBCEAD",5,"A"],["EBDACB","DCABEE",5,"D"],["BCDEAD","CEBBCC",5,"E"]]
 ]
+
+const SOLVED = [[S,T,T,T,T,P],[S,T,T,T,G,P],[S,T,T,G,T,P],[S,T,G,T,G,P],[S,T,T,T,G,P],[S,T,D,S,T,P],[B,T,T,R,T,P]]
+const ROWS = 12
+# Said once the player has used the thing it names.
+const NAMES = ["What it looks for is the query, Q.","What it brings back is the value, V.",
+	"What it matches against is the key, K.","Match scores become shares of 100%. That is softmax.",
+	"Closed columns are masked. That completes attention.","A place can be a query too.",
+	"One look writes the trace, the next reads it: induction."]
+const EQUATION = [["softmax",3],["(",3],["Q",0],["K",2],["ᵀ",2],["/ √d",3],["+ mask",4],[")",3],["V",1]]
+
+# A few made rows force the right wiring. Random ones show it holds anywhere.
+static func grown(n):
+	var rng = RandomNumberGenerator.new()
+	rng.seed = n
+	var batch = DATA[n].duplicate()
+	var width = batch[0][0].length()
+	while batch.size()<ROWS:
+		var text = ["",""]
+		for i in width*2:
+			text[i%2] += "ABCDE"[rng.randi_range(0,4)]
+		var sample = text+[rng.randi_range(2,width-1),""]
+		sample[3] = M.symbol(M.run(sample,SOLVED[n])[0])
+		if sample[3]!="·" and sample not in batch and hit(sample,M.run(sample,SOLVED[n])):
+			batch.append(sample)
+	if n>3:
+		lead_with_a_trap(n,batch)
+	return batch
+
+# Open on the row that the most wrong wirings also solve, so a lucky fit
+# meets its counterexample in the run.
+static func lead_with_a_trap(n,batch):
+	var start = CHOICES[n].map(func(options): return options[0])
+	var wirings = every(CHOICES[n])
+	var most = -1
+	var lead = 0
+	for i in batch.size():
+		if hit(batch[i],M.run(batch[i],start)):
+			continue
+		var fits = wirings.filter(func(p): return hit(batch[i],M.run(batch[i],p))).size()
+		if fits>most:
+			most = fits
+			lead = i
+	batch.push_front(batch.pop_at(lead))
+
+static func every(choices):
+	var wirings = [[]]
+	for options in choices:
+		var longer = []
+		for p in wirings:
+			for option in options:
+				longer.append(p+[option])
+		wirings = longer
+	return wirings
 
 static func orbit_cases():
 	var batch = []
@@ -211,7 +266,7 @@ static func cases(n):
 	if n==ORBIT:
 		return orbit_cases()
 	if n < DATA.size():
-		return DATA[n]
+		return grown(n)
 	var batch = []
 	for i in 8:
 		var letters = ["A","B","C","D","E"]

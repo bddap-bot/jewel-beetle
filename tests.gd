@@ -2,6 +2,7 @@ extends SceneTree
 
 const M = preload("res://model.gd")
 const L = preload("res://levels.gd")
+const Hands = preload("res://hands.gd")
 
 func _init():
 	seed(117770)
@@ -28,28 +29,28 @@ func _init():
 	print("Reference matches all query rows and masks")
 	for n in 8:
 		var batch = L.cases(n)
-		if n==7:
-			assert(cheapest(n,batch.slice(0,4),[],0)==L.PAR[n])
-		assert(cheapest(n,batch,[],0)==L.PAR[n])
-		print("Stage ",n+1," minimum edits ",L.PAR[n])
+		var wins = L.every(L.CHOICES[n]).filter(func(p): return L.passes(batch,p))
+		assert(wins and wins.all(func(p): return p.slice(0,5)==circuit(n).slice(0,5)))
+		assert(n==7 or wins.size()==1)
+		print("Stage ",n+1," circuits that pass ",wins.size())
 	for i in 32:
 		var batch = L.cases(7)
-		var circuit = [M.BACK,M.TOKEN,M.TOKEN,M.TRACE,M.TAG,M.PAST]
+		var wiring = circuit(7)
 		for sample in batch:
 			var first = sample[0].find(sample[0][sample[2]])
 			assert(first<sample[2] and sample[1][first+1]==sample[3])
-			var result = M.run(sample,circuit)
+			var result = M.run(sample,wiring)
 			assert(result[2][0][M.TRACE].max()==0)
 			for j in range(1,result[2].size()):
 				assert(result[2][j][M.TRACE]["ABCDE".find(sample[0][j-1])]>0.99)
-		assert(L.passes(batch,circuit))
+		assert(L.passes(batch,wiring))
 		assert(not L.passes(batch,[M.SLOT,M.TOKEN,M.TOKEN,M.TRACE,M.TAG,M.PAST]))
 	for i in 8:
 		var batch = L.fresh_induction()
 		for sample in batch:
 			var at = sample[0].find(sample[0][sample[2]])
 			assert(at<4 and sample[3]==sample[0][at+1])
-		assert(cheapest(L.INDUCTION,batch,[],0,true)==L.PAR[L.INDUCTION])
+		assert(L.every(L.FRESH_CHOICES).filter(func(p): return L.passes(batch,p))==[circuit(L.INDUCTION)])
 	test_orbit()
 	test_relay()
 	test_residual()
@@ -59,73 +60,110 @@ func _init():
 	test_cross()
 	test_decoder()
 	test_final()
+	test_curve()
 	call_deferred("test_return")
 	create_timer(0.4).timeout.connect(quit)
 	print("256 unseen successor tags recovered")
 
-func cheapest(n,batch,p,cost,induction=false):
-	if p.size()==6:
-		if not L.passes(batch,p):
-			return INF
-		if induction:
-			assert(p==[M.BACK,M.TOKEN,M.TOKEN,M.TRACE,M.TOKEN,M.PAST])
-		return cost
-	var options = (L.FRESH_CHOICES if induction else L.CHOICES[n])[p.size()]
-	var best = INF
-	for i in options.size():
-		best = min(best,cheapest(n,batch,p+[options[i]],cost+min(i,options.size()-i),induction))
-	return best
+func circuit(n):
+	return L.SOLVED[n] if n<L.SOLVED.size() else [M.BACK,M.TOKEN,M.TOKEN,M.TRACE,M.TAG,M.PAST]
+
+# Point each stop at its answer, then run.
+func wire(game,answer):
+	for i in game.stops():
+		assert(game.cursor==i)
+		var order = game.layout(i)
+		var steps = order.find(answer[i])-order.find(game.ports[i])
+		for k in abs(steps):
+			press(game,("R" if steps>0 else "L") if game.sideways(i) else ("D" if steps>0 else "U"))
+		press(game,"A")
 
 func test_return():
 	if OS.get_environment("JEWEL_TEST")!="1":
 		push_error("Run ./build with isolated test data")
 		return
-	var game = preload("res://game.gd").new()
-	root.add_child(game)
-	assert(not game.returning)
-	press(game,"UA")
+	var game = test_opening(launch())
+	assert(game.level==0 and not game.hand)
+	assert(not game.revealed and not game.named())
+	press(game,"DLR")
+	assert(game.ports[2]==M.TAG and game.moves==0)
+	wire(game,L.SOLVED[0])
+	assert(game.won and game.matches==L.ROWS)
+	press(game,"A")
 	game.free()
-	game = preload("res://game.gd").new()
-	root.add_child(game)
-	assert(game.returning and game.level==1)
+	game = launch()
+	assert(game.level==1 and not game.hand and not game.returning)
+	press(game,"Y")
+	assert(game.level==1 and game.mode=="campaign")
+	press(game,"A")
+	assert(not game.won and game.parade_stop==game.lit.find(false))
+	assert(game.parading())
+	send(game,"A")
+	assert(not game.parading() and game.submission==1)
+	assert(game.revealed)
+	press(game,"D")
+	assert(not game.revealed and game.moves==1 and game.flash==0)
+	var at = game.sample_index
+	press(game,"E")
+	assert(game.sample_index==at)
+	press(game,"UAX")
+	assert(not game.revealed)
+	while game.level<L.ORBIT:
+		if game.level==L.INDUCTION:
+			assert(game.hand.kind=="recall")
+			by_hand(game)
+			by_hand(game)
+			by_hand(game)
+			game.hand.tick(5)
+			game._process(0)
+			assert(not game.hand and game.layout(0)==[M.TWO,M.BACK,M.SLOT])
+		wire(game,circuit(game.level))
+		assert(game.won and game.submission==1 and game.score()==L.PAR[game.level])
+		press(game,"A")
+	assert(game.level==L.ORBIT)
+	game.free()
+	game = launch()
+	assert(game.returning and game.level==L.ORBIT)
 	press(game,"B")
 	game.free()
-	game = preload("res://game.gd").new()
-	root.add_child(game)
+	game = launch()
 	press(game,"BY")
 	var original = game.batch
 	assert(game.mode=="fresh" and original!=L.cases(L.INDUCTION))
-	press(game,"DRRDAXURRUA")
+	press(game,"AAAAX")
+	wire(game,circuit(L.INDUCTION))
 	assert(game.won and game.batch==original)
 	press(game,"Y")
 	assert(game.batch!=original)
-	press(game,"AURRUA")
-	assert(game.won)
+	press(game,"AAAA")
+	wire(game,circuit(L.INDUCTION))
+	assert(game.won and game.parading())
+	send(game,"A")
+	assert(game.mode=="fresh" and not game.parading())
 	press(game,"A")
-	assert(game.level==1 and game.mode=="campaign")
+	assert(game.level==L.ORBIT and game.mode=="campaign")
 	game.free()
 	var log_file = FileAccess.open("user://sessions.jsonl",FileAccess.READ)
 	var outcomes = []
 	while log_file.get_position()<log_file.get_length():
 		var row = JSON.parse_string(log_file.get_line())
+		if row.has("hand"):
+			continue
 		if row.mode=="classic":
 			outcomes.append(int(row.visit))
 		if row.mode=="fresh" and row.event in ["miss","solved"]:
 			outcomes.append([row.event,int(row.attempt),int(row.submission),row.board==JSON.stringify(original)])
-	assert(outcomes==[1,2,["miss",1,1,true],["solved",2,1,true],["miss",1,1,false],["solved",1,2,false]])
+	assert(outcomes==[2,3,["miss",1,1,true],["solved",2,1,true],["miss",1,1,false],["solved",1,2,false]])
 	print("Return, replay, retry and resubmission distinguished")
-	game = preload("res://game.gd").new()
-	root.add_child(game)
-	for keys in ["U","URU","URURU","URRURD","UURURU","DRRD","URURURDRURU"]:
-		press(game,keys+"A")
-		assert(game.won and game.moves==L.PAR[game.level])
-		press(game,"A")
+	game = launch()
 	assert(game.level==L.ORBIT)
 	var deal = game.batch
 	press(game,"ELLLDD")
 	assert(game.sample_index==0 and not game.revealed and game.matches==1)
 	press(game,"A")
 	assert(not game.won and game.revealed and game.sample_index==1)
+	send(game,"R")
+	assert(not game.parading() and game.flash==0)
 	press(game,"E")
 	assert(game.sample_index==2)
 	press(game,"XLLDDA")
@@ -307,10 +345,116 @@ func test_return():
 	game.free()
 	print("Campaign, steering miss, retry, best and lap verified")
 
+func launch():
+	var game = preload("res://game.gd").new()
+	root.add_child(game)
+	return game
+
+func by_hand(game):
+	var hand = game.hand
+	var to = hand.row.rfind(hand.answer)
+	while hand.aim!=to:
+		press(game,"L" if hand.aim>to else "R")
+	press(game,"A")
+
+func test_opening(game):
+	var hand = game.hand
+	assert(hand.kind=="words" and not game.returning)
+	press(game,"LLLLLLLLL")
+	assert(hand.aim==0)
+	press(game,"A")
+	assert(hand.slips==1 and hand.turn==0 and hand.caught.is_empty() and hand.twin_of_last()<0)
+	press(game,"A")
+	assert(hand.row[hand.twin_of_last()+1]==hand.answer)
+	by_hand(game)
+	by_hand(game)
+	assert(hand.pause>0 and hand.caught==["Zorp","Finch"])
+	hand.tick(5)
+	assert(hand.kind=="next")
+	press(game,"LLAAAA")
+	assert(hand.turn==4 and hand.slips==0)
+	press(game,"A")
+	assert(hand.turn==4 and hand.slips==1)
+	for i in 2:
+		by_hand(game)
+	hand.tick(9)
+	assert(hand.kind=="flood" and not hand.overwhelmed())
+	press(game,"U")
+	assert(not hand.done)
+	for i in 3:
+		by_hand(game)
+	assert(not hand.overwhelmed())
+	for i in 30:
+		hand.tick(0.3)
+	assert(hand.overwhelmed())
+	hand.press(2)
+	assert(hand.done)
+	game.free()
+	# Quitting halfway starts the opening again. Back leaves it for good.
+	var again = launch()
+	assert(again.hand.kind=="words")
+	press(again,"K")
+	assert(not again.hand)
+	# A save beyond the remade boards keeps its place.
+	for place in [[2,0],[12,12]]:
+		again.profile.set_value("progress","next",place[0])
+		again.profile.set_value("best",str(L.INDUCTION),2)
+		again.profile.set_value("best",str(L.RELAY),4)
+		again.returning = true
+		again.hand = Hands.new(again,Hands.OPENING)
+		again.leave_hand()
+		assert(again.level==place[1] and not again.returning)
+		assert(not again.solved(L.INDUCTION) and again.solved(L.RELAY))
+	again.profile.erase_section("best")
+	again.profile.set_value("progress","next",0)
+	again.save_profile()
+	again.free()
+	game = launch()
+	assert(not game.hand and game.level==0)
+	return game
+
+# Every stage adds at most one control, and every hand turn has one answer.
+func test_curve():
+	var known = []
+	for n in L.CHOICES.size():
+		var added = 0
+		for i in 6:
+			if L.CHOICES[n][i].size()>1 and i not in known:
+				known.append(i)
+				added += 1
+		assert(added<=1)
+	for n in L.SOLVED.size():
+		var batch = L.cases(n)
+		assert(L.NAMES.size()==L.SOLVED.size() and batch.size()==L.ROWS and batch==L.cases(n) and L.passes(batch,L.SOLVED[n]))
+		var start = L.CHOICES[n].map(func(options): return options[0])
+		var wirings = L.every(L.CHOICES[n])
+		var fits = func(sample): return wirings.filter(func(p): return L.hit(sample,M.run(sample,p))).size()
+		assert(not L.hit(batch[0],M.run(batch[0],start)))
+		if n in [4,5]:
+			var open = batch.filter(func(sample): return not L.hit(sample,M.run(sample,start)))
+			assert(fits.call(batch[0])>1 and fits.call(batch[0])==open.map(fits).max())
+	for part in [["Q",0],["V",1],["K",2]]:
+		assert(part in L.EQUATION and L.NAMES[part[1]].ends_with(", "+part[0]+"."))
+	for rounds in [Hands.WORDS,Hands.NEXT,Hands.RECALL]:
+		var row = []
+		for round in rounds:
+			row += Array(round[0].split(" ",false))
+			var nexts = range(row.size()-1).filter(func(i): return row[i]==row[-1]).map(func(i): return row[i+1])
+			assert(nexts and nexts.all(func(symbol): return symbol==round[1]))
+			row.append(round[1])
+	print("One new control per stage, one answer per hand turn")
+
+# Lets the lights of the last run finish first.
 func press(game,keys):
 	for key in keys:
+		if game.parading():
+			game.march(9)
+		send(game,key)
+
+func send(game,keys):
+	for key in keys:
 		var event = InputEventJoypadButton.new()
-		event.button_index = {"Y":JOY_BUTTON_Y,"B":JOY_BUTTON_B,"A":JOY_BUTTON_A,"X":JOY_BUTTON_X,
+		event.button_index = {"K":JOY_BUTTON_BACK,"Y":JOY_BUTTON_Y,"B":JOY_BUTTON_B,"A":JOY_BUTTON_A,"X":JOY_BUTTON_X,
 			"L":JOY_BUTTON_DPAD_LEFT,"E":JOY_BUTTON_RIGHT_SHOULDER,"U":JOY_BUTTON_DPAD_UP,"D":JOY_BUTTON_DPAD_DOWN,"R":JOY_BUTTON_DPAD_RIGHT}[key]
 		event.pressed = true
 		game._input(event)

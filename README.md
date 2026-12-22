@@ -1,8 +1,9 @@
 # <img src="icon-512.png" alt="A jewel beetle on an amber bottle under a leaf" width="48"> Jewel Beetle
 
 Jewel Beetle is a puzzle game about how a Transformer finds information in
-a sequence. Start by matching a letter. Work up to wiring two attention
-heads that can recall what came after a letter the last time it appeared.
+a sequence. You start as the model, picking the next word by hand. Then you
+teach a beetle to do it, one setting at a time, and work up to a complete
+encoder and decoder.
 
 ## Play
 
@@ -10,30 +11,36 @@ With Godot 4.6 installed, run `godot --path . --fullscreen` from the project
 root or open `project.godot` in the editor and press Play. The game runs
 offline with a keyboard or gamepad.
 
-The gold column marks the query. Mint bars show how much attention each
-column receives. Your circuit must give the target letter at least **98%**
-of the output on every case without changing the wiring between cases.
+The gold column asks. The beetle finds a match in another column and brings
+one of its gems back. Point at what it should look for, where it should look
+and what it should bring, then run it over every row. One wiring must serve
+them all, giving the wanted letter at least **98%** of the output on most boards.
 
 ## Controls
 
 | Gamepad | Keyboard | Move |
 | --- | --- | --- |
-| D-pad left / right | Left / Right | Select an editable port |
-| D-pad up / down | Up / Down | Cycle its source, costing one edit |
-| LB / RB | Q / E | Inspect another case |
-| A | Enter | Check or lock all cases, then advance on success |
-| X | R | Restart this board, including after a win |
-| Y / B | Y / B | On return, start fresh / classic induction practice |
-| Back | Tab | Leave practice and restart the saved campaign stage |
+| D-pad | Arrows | Aim the beetle, or point at a choice on the board |
+| A | Enter | Take, go to the next stop, run, or advance after a win |
+| LB / RB | Q / E | Look at another row after a run |
+| X | R | Reset this board, including after a win |
+| Y / B | Y / B | Once Induction is solved, start fresh / classic practice on a later launch |
+| Back | Tab | Skip a hand-played part, or leave practice for the campaign |
 | Start | Esc | Quit |
 
-Try changing the query on the first board. Watch which column lights up.
-Later the same match can deliver a different letter by reading its tag.
-Past excludes the probe, Through includes it, and Open permits future keys.
-A cross means masked. A dot means no majority. Percentages are rounded for
-display. The test uses full precision.
+A run shows how many rows the wiring serves and stops on one it misses.
+
+The mask decides which columns the beetle may see. Past hides the asking column and everything after it, Through hides
+only what comes after, and Open hides nothing. A cross means masked. A dot
+means no majority. Percentages are rounded for display. The test uses full
+precision.
 
 ## How the puzzles work
+
+The opening is played by hand: finish a sentence, continue a row of gems,
+then find matches until there are too many. Just before the Induction board
+you make that kind of prediction by hand once more, then wire two attention
+heads to do it.
 
 In Induction and Black box the first head writes a trace at every slot.
 Its key is always position. The second head can read that trace as a key.
@@ -59,11 +66,14 @@ the 98% threshold. After a win, press right for another deal.
 
 ## Progress and local data
 
-Par counts the fewest edits from the initial wiring. Beat your best by
-resetting before advancing. Finishing the last board starts a new lap.
+The boards up to Black box count runs, so par is one: understand it, then run.
+Later boards count edits, and par is the fewest from the initial wiring. Beat
+your best by resetting before advancing. Finishing the last board starts a new
+lap.
 Godot stores progress and best scores in `user://best.cfg`. Local
 `user://sessions.jsonl` records elapsed game time, including idle time,
 at 15-second intervals and on attempts, misses, retries, solves and exits.
+Hand-played parts log `catch`, `slip` and `skip` with a `hand` field naming the part.
 Switching boards discards unfinished edits. Practice shares the induction best and leaves campaign progress intact.
 Each board has a visit count across launches. X increments attempt within
 a visit and keeps the cases. Each check increments submission within an
@@ -77,7 +87,7 @@ establish delayed retention.
 ## Development
 
 Run `./build` on Linux with Godot 4.6 on PATH for the startup smoke test,
-independent reference comparison, exhaustive par search and transfer tests.
+independent reference comparison, exhaustive wiring search and transfer tests.
 The catalog checks require Python 3.
 Run `python3 icons.py` with `rsvg-convert` on PATH to rebuild the PNGs from `logo.svg`.
 

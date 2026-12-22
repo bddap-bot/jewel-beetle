@@ -1,7 +1,7 @@
 extends RefCounted
 
 const D = 16
-const LABELS = ["Token","Tag","Slot","Slot − 1","Slot − 2","Trace","Past","Through","Open"]
+const LABELS = ["Token","Tag","Place","1 back","2 back","Trace","Past","Through","Open"]
 enum { TOKEN, TAG, SLOT, BACK, TWO, TRACE, PAST, THROUGH, OPEN }
 
 static func unit(i):

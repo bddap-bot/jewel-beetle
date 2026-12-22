@@ -2,6 +2,7 @@ extends Node2D
 
 const L = preload("res://levels.gd")
 const M = preload("res://model.gd")
+const Hands = preload("res://hands.gd")
 const INK = Color("091424")
 const PANEL = Color("12243a")
 const WHITE = Color("e6f5ff")
@@ -22,6 +23,7 @@ var moves
 var won
 var trace
 var matches
+var lit = []
 var revealed
 var beam_x
 var clock = 0.0
@@ -37,7 +39,13 @@ var attempt
 var submission
 var profile = ConfigFile.new()
 var tones = []
+var scale_tones = []
 var player = AudioStreamPlayer.new()
+var hand
+# A check lights its cases one by one. Only the show waits; the result is known at once.
+var parade = -1.0
+var parade_stop = 0
+const STEP = 0.07
 
 var window_icon: Texture2D
 
@@ -52,27 +60,66 @@ func _ready():
 		window_icon = icon("res://icon-32.png")
 		DisplayServer.set_icon(window_icon.get_image())
 	add_child(player)
-	for hz in [196,330,440,554,660,880,990,1320]:
-		var data = PackedByteArray()
-		for i in 8000:
-			var t = i/32000.0
-			var note = sin(TAU*hz*t)+0.3*sin(TAU*hz*2*t)
-			data.append(int(65*note*exp(-16*t)*min(1,t*300)) & 255)
-		var sound = AudioStreamWAV.new()
-		sound.mix_rate = 32000
-		sound.data = data
-		tones.append(sound)
+	player.stream = AudioStreamPolyphonic.new()
+	player.play()
+	tones = [196,330,440,554,660,880,990,1320].map(func(hz): return tone(hz,16))
+	scale_tones = [0,2,4,7,9,12,14,16,19,21,24,26].map(func(step): return tone(330*pow(2,step/12.0),9))
 	var status = profile.load("user://best.cfg")
 	if status != OK and status != ERR_FILE_NOT_FOUND:
 		push_error("Cannot load personal scores")
 	read_history()
-	resume_campaign()
+	if profile.get_value("progress","opened",false):
+		resume_campaign()
+	else:
+		hand = Hands.new(self,Hands.OPENING)
+
+func tone(hz,decay):
+	var data = PackedByteArray()
+	for i in 12000:
+		var t = i/32000.0
+		var note = sin(TAU*hz*t)+0.3*sin(TAU*hz*2*t)
+		data.append(int(65*note*exp(-decay*t)*min(1,t*300)*min(1,(0.375-t)*50)) & 255)
+	var sound = AudioStreamWAV.new()
+	sound.mix_rate = 32000
+	sound.data = data
+	return sound
+
+func leave_hand():
+	var opening = hand.beats==Hands.OPENING
+	hand = null
+	if opening:
+		profile.set_value("progress","opened",true)
+		# The boards below Twin orbit were remade and count runs now.
+		for n in L.ORBIT:
+			if solved(n):
+				profile.erase_section_key("best",str(n))
+		returning = false
+		if profile.get_value("progress","next",0)<L.ORBIT:
+			profile.set_value("progress","next",0)
+		save_profile()
+		resume_campaign()
+
+func score():
+	return submission if level<L.ORBIT else moves
+
+func save_profile():
+	if profile.save("user://best.cfg") != OK:
+		push_error("Cannot save progress")
 
 func resume_campaign():
 	mode = "campaign"
 	var saved = profile.get_value("progress","next",0)
 	level = saved if saved is int and saved>=0 and saved<L.TITLES.size() else 0
+	enter()
+
+# Before wiring induction, do it once more by hand.
+func enter():
 	begin()
+	if level==L.INDUCTION and not solved(level):
+		hand = Hands.new(self,Hands.INTERLUDE)
+
+func solved(n):
+	return profile.has_section_key("best",str(n))
 
 func read_history():
 	if not FileAccess.file_exists(LOG_PATH):
@@ -82,7 +129,7 @@ func read_history():
 		var row = JSON.parse_string(file.get_line())
 		if not row is Dictionary or row.get("event")!="attempt" or not row.has("level"):
 			continue
-		returning = true
+		returning = solved(L.INDUCTION)
 		var id = row.get("board","stage-%d"%int(row.level))
 		visits[id] = visits.get(id,0)+1
 
@@ -92,6 +139,9 @@ func log_event(event):
 		push_error("Cannot open session log")
 		return
 	file.seek_end()
+	if hand:
+		file.store_line(JSON.stringify({"session":session,"seconds":clock,"event":event,"hand":hand.kind,"turn":hand.turn+1,"slips":hand.slips}))
+		return
 	file.store_line(JSON.stringify({"session":session,"seconds":clock,"level":level+1,"event":event,"edits":moves,"case":sample_index+1,
 		"board":board,"visit":visits[board],"attempt":attempt,"submission":submission,
 		"mode":mode}))
@@ -99,11 +149,13 @@ func log_event(event):
 func begin(retry=false):
 	if retry:
 		attempt += 1
+		if level<L.ORBIT:
+			unrun()
 	else:
 		var fresh = mode=="fresh"
 		batch = L.fresh_induction() if fresh else L.cases(level)
 		board = "stage-%d"%(level+1)
-		revealed = level<L.ORBIT
+		revealed = false
 		if fresh or level>=7:
 			board = JSON.stringify(batch)
 			while fresh and visits.has(board):
@@ -123,18 +175,58 @@ func begin(retry=false):
 		ports = []
 		for options in choices:
 			ports.append(options[0])
-		cursor = 0
-		while choices[cursor].size()==1:
-			cursor += 1
+		cursor = stops()[0]
 	moves = 0
 	won = false
 	sample_index = 0
 	flash = 0
+	parade = -1.0
 	refresh()
 	log_event("retry" if retry else "attempt")
 
+func stops():
+	return range(6).filter(func(i): return choices[i].size()>1)
+
+# Options lie where they are on the board: places side by side, rows stacked.
+const PLACES = [M.TWO,M.BACK,M.SLOT]
+const CURTAIN = [M.PAST,M.THROUGH,M.OPEN]
+const STACKED = [M.SLOT,M.TOKEN,M.TAG,M.TRACE]
+
+func layout(port):
+	for order in [PLACES,CURTAIN,STACKED]:
+		if choices[port].all(func(option): return option in order):
+			return order.filter(func(option): return option in choices[port])
+
+func places_back(option):
+	return maxi(0,[M.SLOT,M.BACK,M.TWO].find(option))
+
+func sideways(port):
+	return layout(port)[0] in [M.TWO,M.BACK,M.PAST]
+
+func point(action):
+	var order = layout(cursor)
+	var at = order.find(ports[cursor])
+	var next = clampi(at+(1 if action in [1,3] else -1),0,order.size()-1)
+	if (action<2)!=sideways(cursor) or next==at:
+		ping(0)
+		return
+	ports[cursor] = order[next]
+	moves += 1
+	unrun()
+	refresh()
+	ping(2+next)
+
+# What a run showed holds only for the wiring that was run.
+func unrun():
+	revealed = false
+	hush()
+
+func hush():
+	flash = 0.0
+	parade = -1.0
+
 func visible_count():
-	return batch.size() if revealed else 1
+	return batch.size() if revealed or level<L.ORBIT else 1
 
 func evaluate(sample):
 	if level==L.FINAL:
@@ -154,22 +246,30 @@ func evaluate(sample):
 	return M.steer(sample,ports) if level==L.ORBIT else M.run(sample,ports)
 
 func refresh():
-	matches = 0
+	lit = []
 	for i in visible_count():
 		var sample = batch[i]
 		var result = evaluate(sample)
 		if i==sample_index:
 			trace = result
-		if L.hit(sample,result):
-			matches += 1
+		lit.append(L.hit(sample,result))
+	matches = lit.count(true)
 
 func ping(i):
-	player.stream = tones[i]
-	player.play()
+	sound(tones[i])
+
+func sing(i):
+	sound(scale_tones[i])
+
+func sound(stream):
+	if player.playing:
+		player.get_stream_playback().play_stream(stream,0,-8)
 
 func _input(event):
 	if not event.is_pressed() or event.is_echo():
 		return
+	if event is InputEventJoypadButton or event is InputEventKey:
+		pad = event is InputEventJoypadButton
 	var action = -1
 	if event is InputEventJoypadButton:
 		action = BUTTONS.find(event.button_index)
@@ -180,6 +280,16 @@ func _input(event):
 	if action == 8:
 		log_event("exit")
 		get_tree().quit()
+	elif hand:
+		if action==11:
+			log_event("skip")
+			leave_hand()
+		else:
+			hand.press(action)
+			if hand.done:
+				leave_hand()
+	elif action==4 and parading():
+		march(parade_stop*STEP+STEP)
 	elif mode!="campaign" and (action==11 or (won and action==4)):
 		resume_campaign()
 		ping(3)
@@ -201,7 +311,7 @@ func _input(event):
 			ping(3)
 		elif action == 4:
 			level = (level+1)%L.TITLES.size()
-			begin()
+			enter()
 			ping(3)
 	elif level>=L.RELAY and action<4:
 		if action>=2:
@@ -214,6 +324,7 @@ func _input(event):
 			if next!=ports[cursor]:
 				ports[cursor] = next
 				moves += 1
+				hush()
 				refresh()
 				ping(6 if matches==visible_count() else 2+cursor)
 	elif level==L.ORBIT and action<4:
@@ -223,41 +334,37 @@ func _input(event):
 		if adjusted!=ports[pair]:
 			ports[pair] = adjusted
 			moves += 1
+			hush()
 			refresh()
 			ping(6 if matches==visible_count() else adjusted+3)
-	elif action < 2:
-		while true:
-			cursor = posmod(cursor+action*2-1,6)
-			if choices[cursor].size()>1:
-				break
-		ping(1)
-	elif action < 4:
-		var opts = choices[cursor]
-		ports[cursor] = opts[posmod(opts.find(ports[cursor])+(1 if action==2 else -1),opts.size())]
-		moves += 1
-		refresh()
-		ping(2+min(matches,4))
+	elif action<4:
+		point(action)
+	elif action==4 and level<L.ORBIT and cursor!=stops()[-1]:
+		cursor = stops()[stops().find(cursor)+1]
+		ping(3)
 	elif action == 4:
 		submission += 1
 		revealed = true
 		refresh()
 		won = matches == batch.size()
 		flash = 1.0
+		parade = 0.0
+		parade_stop = batch.size()
 		if won:
 			var key = str(level)
-			profile.set_value("best",key,min(moves,profile.get_value("best",key,99999)))
+			profile.set_value("best",key,min(score(),profile.get_value("best",key,99999)))
 			if mode=="campaign":
 				profile.set_value("progress","next",(level+1)%L.TITLES.size())
-			if profile.save("user://best.cfg") != OK:
-				push_error("Cannot save progress")
+			save_profile()
 			log_event("solved")
-			ping(7)
 		else:
 			while L.hit(batch[sample_index],trace):
 				sample_index = (sample_index+1)%batch.size()
 				refresh()
+			parade_stop = lit.find(false)
+			if level<L.ORBIT:
+				cursor = stops()[0]
 			log_event("miss")
-			ping(0)
 
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -265,11 +372,33 @@ func _notification(what):
 
 func _process(delta):
 	clock += delta
-	flash = max(0,flash-delta)
+	if hand:
+		hand.tick(delta)
+		if hand.done:
+			leave_hand()
+	elif parading():
+		march(delta)
+	else:
+		flash = max(0,flash-delta)
 	if clock >= next_log:
 		log_event("time")
 		next_log += 15
 	queue_redraw()
+
+func parading():
+	return parade>=0 and parade<(parade_stop+1)*STEP
+
+func march(delta):
+	var before = int(parade/STEP)
+	parade += delta
+	for i in range(before,mini(int(parade/STEP),parade_stop+1)):
+		if i<parade_stop:
+			sing(i%scale_tones.size())
+		elif won:
+			for k in [5,7,9]:
+				sing(k)
+		else:
+			ping(0)
 
 func box(x,y,w,h,color):
 	draw_rect(Rect2(x,y,w,h),color)
@@ -288,29 +417,61 @@ func gem(x,y,s,r=23):
 	draw_colored_polygon([points[3],points[4],points[5],points[0],Vector2(x,y)],Color(1,1,1,0.24))
 	label(x,y+r*0.33,s,int(r),INK,true)
 
-func beetle():
-	if window_icon: draw_texture(window_icon,Vector2(39,29)); return
+func scarab(at,size=1.5):
+	draw_set_transform(at,0,Vector2.ONE*size)
 	for side in [-1,1]:
-		var a = Vector2(55,46)
 		for i in [-1,0,1]:
-			draw_line(a+Vector2(0,i*7),a+Vector2(side*22,i*13),GOLD,2,true)
-		draw_circle(a+Vector2(0,-13),7,GOLD)
-		draw_colored_polygon([a+Vector2(side*2,-10),a+Vector2(side*13,-8),a+Vector2(side*16,5),a+Vector2(side*2,20)],MINT if side==1 else Color("39b2c8"))
+			draw_line(Vector2(0,i*5),Vector2(side*15,i*8+2*sin(clock*14+i*2+side)),GOLD,2,true)
+	draw_circle(Vector2(0,-10),6,GOLD,true,-1,true)
+	for side in [-1,1]:
+		draw_colored_polygon([Vector2(side,-8),Vector2(side*9,-6),Vector2(side*11,4),Vector2(side*6,13),Vector2(side,15)],
+			MINT if side==1 else Color("39b2c8"))
+	draw_set_transform(Vector2.ZERO)
+
+func key_hint(at,text):
+	box(at.x-20,at.y-20,40,40,WHITE if fmod(clock,1.0)<0.6 else MINT)
+	label(at.x,at.y+9,text,24,INK,true)
+
+# Buttons are named for the device last used.
+var pad = not Input.get_connected_joypads().is_empty()
+
+func keys_for(text):
+	if pad:
+		return text
+	for pair in [["LB  RB","Q  E"],["A  ","Enter  "],["X  ","R  "],["Back  ","Tab  "],["Start  ","Esc  "]]:
+		text = text.replace(pair[0],pair[1])
+	return text
+
+func arch(from,to,lift):
+	var line = PackedVector2Array()
+	for k in 33:
+		line.append(from.bezier_interpolate(from-Vector2(0,lift),to-Vector2(0,lift),to,k/32.0))
+	return line
+
+func beam(from,to,lift):
+	draw_polyline(arch(from,to,lift),Color(MINT,0.8),4,true)
 
 func _draw():
 	box(0,0,1280,720,INK)
-	beetle()
+	if window_icon:
+		draw_texture(window_icon,Vector2(39,29))
 	label(91,53,"JEWEL BEETLE",23,MINT)
+	if hand:
+		hand.draw()
+		label(994,53,keys_for("Back   Skip          Start   Quit"),18,DIM)
+		return
 	var stride = 518.0/L.TITLES.size()
 	for i in L.TITLES.size():
 		box(310+i*stride,40,stride-8,8,MINT if i<level or (i==level and won) else (GOLD if i==level else PANEL))
-	label(842,51,"EDITS  %02d     PAR  %02d     BEST  %s"%[moves,L.PAR[level],profile.get_value("best",str(level),"—")],21,GOLD)
+	# Show a score only once the player has made one.
+	if won or level>=4:
+		label(842,51,"%s  %02d     PAR  %02d     BEST  %s"%["RUNS" if level<L.ORBIT else "EDITS",score(),L.PAR[level],profile.get_value("best",str(level),"—")],21,GOLD)
 	box(36,82,1208,2,PANEL)
 	var title = L.TITLES[level]
 	if mode!="campaign":
 		title = "Fresh induction" if mode=="fresh" else "Classic induction"
 	label(38,130,"%02d   %s"%[level+1,title],33)
-	label(431,128,L.GOALS[level],23,DIM)
+	label(431,128,L.NAMES[level] if named() else L.GOALS[level],23,WHITE if named() else DIM)
 	var sample = batch[sample_index]
 	var count = 0 if sample is Dictionary else sample[0].length()
 	var probe = null if sample is Dictionary else sample[2]
@@ -335,19 +496,22 @@ func _draw():
 		draw_orbit(sample,spacing,probe)
 	else:
 		draw_ports_board(sample,count,spacing,probe)
-	label(926,191,"CASE  %02d / %02d"%[sample_index+1,batch.size()],19,DIM)
-	label(1090,191,"%d/%d PASS"%[matches,batch.size()] if revealed else "5 UNSEEN",19,GOLD if revealed and matches<batch.size() else MINT)
+	draw_lamps()
 	if level<L.RELAY:
-		label(993,239,"OUTPUT",17,DIM,true)
-		label(1150,239,"TARGET",17,DIM,true)
-		gem(993,295,M.symbol(trace[0]),44)
+		label(993,239,"BROUGHT",17,DIM,true)
+		label(1150,239,"WANTED",17,DIM,true)
+		if concluding():
+			gem(993,295,M.symbol(trace[0]),44)
+		else:
+			draw_circle(Vector2(993,295),42,DIM,false,3,true)
 		gem(1150,295,sample[3],44)
 		var mass = trace[0]["ABCDE".find(sample[3])]
 		var tint = MINT if L.hit(sample,trace) else GOLD
-		box(928,363,289,10,INK)
-		box(928,363,289*mass,10,tint)
-		label(1073,406,"%.1f%%   /   98%% required"%(mass*100),20,tint,true)
-	var action = "Lock" if matches==batch.size() else "Test all"
+		if shares() and concluding():
+			box(928,363,289,10,INK)
+			box(928,363,289*mass,10,tint)
+			label(1073,406,"%.1f%%   /   98%% required"%(mass*100),20,tint,true)
+	var action = "Run" if level>=L.ORBIT or cursor==stops()[-1] else "Next stop"
 	if won:
 		action = "Next" if level+1<L.TITLES.size() else "Replay"
 	var call = "A    "+action
@@ -359,91 +523,187 @@ func _draw():
 		if mode!="campaign":
 			action = "Resume"
 			call = "A    Resume campaign"
-	elif flash>0:
-		call = "Miss   /   Check this case"
-	box(913,428,320,50,MINT if won else (RED if flash>0 else INK))
-	label(1073,460,call,20,INK if won or flash>0 else WHITE,true)
+	var show = won
+	var missed = flash>0 and not won
+	if parading():
+		call = "Running"
+		show = false
+		missed = false
+	elif missed:
+		call = "%d of %d lit"%[matches,batch.size()]
+	var ready = not won and not missed and revealed and matches==batch.size()
+	box(913,428,320,50,MINT if show else RED if missed else Color(MINT,0.35+0.15*sin(clock*6)) if ready else INK)
+	label(1073,460,keys_for(call),20,INK if show or missed else WHITE,true)
 	if level>=L.RELAY:
-		label(38,653,"↑ ↓   Row      ← →   Adjust      A   %s      X   Retry      %sStart   Quit"%[action,"LB  RB   Case      " if revealed else ""],22)
+		label(38,653,keys_for("↑ ↓   Row      ← →   Adjust      A   %s      X   Retry      %sStart   Quit"%[action,"LB  RB   Case      " if revealed else ""]),22)
 	elif level==L.ORBIT:
 		draw_controls(action)
 	else:
 		draw_ports(action)
+	if (level or named()) and level<=L.INDUCTION and mode=="campaign" and not returning:
+		draw_equation()
 	if returning:
 		var hint = "Y   Fresh induction       B   Classic induction"
 		if mode!="campaign":
 			hint += "       Back   Resume campaign"
-		label(38,699,hint,22,MINT)
-	if won and flash>0:
+		label(38,699,keys_for(hint),22,MINT)
+	if won and flash>0 and not parading():
 		for i in 48:
 			var t = 1-flash
 			var pos = Vector2(1073,430)+Vector2.from_angle(i*2.4)*(80+i*5)*t+Vector2(0,160*t*t)
 			draw_circle(pos,5*flash,PALETTE[i%5])
 
+# Portions of the board wait until the board that needs them.
+func open_ports():
+	if level>L.INDUCTION or mode!="campaign":
+		return range(6)
+	return range(6).filter(func(i): return range(level+1).any(func(n): return L.CHOICES[n][i].size()>1))
+
+func shares():
+	return level>=4 or (level==3 and won)
+
+func named():
+	return won and mode=="campaign" and level<L.NAMES.size() and not parading()
+
+# The beetle reports what it brings at the last stop, and after a run.
+func concluding():
+	return level>=L.ORBIT or revealed or cursor==stops()[-1]
+
+const PLAIN = {0:"Trace copies",2:"Looks for",3:"Looks along",4:"Brings back",5:"May see"}
+
+func port_name(i):
+	var fresh = mode=="campaign" and i in PLAIN and level<=L.INDUCTION and range(level).all(func(n): return L.CHOICES[n][i].size()==1)
+	return PLAIN[i] if fresh and not named() else ["Q1 · Trace","V1 · Trace","Query","Key","Value","Mask"][i]
+
 func draw_ports(action):
-	var first = 0 if level>=6 else 2
-	var width = 1208.0/(6-first)
-	for i in range(first,6):
-		var x = 36+(i-first)*width
+	var shown = open_ports()
+	var width = 1208.0/maxi(shown.size(),4)
+	for at in shown.size():
+		var i = shown[at]
+		var x = 36+at*width
 		var focus = cursor==i and not won
 		var active = choices[i].size()>1
 		box(x,517,width-6,102,GOLD if focus else PANEL)
-		label(x+16,548,["Q1 · Trace","V1 · Trace","Query","Key","Value","Mask"][i],20,INK if focus else DIM)
+		label(x+16,548,port_name(i),20,INK if focus else DIM)
 		label(x+16,594,M.LABELS[ports[i]],26,INK if focus else (WHITE if active else DIM))
 		if active:
-			label(x+width-42,580,"↕",26,INK if focus else MINT)
-	label(38,654,"← →   Port       ↑ ↓   Edit       A   %s       X   Retry       LB  RB   Case       Start   Quit"%action,22,WHITE)
+			label(x+width-50,580,"↔" if sideways(i) else "↕",26,INK if focus else MINT)
+	var hints = "" if won else "← →   Point       " if sideways(cursor) else "↑ ↓   Point       "
+	hints += "A   %s       X   Reset       "%action
+	if revealed:
+		hints += "LB  RB   Row       "
+	label(38,654,keys_for(hints+"Start   Quit"),22,WHITE)
+
+# Mark the choices of the current stop on the board itself.
+func draw_stop(tops,start,spacing,probe,best,count):
+	var glow = Color(WHITE,0.6+0.35*sin(clock*6))
+	if cursor==5:
+		var edge = start+{M.PAST:probe-0.5,M.THROUGH:probe+0.5,M.OPEN:count-0.5}[ports[5]]*spacing
+		box(edge,206,start+(count-0.5)*spacing-edge,270,Color(INK,0.6))
+		draw_line(Vector2(edge,206),Vector2(edge,476),glow,5)
+		return
+	var column = probe if cursor==2 else best
+	for option in layout(cursor):
+		var chosen = option==ports[cursor]
+		var tint = glow if chosen else Color(DIM,0.5)
+		var wide = 4 if chosen else 1
+		var y = tops.get(option,214)
+		if cursor==3:
+			var tall = 30 if option==M.SLOT else 92 if tops[M.TOKEN]>270 else 60
+			draw_rect(Rect2(start-spacing/2+4,y-tall/2.0,count*spacing-8,tall),tint,false,wide)
+			continue
+		var back = places_back(option)
+		if cursor==0:
+			y = tops[ports[1]]
+		if cursor==1:
+			back = places_back(ports[0])
+		if back<=column:
+			draw_circle(Vector2(start+(column-back)*spacing,y),44 if tops[M.TOKEN]>270 else 32,tint,false,wide,true)
+
+# One light per row the wiring must serve. Hollow ones stay unseen until the first run.
+func draw_lamps():
+	var gap = 290.0/batch.size()
+	for i in batch.size():
+		var at = Vector2(928+gap*(i+0.5),190)
+		var known = revealed and i<lit.size() and not (parading() and i>=int(parade/STEP))
+		if known:
+			draw_circle(at,8,MINT if lit[i] else RED.darkened(0.35),true,-1,true)
+		else:
+			draw_circle(at,7,DIM,false,2,true)
+		if i==sample_index:
+			draw_circle(at,12,WHITE,false,2,true)
+
+# The paper's equation fills in as the player earns each part.
+func draw_equation():
+	var x = 38.0
+	for part in L.EQUATION:
+		var earned = level>part[1] or (level==part[1] and named())
+		label(x,699,part[0],24,MINT if earned else Color(DIM,0.35))
+		x += ThemeDB.fallback_font.get_string_size(part[0],HORIZONTAL_ALIGNMENT_LEFT,-1,24).x+9
+	if won and not parading():
+		label(x+40,699,"Next     "+L.GOALS[level+1],20,GOLD)
 
 func draw_ports_board(sample,count,spacing,probe):
-	var rows = ["TOKEN","TAG","TRACE","WEIGHT","VALUE"]
-	for j in 5:
-		label(48,245+54*j,"KEY" if j==2 and level<6 else rows[j],19,MINT if j==3 else WHITE)
+	var tracing = level>=L.INDUCTION
+	var early = level<4 and mode=="campaign"
+	var tops = {M.TOKEN:285,M.TAG:395} if early else {M.TOKEN:262,M.TAG:332,M.TRACE:400}
+	var token = 36 if early else 25
+	var tag = 30 if early else 21
+	label(48,tops[M.TOKEN]+7,"TOKEN",19)
+	label(48,tops[M.TAG]+7,"TAG",19)
+	if tracing:
+		label(48,407,"TRACE",19)
+	if shares():
+		label(48,458,"SHARE",19,MINT)
 	var start = 145+spacing/2
-	var origin = Vector2(start+probe*spacing,184)
+	var origin = Vector2(start+probe*spacing,196)
+	var best = trace[1].find(trace[1].max())
 	for i in count:
 		var x = start+i*spacing
 		var w = trace[1][i]
 		var hidden = M.masked(ports[5],probe,i)
 		if i==probe:
-			box(x-39,190,78,289,Color(GOLD,0.13))
-			draw_arc(Vector2(x,238+54*min(ports[2],1) if ports[2]<2 else 202),30 if ports[2]<2 else 19,0,TAU,40,GOLD,2,true)
-		if w>0.01:
-			var end = Vector2(x,184)
-			var left = origin+Vector2(-25,-32)
-			var right = end+Vector2(25,-32)
-			var line = PackedVector2Array()
-			for k in 33:
-				line.append(origin.bezier_interpolate(left,right,end,k/32.0))
-			draw_polyline(line,Color(MINT,0.35+w*0.63),2+w*3,true)
-			draw_circle(origin.bezier_interpolate(left,right,end,fmod(clock*1.3,1)),5,MINT)
+			box(x-39,206,78,270,Color(GOLD,0.13))
 		if w>0.5:
-			box(x-37,187,74,292,Color(MINT,0.10))
-			var key_y = 346
-			if level>=6 and ports[3]!=M.TRACE:
-				key_y = [238,292,200][ports[3]]
-			draw_arc(Vector2(x,key_y),26,0,TAU,40,MINT,3,true)
-			draw_arc(Vector2(x,452),26,0,TAU,40,MINT,3,true)
-			if ports[3]==M.TRACE:
-				var from = i-[M.SLOT,M.BACK,M.TWO].find(ports[0])
-				if from>=0:
-					var src = Vector2(start+from*spacing,238+54*ports[1])
-					var dst = Vector2(x,346)
-					var direction = src.direction_to(dst)
-					src += direction*22
-					dst -= direction*19
-					draw_line(src,dst,GOLD,3,true)
-					draw_circle(src.lerp(dst,fmod(clock,1)),6,GOLD)
-		label(x,205,"Q · %d"%(i+1) if i==probe else str(i+1),19,GOLD if i==probe else WHITE,true)
-		gem(x,238,sample[0][i],25)
-		gem(x,292,sample[1][i],20)
-		if level<6 and ports[3]==M.SLOT:
-			label(x,354,str(i+1),22,WHITE,true)
-		else:
-			gem(x,346,M.symbol(trace[2][i][M.TRACE if level>=6 else ports[3]]),19)
-		box(x-34,411,68,5,INK)
-		box(x-34,411,w*68,5,MINT)
-		label(x,402,"×" if hidden else "%d%%"%round(w*100),21,MINT if w>0.01 else DIM,true)
-		gem(x,452,M.symbol(trace[2][i][ports[4]]),20)
+			box(x-37,206,74,270,Color(MINT,0.10))
+		if w>0.01:
+			draw_polyline(arch(origin,Vector2(x,196),30),Color(MINT,0.35+w*0.63),2+w*3,true)
+		if not early:
+			label(x,221,"Q · %d"%(i+1) if i==probe else str(i+1),17,GOLD if i==probe else DIM,true)
+		gem(x,tops[M.TOKEN],sample[0][i],token)
+		gem(x,tops[M.TAG],sample[1][i],tag)
+		if tracing:
+			gem(x,tops[M.TRACE],M.symbol(trace[2][i][M.TRACE]),20)
+		if hidden and level>=4:
+			label(x,458,"×",22,DIM,true)
+		elif shares():
+			label(x,458,"%d%%"%round(w*100),20,MINT if w>0.01 else DIM,true)
+	var back = places_back(ports[2])
+	draw_arc(Vector2(origin.x-back*spacing,tops.get(ports[2],214)),token+6 if ports[2] in tops else 18,0,TAU,40,GOLD,3,true)
+	if not won:
+		draw_stop(tops,start,spacing,probe,best,count)
+	if trace[1][best]<=0.5:
+		return
+	var column = start+best*spacing
+	draw_arc(Vector2(column,tops.get(ports[3],214)),token+6 if ports[3] in tops else 18,0,TAU,40,MINT,3,true)
+	if ports[3]==M.TRACE:
+		var from = best-places_back(ports[0])
+		if from>=0:
+			var src = Vector2(start+from*spacing,tops[ports[1]])
+			var dst = Vector2(column,tops[M.TRACE])
+			var direction = src.direction_to(dst)
+			src += direction*24
+			dst -= direction*24
+			draw_line(src,dst,GOLD,3,true)
+			draw_circle(src.lerp(dst,fmod(clock,1)),6,GOLD)
+	if not concluding():
+		return
+	# The beetle fetches what the value setting names and carries it home.
+	var trip = fmod(clock*0.8,1.0)
+	var path = arch(Vector2(column,196),origin,30)
+	var at = Vector2(column,tops[ports[4]]).lerp(path[0],trip/0.35) if trip<0.35 else path[int((trip-0.35)/0.65*32)]
+	gem(at.x,at.y,M.symbol(trace[2][best][ports[4]]),15)
+	scarab(at-Vector2(0,22),1.0)
 
 func needle(center,v,pair,r,color):
 	var d = M.PHASE+2*pair
@@ -459,9 +719,7 @@ func draw_orbit(sample,spacing,probe):
 		beam_x = peak
 	beam_x = lerpf(beam_x,peak,1-exp(-16*get_process_delta_time()))
 	var end = Vector2(beam_x,178)
-	var path = PackedVector2Array()
-	for i in 33:
-		path.append(origin.bezier_interpolate(origin+Vector2(0,-21),end+Vector2(0,-21),end,i/32.0))
+	var path = arch(origin,end,21)
 	draw_polyline(path,GOLD,3,true)
 	draw_circle(path[int(fmod(clock*1.6,1)*32)],6,WHITE)
 	label(52,244,"TOKEN",19)
@@ -499,7 +757,7 @@ func draw_controls(action):
 			if active:
 				draw_circle(Vector2(cx,560),25,GOLD,true,-1,true)
 			label(cx,568,"%+d"%step if step else "0",21,INK if active else WHITE,true)
-	label(38,653,"Align gold Q with both key hands.     A   %s     X   Retry     %sStart   Quit"%[action,"LB  RB   Case     " if revealed else ""],21)
+	label(38,653,keys_for("Align gold Q with both key hands.     A   %s     X   Retry     %sStart   Quit"%[action,"LB  RB   Case     " if revealed else ""]),21)
 
 func projected_gem(x,y,row,r):
 	var first = M.symbol(trace[1][0][0])
@@ -763,7 +1021,7 @@ func draw_encoder(sample):
 	label(qx,567,"Q",26,INK,true)
 	label(1073,552,"Both signals ready" if L.hit(sample,trace) else "Need both signals",21,MINT if L.hit(sample,trace) else GOLD,true)
 	if won:
-		label(1073,586,"Par met!" if moves==L.PAR[level] else "Retry for par  •  X",21,GOLD,true)
+		label(1073,586,"Par met!" if moves==L.PAR[level] else keys_for("X   Retry for par"),21,GOLD,true)
 	elif blocked!="" and not L.hit(sample,trace):
 		label(1073,586,"%s blocks %s"%[M.LABELS[wires[3]],blocked],21,RED,true)
 	else:
@@ -833,7 +1091,7 @@ func draw_cross(sample):
 	label(59,585,"Choose a query with ← →    •    ½ blends both queries",21)
 	var peak = trace.steps[cursor].weights.find(trace.steps[cursor].weights.max())
 	if won:
-		label(908,566,"All 24 routed!   •   "+("Par met" if moves==L.PAR[level] else "X   Retry for par"),24,MINT,true)
+		label(908,566,"All 24 routed!   •   "+("Par met" if moves==L.PAR[level] else keys_for("X   Retry for par")),24,MINT,true)
 	elif ports[cursor]==0:
 		label(908,566,"Split signal",25,GOLD,true)
 	else:
@@ -898,7 +1156,7 @@ func draw_decoder(sample):
 		label(58+147*i,583,"%s   %.3f"%["ABC"[i],trace.steps[step].logits[i]],22,WHITE)
 	if won:
 		label(545,550,"6/6 passed   •   24 letters woven",28,MINT)
-		label(545,585,"Par met!   →   New deal" if moves==L.PAR[level] else "X   Retry for par",22)
+		label(545,585,"Par met!   →   New deal" if moves==L.PAR[level] else keys_for("X   Retry for par"),22)
 	else:
 		var sealed = trace.leak==0.0
 		label(545,548,"Future blocked" if sealed else "Replay leaks   •   Mask slots after Q",23,DIM if sealed else RED)
@@ -973,7 +1231,7 @@ func draw_final(sample):
 		"Cross   /   Route the blue row to the mint outline.","Shift   /   Rotate around ABCD to the goal."]
 	var feedback = first_difference(goal)
 	label(542,544,feedback if not won else "24 letters verified   •   Both stacks match",23,MINT if won or feedback=="Both stacks match" else GOLD)
-	var victory = "Par met!   →   New deal" if moves==L.PAR[level] else "X   Retry for par"
+	var victory = "Par met!   →   New deal" if moves==L.PAR[level] else keys_for("X   Retry for par")
 	label(542,584,victory if won else clues[cursor],21)
 
 func first_difference(goal):
