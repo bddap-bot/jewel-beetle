@@ -40,8 +40,9 @@ with spaces replaced by `+` (for example `Massively+Multiplayer`).
 
 Use the respective source's tag membership independently. Keep individual
 game app IDs, including free and early access games. Exclude packages, demos,
-DLC, soundtracks and software. Record the listing or store URL supporting
-each exclusion. Different tag coverage and storefront visibility can give
+DLC, soundtracks and software. The SteamSpy table does not mark these, so open
+the store page of each entry down to the runner-up. Record the listing or store
+URL supporting each exclusion. Different tag coverage and storefront visibility can give
 the two rankings different candidate pools.
 
 ## Other media
@@ -67,6 +68,9 @@ including specials in anime and novels in manga.
   drawn the value yet, reload and read it again before recording. The chart shows no vote
   count per film.
 * For both, record movie ID and the user score shown on each movie page.
+* TMDB's and TVmaze's robots files exclude some AI agents. An agent they name
+  leaves those charts to a person with a browser. To repeat the earlier film
+  ratings of round media-1, use the chart linked in its [notes](#recorded-rounds).
 * Replace `4/Comedy` in the MyAnimeList [anime](https://myanimelist.net/anime/genre/4/Comedy)
   and [manga](https://myanimelist.net/manga/genre/4/Comedy) charts. Leave all
   other filters at defaults. Run each twice, selecting **Members** (list
@@ -97,6 +101,7 @@ least the minimum number of ratings below.
   ListenBrainz's [1,000 most played albums of all time](https://api.listenbrainz.org/1/stats/sitewide/release-groups?range=all_time&count=1000),
   which it calls release groups. Look each one up in MusicBrainz, for example
   [OK Computer](https://musicbrainz.org/ws/2/release-group/b1392450-e666-3926-a536-22c65f834433?inc=genres+ratings&fmt=json).
+  Send one MusicBrainz request a second and repeat any that answers 503.
   MusicBrainz users vote on an album's genres and, separately, rate it. An
   album belongs to every category whose exact genre name (pop, rock, hip hop,
   electronic, heavy metal) has at least five genre votes. For popularity sort
@@ -117,8 +122,9 @@ least the minimum number of ratings below.
   Science-Fiction (14), or by Show Type **Reality** (3) with the genre filter
   left empty. TVmaze gives animation a show type of its own, so these two
   leave it out. For popularity sort by **Most popular** (1) and for rating by
-  **Highest rating** (7). Use source order. A show with a handful of votes can
-  top that rating order, hence the minimum.
+  **Highest rating** (7). Use source order. Each show's own page gives its
+  number of ratings. A show with a handful of votes can top the rating order,
+  hence the minimum.
 * **Podcasts** — For popularity use the order of Apple Podcasts' US
   [Top Shows chart](https://podcasts.apple.com/us/charts/shows?l=en-US&genre=1303)
   for Comedy (1303), Fiction (1483), History (1487) or True Crime (1488). It
