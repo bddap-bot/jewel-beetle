@@ -49,9 +49,13 @@ them locked. The answer updated as a setting changed, so cycling the options sol
 
 Then read all the principle names in the [manual](manual/README.md), open the
 ones that bear on what you wrote down, and decide from their checks what to
-keep. Here the simulation and the later boards passed. The opening and the
-way a player set a board did not, so both were remade rather than tuned.
-Tuning would have kept the cycling.
+keep. Here the opening and the way a player set a board failed, so both were
+remade rather than tuned. Tuning would have kept the cycling. The simulation
+stayed, since the remade boards still run on it.
+
+The boards after Black box fail the same checks (GDP-0069, GDP-0140 and
+GDP-0146). They stayed only because this pass covered the first ten minutes.
+Remaking them is [issue 6](https://github.com/bddap-bot/jewel-beetle/issues/6).
 
 | Change | Principles | Levers |
 | --- | --- | --- |
