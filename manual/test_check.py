@@ -16,6 +16,7 @@ class ManualTest(unittest.TestCase):
         self.principle = dict(id="GDP-0001", name="First", statement="Do it",
                               sources=["src-test-book"], levers=["CHL-0001"], works=["work-chess"],
                               example="Some game", fails="When not",
+                              check={"question": "Is it done?", "pass": "It is", "fail": "It is not"},
                               chapter="feel", evidence="study")
         self.levers = [dict(id="CHL-0001"), dict(id="CHL-0002")]
         self.works = [dict(id="work-chess", name="Chess", kind="game"),
@@ -179,6 +180,28 @@ class ManualTest(unittest.TestCase):
                     self.run_check()
                 finally:
                     del row["extra"]
+
+    def test_design_check_required_and_complete(self):
+        whole = self.principle["check"]
+        blanks = [(dict(whole, **{key: value}), rf"check\.{key}")
+                  for key in whole for value in (None, "", " ", ["Is it?"])]
+        partial = [({kept: whole[kept] for kept in whole if kept != key}, rf"check fields \['{key}'\]")
+                   for key in whole]
+        others = [(value, "expected object") for value in (None, "Is it done?", list(whole))]
+        for value, message in blanks + partial + others + [(dict(whole, extra="x"), r"check fields \['extra'\]")]:
+            self.principle["check"] = value
+            with self.subTest(value=value), self.assertRaisesRegex(
+                    ValueError, rf"principles\.jsonl:1: .*{message}"):
+                self.run_check()
+        del self.principle["check"]
+        with self.assertRaisesRegex(ValueError, r"principles\.jsonl:1: check fields \['check'\]"):
+            self.run_check()
+
+    def test_design_check_required_on_every_principle(self):
+        self.tables["principles"].append(dict(self.principle, id="GDP-0002", name="Second",
+                                              check=dict(self.principle["check"], fail=" ")))
+        with self.assertRaisesRegex(ValueError, r"principles\.jsonl:2: empty or invalid check\.fail"):
+            self.run_check()
 
     def test_empty_lever_list_allowed(self):
         self.principle.update(levers=[], works=[])

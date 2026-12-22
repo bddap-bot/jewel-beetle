@@ -21,7 +21,14 @@ nonblank.
 | File | Fields and meaning |
 | --- | --- |
 | sources.jsonl | `id` (src- followed by a lowercase slug), `title` (unique), `type` (book, talk, postmortem, essay, blog, paper, framework, patterns, video, course, thesis, community, commentary or wiki), `author`, `year` (integer, first publication; for a blog or channel the year it began), `url` (unique), `access`, `authority` (what it is authoritative on), `quality` (how tested and transferable its knowledge is, and its weaknesses), `rank` (integer). |
-| principles.jsonl | `id` (GDP-NNNN), `name` (unique), `statement`, `sources` (nonempty array of source IDs), `levers` (array of lever IDs present in the catalog, empty where none fits; a merged lever's retired ID fails the check until the principle names the survivor), `works` (array of work IDs in the catalog, empty where none fits; each has an edge in `catalog/edges.jsonl` to at least one of the principle's levers), `example` (a concrete game showing the principle), `fails` (when following it goes wrong), `chapter`, `evidence`. |
+| principles.jsonl | `id` (GDP-NNNN), `name` (unique), `statement`, `sources` (nonempty array of source IDs), `levers` (array of lever IDs present in the catalog, empty where none fits; a merged lever's retired ID fails the check until the principle names the survivor), `works` (array of work IDs in the catalog, empty where none fits; each has an edge in `catalog/edges.jsonl` to at least one of the principle's levers), `example` (a concrete game showing the principle), `fails` (when following it goes wrong), `check` (object with exactly `question`, `pass` and `fail`), `chapter`, `evidence`. |
+
+`check` turns the principle into a test of one level or game, or of the team
+making it. `question` is worded so that yes means the principle is met,
+`pass` describes what meeting it looks like and `fail` what neglecting it
+looks like. Both describe something a reviewer can observe: in the game, in
+a playtest, in play data or in how the team works. `fails`, by contrast, says
+where following the principle goes wrong.
 
 `chapter` places a principle in one chapter, in reading order:
 `difficulty-learning`, `motivation`, `teaching`, `decisions-systems`, `feel`,

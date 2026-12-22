@@ -75,7 +75,8 @@ def check(root, catalog_root):
         ranks.append(catalog.count(row["rank"], "rank"))
 
     def principle(row):
-        catalog.fields(row, "id name statement sources levers works example fails chapter evidence")
+        catalog.fields(row, "id name statement sources levers works example fails check chapter "
+                            "evidence")
         for key in ("id", "name", "statement", "example", "fails"):
             catalog.text(row[key], key)
         catalog.require(re.fullmatch(r"GDP-(?!0000$)[0-9]{4}", row["id"]), "invalid principle ID")
@@ -96,6 +97,9 @@ def check(root, catalog_root):
                             f"example of {row['id']} names {item}, missing from works")
         catalog.require(row["chapter"] in CHAPTERS, f"invalid chapter {row['chapter']!r}")
         catalog.require(row["evidence"] in EVIDENCE, f"invalid evidence {row['evidence']!r}")
+        catalog.fields(row["check"], "question pass fail")
+        for key, value in row["check"].items():
+            catalog.text(value, f"check.{key}")
         per_chapter[row["chapter"]] += 1
         per_evidence[row["evidence"]] += 1
 
