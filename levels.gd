@@ -274,7 +274,7 @@ static func cases(n):
 		var tokens = "".join(letters)
 		var at = i%4
 		tokens += tokens[at] + tokens[(at+3)%5] + tokens[at]
-		# The first four preserve all equalities under relabeling so a lucky draw cannot lower par.
+		# The first four preserve all equalities under relabeling so a lucky draw cannot let a wrong wiring pass.
 		var tags = ""
 		if i<4:
 			for index in [[1,3,2,0,4],[3,2,4,1,0],[2,0,4,1,3],[0,4,1,3,2]][i]:

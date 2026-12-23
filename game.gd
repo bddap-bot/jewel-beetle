@@ -619,7 +619,7 @@ func draw_stop(tops,start,spacing,probe,best,count):
 		if back<=column:
 			draw_circle(Vector2(start+(column-back)*spacing,y),44 if tops[M.TOKEN]>270 else 32,tint,false,wide,true)
 
-# One light per row the wiring must serve. Hollow ones stay unseen until the first run.
+# One light per row the wiring must serve.
 func draw_lamps():
 	var gap = 290.0/batch.size()
 	for i in batch.size():
